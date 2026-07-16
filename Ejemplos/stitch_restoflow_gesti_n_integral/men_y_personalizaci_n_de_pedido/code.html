@@ -1,0 +1,309 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Selección de Menú y Productos - Vamos pa' que coco</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#d1e4fb",
+                        "on-primary-container": "#fffbff",
+                        "background": "#f7f9ff",
+                        "surface-variant": "#d1e4fb",
+                        "tertiary-fixed": "#ffdad2",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#203243",
+                        "surface-container-high": "#d9eaff",
+                        "primary-fixed": "#ffdbcd",
+                        "outline-variant": "#e0c0b2",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f7f9ff",
+                        "on-background": "#091d2e",
+                        "on-primary-fixed": "#351000",
+                        "secondary-container": "#fed023",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#e5beb5",
+                        "secondary-fixed": "#ffe084",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#7c2e00",
+                        "surface-dim": "#c9dcf3",
+                        "secondary": "#735c00",
+                        "primary-container": "#c64f00",
+                        "on-surface": "#091d2e",
+                        "on-tertiary-fixed-variant": "#5c403a",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f7f9ff",
+                        "on-secondary-container": "#6f5900",
+                        "on-surface-variant": "#594238",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#8d6d66",
+                        "surface-tint": "#a23f00",
+                        "on-tertiary-fixed": "#2b1611",
+                        "primary": "#9e3d00",
+                        "tertiary": "#73554e",
+                        "inverse-on-surface": "#e8f2ff",
+                        "secondary-fixed-dim": "#eec209",
+                        "primary-fixed-dim": "#ffb595",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-secondary-fixed": "#231b00",
+                        "outline": "#8c7166",
+                        "inverse-primary": "#ffb595",
+                        "surface-container": "#e3efff",
+                        "surface-container-low": "#edf4ff",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#fffbff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "touch-target": "48px",
+                        "margin-tablet": "24px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-xl": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Montserrat"],
+                        "ticket-item": ["Inter"],
+                        "headline-lg": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-xl": ["20px", { "lineHeight": "20px", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "ticket-item": ["22px", { "lineHeight": "26px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex font-body-md"><aside class="bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none h-screen w-64 fixed left-0 top-0 hidden md:flex flex-col z-50"><div class="flex flex-col h-full py-6"><div class="px-6 mb-8"><h1 class="font-headline-lg text-headline-lg font-black text-primary dark:text-primary-fixed-dim leading-tight">Vamos pa'<br>que coco</h1><p class="font-label-md text-label-md text-on-surface-variant mt-1">Gestión de Restaurante</p></div><nav class="flex-1 flex flex-col gap-2 overflow-y-auto"><a class="flex items-center gap-3 text-on-surface-variant dark:text-inverse-on-surface px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors rounded-xl font-label-md text-label-md" href="#"><span class="material-symbols-outlined">dashboard</span>Dashboard</a><a class="flex items-center gap-3 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl px-4 py-3 mx-2 font-label-md text-label-md scale-95 duration-150" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">table_restaurant</span>Mesas</a><a class="flex items-center gap-3 text-on-surface-variant dark:text-inverse-on-surface px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors rounded-xl font-label-md text-label-md" href="#"><span class="material-symbols-outlined">restaurant</span>Productos</a><a class="flex items-center gap-3 text-on-surface-variant dark:text-inverse-on-surface px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors rounded-xl font-label-md text-label-md" href="#"><span class="material-symbols-outlined">inventory_2</span>Cuadre de Caja</a><a class="flex items-center gap-3 text-on-surface-variant dark:text-inverse-on-surface px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors rounded-xl font-label-md text-label-md" href="#"><span class="material-symbols-outlined">groups</span>Personal</a></nav><div class="px-4 mt-6"><button class="w-full bg-primary text-on-primary rounded-xl py-3 flex items-center justify-center gap-2 font-label-md text-label-md hover:opacity-90 transition-opacity shadow-sm"><span class="material-symbols-outlined">add</span>Nuevo Pedido</button></div><div class="mt-auto px-2 pt-6"><a class="flex items-center gap-3 text-on-surface-variant dark:text-inverse-on-surface px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors rounded-xl font-label-md text-label-md" href="#"><span class="material-symbols-outlined">logout</span>Cerrar Sesión</a></div></div></aside>
+<!-- Main Content Area (Nav Suppressed for Task-Focused Intent) -->
+<main class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden md:ml-64">
+<!-- Top App Bar (Task-Focused: Back button, Context) -->
+<header class="bg-surface docked full-width top-0 sticky z-40 shadow-sm flex justify-between items-center h-16 px-6 lg:px-margin-desktop w-auto border-b border-outline-variant"><div class="flex justify-between items-center px-margin-desktop w-full ml-auto h-full"><div class="md:hidden flex items-center"><h2 class="font-headline-md text-headline-md font-bold text-primary">Vamos pa' que coco</h2></div><nav class="hidden md:flex gap-8 items-center h-full"><a class="text-on-surface-variant hover:text-primary transition-colors font-body-lg text-body-lg h-full flex items-center px-2" href="#">Métricas</a><a class="text-primary border-b-2 border-primary transition-colors font-body-lg text-body-lg h-full flex items-center px-2" href="#">Pedidos</a><a class="text-on-surface-variant hover:text-primary transition-colors font-body-lg text-body-lg h-full flex items-center px-2" href="#">Stock</a></nav><div class="flex items-center gap-4"><div class="hidden md:flex flex-col items-end mr-4"><span class="font-label-md text-label-md text-on-surface">Mesero: Juan P.</span><span class="font-body-md text-[12px] text-primary">Conectado</span></div><button class="hover:text-primary transition-colors opacity-80 active:scale-98 p-2 rounded-full hover:bg-surface-container"><span class="material-symbols-outlined">notifications</span></button><button class="hover:text-primary transition-colors opacity-80 active:scale-98 p-2 rounded-full hover:bg-surface-container hidden sm:block"><span class="material-symbols-outlined">wifi</span></button><button class="hover:text-primary transition-colors opacity-80 active:scale-98 p-2 rounded-full hover:bg-surface-container"><span class="material-symbols-outlined">account_circle</span></button></div></div></header>
+<div class="flex-1 flex overflow-hidden">
+<!-- Product Grid Area -->
+<section class="flex-1 p-margin-mobile lg:p-margin-desktop overflow-y-auto">
+<h2 class="font-headline-lg text-headline-lg mb-6 text-on-background">Categorías</h2>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
+<!-- Category Cards (Bento Style) -->
+<button class="bg-primary-container text-on-primary-container p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center gap-3 h-32 relative overflow-hidden group">
+<div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></div>
+<span class="material-symbols-outlined text-4xl">lunch_dining</span>
+<span class="font-label-xl text-label-xl">Hamburguesas</span>
+</button>
+<button class="bg-surface-container text-on-surface p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center gap-3 h-32 border border-outline-variant group">
+<span class="material-symbols-outlined text-4xl text-primary">hotel</span>
+<span class="font-label-xl text-label-xl">Perros</span>
+</button>
+<button class="bg-surface-container text-on-surface p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center gap-3 h-32 border border-outline-variant group">
+<span class="material-symbols-outlined text-4xl text-primary">takeout_dining</span>
+<span class="font-label-xl text-label-xl">Burritos</span>
+</button>
+<button class="bg-surface-container text-on-surface p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center gap-3 h-32 border border-outline-variant group">
+<span class="material-symbols-outlined text-4xl text-primary">breakfast_dining</span>
+<span class="font-label-xl text-label-xl">Cachapas</span>
+</button>
+<button class="bg-surface-container text-on-surface p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center gap-3 h-32 border border-outline-variant group">
+<span class="material-symbols-outlined text-4xl text-primary">restaurant</span>
+<span class="font-label-xl text-label-xl">Patacón</span>
+</button>
+<button class="bg-surface-container text-on-surface p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center gap-3 h-32 border border-outline-variant group">
+<span class="material-symbols-outlined text-4xl text-primary">local_drink</span>
+<span class="font-label-xl text-label-xl">Bebidas</span>
+</button>
+</div>
+<h2 class="font-headline-lg text-headline-lg mb-6 text-on-background">Hamburguesas</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Product Cards -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="h-40 bg-surface-variant relative">
+<img class="w-full h-full object-cover" data-alt="A close up, high quality photo of a classic double cheeseburger with fresh lettuce, tomato, and a perfectly toasted bun. The burger is presented on a wooden board against a dark, moody background, illuminated by warm, appetizing lighting that highlights the juicy texture of the meat and the melted cheese." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsu9dHb0WQRJQjiQYp5JN94ypZZ_w6_-YlMl7MeEAebpZC_nzS6c0c_cNh-olAVCxgnmzgwfqSmvVcg1ioehB7VtUXzJl50XVHMhtBmswPzyYgUNCm2q8iNyjEjY-31U5CV94tJD0o9X63uABte4fy0YeFTxH45E39dK6KrCwweeZMrC-E9cUlbPOz3uq1E36ga6S-K5E6BIifUceILtiEGYXALunMl1aZHWs5q8sdop6mTpPjYMm8FMzU9vci62hm2SJ84rRqqp8">
+<div class="absolute top-2 right-2 bg-surface text-primary font-label-md text-label-md px-3 py-1 rounded-full shadow-sm">
+                                $12.00
+                            </div>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<h3 class="font-label-xl text-label-xl mb-1">Hamburguesa Clásica</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">Doble carne, queso cheddar, lechuga, tomate, cebolla y nuestra salsa especial.</p>
+<button class="mt-auto bg-surface-container-high hover:bg-primary hover:text-on-primary text-primary border border-outline-variant hover:border-primary transition-colors py-2 rounded-lg font-label-md text-label-md h-touch-target flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                                Seleccionar
+                            </button>
+</div>
+</div>
+<div class="bg-primary-container border border-primary rounded-xl overflow-hidden shadow-sm flex flex-col relative">
+<div class="absolute inset-0 bg-primary opacity-5 pointer-events-none"></div>
+<div class="h-40 bg-surface-variant relative">
+<img class="w-full h-full object-cover" data-alt="A mouth-watering gourmet burger featuring a thick beef patty, crispy bacon strips, caramelized onions, and a fried egg on top. The burger is served on a brioche bun. The lighting is bright and warm, creating a vibrant and inviting atmosphere, focusing on the textures of the ingredients." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQbRLzud-5LOGhL8V1WZg_SwMwtwNOWw9aGKcJNiFFPTMu6npXpJaI_1wZdMgRIRX1tg4KrJ-Y5Nprxx_GOhPd2SOYq5K0M21GRM-1vJ29yzfRuofjkdzDffIPyA1OSwv0VMXUtcFZTAokYC4HKLPnAluYeQ1m6NaSv0XXL858NU53hILfpCgHrJD24YEQ1IUY6OURKooUyfl9iiGeK6RKonGlBHHPtty5hnhCKPbSKy3UnEgg10eg21twCNT16cdfTfBxaWPF3fw">
+<div class="absolute top-2 right-2 bg-surface text-primary font-label-md text-label-md px-3 py-1 rounded-full shadow-sm">
+                                $15.50
+                            </div>
+<div class="absolute top-2 left-2 bg-secondary-container text-on-secondary-container font-label-md text-label-md px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 16px;">star</span>
+                                Especial
+                            </div>
+</div>
+<div class="p-4 flex flex-col flex-1 z-10 text-on-primary-container">
+<h3 class="font-label-xl text-label-xl mb-1">La Especial del Coco</h3>
+<p class="font-body-md text-body-md opacity-90 mb-4 line-clamp-2">Triple carne, tocineta, huevo frito, aguacate, queso fundido y tajadas.</p>
+<button class="mt-auto bg-surface text-primary hover:bg-surface-container-highest transition-colors py-2 rounded-lg font-label-md text-label-md h-touch-target flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">edit</span>
+                                Editando
+                            </button>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="h-40 bg-surface-variant relative">
+<img class="w-full h-full object-cover" data-alt="A vegetarian burger with a large, crispy breaded portobello mushroom patty, fresh arugula, sliced tomatoes, and a creamy herb sauce, served on a whole wheat bun. The setting is bright and clean, with a focus on fresh, healthy ingredients, illuminated by natural daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaFsoDwlIFbbXQ-4pKLD9DJ2eQhdFJqtFkuG9z4XPtFmlfYVyYMM0FpH834loryuEdyaR43EIy-fF7xTv0s8T-9Eo45zLFwaR9qC666_XXRyC2CsMOKLUbEKf10F8Fdi6OePIQSR_SuJP8_BLsqW6B8cQ-094us1eHF6Ti9nbGIbkmXGcH_RvgU3_4rx2gI6ILqAABKYgkeQLqQKpXtG3wILla_tUXfVisQKChgUXyIx4OO5J51JYQ0XNY42n7riB5Wd35GwvyyzE">
+<div class="absolute top-2 right-2 bg-surface text-primary font-label-md text-label-md px-3 py-1 rounded-full shadow-sm">
+                                $10.00
+                            </div>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<h3 class="font-label-xl text-label-xl mb-1">Hamburguesa Veggie</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">Medallón de lentejas, rúcula, tomate, cebolla caramelizada y salsa de ajo.</p>
+<button class="mt-auto bg-surface-container-high hover:bg-primary hover:text-on-primary text-primary border border-outline-variant hover:border-primary transition-colors py-2 rounded-lg font-label-md text-label-md h-touch-target flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                                Seleccionar
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Detail Side Panel (Based on IMG 16) -->
+<aside class="w-full md:w-[400px] lg:w-[480px] bg-surface-container-lowest border-l border-outline-variant shadow-[0_0_24px_rgba(0,0,0,0.05)] flex flex-col h-full z-10 shrink-0">
+<!-- Panel Header -->
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface sticky top-0 z-20">
+<h2 class="font-headline-md text-headline-md text-on-background">Detalle del Producto</h2>
+<button class="h-touch-target w-touch-target flex items-center justify-center rounded-full hover:bg-surface-container text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-6 flex flex-col gap-8">
+<!-- Top Section: Photo, Counter, Price -->
+<div class="flex gap-6 items-start">
+<!-- Product Image -->
+<div class="w-32 h-32 rounded-xl overflow-hidden shadow-sm shrink-0 bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A mouth-watering gourmet burger featuring a thick beef patty, crispy bacon strips, caramelized onions, and a fried egg on top. The burger is served on a brioche bun. The lighting is bright and warm, creating a vibrant and inviting atmosphere, focusing on the textures of the ingredients." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnqjpm7V4v44rkZKso0xd_M7YFXqDw3U-Kckuj_JGykRzJNifq5uLy77hi5VrIHXTWIhLBDk3jT2mfpM30DrnUiW4jnIdmTIv1KeEMBIDCIFeTdyEx81Rjmqn4qIPuF26ZZPKZx8D2BILXovgLug9e3j3qfR51PxhEoBBDfQgk8ch_jRYNGOB5l33YAE9LwXSbNbqBWlAolsBezV0Pm7yu1Jwvgn15uk56nnBv8k01CWxk__AnE2IovZGWW-Wb-xDyoSeMS3attos">
+</div>
+<!-- Details & Counter -->
+<div class="flex flex-col h-32 justify-between flex-1">
+<div>
+<h3 class="font-headline-md text-headline-md leading-tight mb-1">La Especial del Coco</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">$15.50</p>
+</div>
+<!-- Quantity Counter -->
+<div class="flex items-center gap-4 bg-surface-container rounded-lg p-1 w-max">
+<button class="h-10 w-10 flex items-center justify-center rounded-md hover:bg-surface-container-highest text-on-surface transition-colors active:scale-95">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<span class="font-ticket-item text-ticket-item w-8 text-center">1</span>
+<button class="h-10 w-10 flex items-center justify-center rounded-md bg-surface shadow-sm hover:bg-surface-container-lowest text-primary transition-colors active:scale-95">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Ingredientes (Checkboxes) -->
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/50">
+<h4 class="font-label-xl text-label-xl mb-4 border-b border-outline-variant pb-2">Ingredientes</h4>
+<div class="flex flex-col gap-3">
+<label class="flex items-center gap-3 cursor-pointer p-2 hover:bg-surface-container-highest rounded-lg transition-colors group">
+<input checked="" class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface-container-low bg-surface" type="checkbox">
+<span class="font-body-lg text-body-lg group-hover:text-primary transition-colors">Cebolla</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer p-2 hover:bg-surface-container-highest rounded-lg transition-colors group">
+<input checked="" class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface-container-low bg-surface" type="checkbox">
+<span class="font-body-lg text-body-lg group-hover:text-primary transition-colors">Tomate</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer p-2 hover:bg-surface-container-highest rounded-lg transition-colors group">
+<input checked="" class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface-container-low bg-surface" type="checkbox">
+<span class="font-body-lg text-body-lg group-hover:text-primary transition-colors">Lechuga</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer p-2 hover:bg-surface-container-highest rounded-lg transition-colors group">
+<input class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface-container-low bg-surface" type="checkbox">
+<span class="font-body-lg text-body-lg group-hover:text-primary transition-colors">Pepinillos</span>
+</label>
+</div>
+</div>
+<!-- Adicionales (Checkboxes with Price) -->
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/50">
+<h4 class="font-label-xl text-label-xl mb-4 border-b border-outline-variant pb-2">Adicionales</h4>
+<div class="flex flex-col gap-3">
+<label class="flex justify-between items-center cursor-pointer p-2 hover:bg-surface-container-highest rounded-lg transition-colors group">
+<div class="flex items-center gap-3">
+<input class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface-container-low bg-surface" type="checkbox">
+<span class="font-body-lg text-body-lg group-hover:text-primary transition-colors">Anchoas</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">+$10.00</span>
+</label>
+<label class="flex justify-between items-center cursor-pointer p-2 hover:bg-surface-container-highest rounded-lg transition-colors group">
+<div class="flex items-center gap-3">
+<input checked="" class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface-container-low bg-surface" type="checkbox">
+<span class="font-body-lg text-body-lg group-hover:text-primary transition-colors">Extra Queso</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">+$2.50</span>
+</label>
+<label class="flex justify-between items-center cursor-pointer p-2 hover:bg-surface-container-highest rounded-lg transition-colors group">
+<div class="flex items-center gap-3">
+<input class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface-container-low bg-surface" type="checkbox">
+<span class="font-body-lg text-body-lg group-hover:text-primary transition-colors">Huevo Frito</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">+$1.50</span>
+</label>
+<label class="flex justify-between items-center cursor-pointer p-2 hover:bg-surface-container-highest rounded-lg transition-colors group">
+<div class="flex items-center gap-3">
+<input class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface-container-low bg-surface" type="checkbox">
+<span class="font-body-lg text-body-lg group-hover:text-primary transition-colors">Tocineta</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">+$3.00</span>
+</label>
+</div>
+</div>
+<!-- Text Area for notes -->
+<div>
+<label class="block font-label-xl text-label-xl mb-2">Notas Especiales</label>
+<textarea class="w-full bg-surface border border-outline-variant rounded-lg p-3 font-body-md text-body-md focus:ring-2 focus:ring-primary focus:border-primary resize-none h-24" placeholder="Ej: Sin salsas, término medio..."></textarea>
+</div>
+</div>
+<!-- Footer CTA -->
+<div class="p-6 bg-surface border-t border-outline-variant mt-auto">
+<div class="flex justify-between items-center mb-4">
+<span class="font-body-lg text-body-lg text-on-surface-variant">Total Calculado:</span>
+<span class="font-headline-lg text-headline-lg text-primary">$18.00</span>
+</div>
+<button class="w-full bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-[0_4px_12px_rgba(211,84,0,0.15)] rounded-lg font-label-xl text-label-xl h-touch-target flex items-center justify-center gap-2 active:scale-95 duration-150">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+                        Agregar a la Orden
+                    </button>
+</div>
+</aside>
+</div>
+</main>
+
+
+</body></html>

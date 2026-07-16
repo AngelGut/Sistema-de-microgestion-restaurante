@@ -1,0 +1,316 @@
+<!DOCTYPE html><html class="light" lang="es" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Resumen de Cuenta</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#d1e4fb",
+                        "on-primary-container": "#fffbff",
+                        "background": "#f7f9ff",
+                        "surface-variant": "#d1e4fb",
+                        "tertiary-fixed": "#ffdad2",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#203243",
+                        "surface-container-high": "#d9eaff",
+                        "primary-fixed": "#ffdbcd",
+                        "outline-variant": "#e0c0b2",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f7f9ff",
+                        "on-background": "#091d2e",
+                        "on-primary-fixed": "#351000",
+                        "secondary-container": "#fed023",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#e5beb5",
+                        "secondary-fixed": "#ffe084",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#7c2e00",
+                        "surface-dim": "#c9dcf3",
+                        "secondary": "#735c00",
+                        "primary-container": "#c64f00",
+                        "on-surface": "#091d2e",
+                        "on-tertiary-fixed-variant": "#5c403a",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f7f9ff",
+                        "on-secondary-container": "#6f5900",
+                        "on-surface-variant": "#594238",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#8d6d66",
+                        "surface-tint": "#a23f00",
+                        "on-tertiary-fixed": "#2b1611",
+                        "primary": "#9e3d00",
+                        "tertiary": "#73554e",
+                        "inverse-on-surface": "#e8f2ff",
+                        "secondary-fixed-dim": "#eec209",
+                        "primary-fixed-dim": "#ffb595",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-secondary-fixed": "#231b00",
+                        "outline": "#8c7166",
+                        "inverse-primary": "#ffb595",
+                        "surface-container": "#e3efff",
+                        "surface-container-low": "#edf4ff",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#fffbff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "touch-target": "48px",
+                        "margin-tablet": "24px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-xl": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Montserrat"],
+                        "ticket-item": ["Inter"],
+                        "headline-lg": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-xl": ["20px", { "lineHeight": "20px", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "ticket-item": ["22px", { "lineHeight": "26px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .dropdown-content { display: none; }
+        .dropdown.open .dropdown-content { display: block; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen overflow-hidden flex"><aside class="w-64 h-full bg-surface-container-lowest border-r border-outline-variant flex-col hidden md:flex z-50">
+    <div class="p-6 mb-4">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-on-primary">
+                <span class="material-symbols-outlined">restaurant</span>
+            </div>
+            <h1 class="font-headline-md text-headline-md font-extrabold text-primary">ZenResto</h1>
+        </div>
+    </div>
+    <nav class="flex-1 px-4 space-y-2">
+        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-body-lg">Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-on-primary shadow-md">
+            <span class="material-symbols-outlined">table_restaurant</span>
+            <span class="font-body-lg">Mesas</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+            <span class="material-symbols-outlined">skillet</span>
+            <span class="font-body-lg">Cocina</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span class="font-body-lg">Inventario</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+            <span class="material-symbols-outlined">badge</span>
+            <span class="font-body-lg">Personal</span>
+        </a>
+    </nav>
+    <div class="p-4 border-t border-outline-variant">
+        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-body-lg">Ajustes</span>
+        </a>
+    </div>
+</aside>
+<!-- Navigations Shell - Based on SideNavBar Shared Component but customized for sub-page context -->
+
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-64 h-full flex flex-col bg-surface relative">
+<!-- Header -->
+<header class="h-20 flex items-center justify-between px-margin-mobile md:px-margin-desktop border-b border-outline-variant bg-surface/90 backdrop-blur-md sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<button class="w-12 h-12 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors text-on-surface">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div>
+<h2 class="font-headline-lg text-headline-lg font-extrabold text-on-background">Cuenta: Ángel</h2>
+<p class="font-body-md text-on-surface-variant">Mesa 4 • 2 Comensales</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 h-12 bg-primary hover:bg-primary-container text-on-primary font-bold rounded-lg flex items-center gap-2 transition-all shadow-md active:scale-95">
+<span class="material-symbols-outlined">add</span>
+                    AÑADIR ITEMS
+                </button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop pb-32">
+<div class="max-w-4xl mx-auto flex flex-col gap-4">
+<!-- Order Item Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex gap-4 shadow-sm relative group transition-all hover:shadow-md">
+<div class="flex-1">
+<div class="flex items-start justify-between mb-2">
+<h3 class="font-ticket-item text-ticket-item text-on-background">1x Hamburguesa Simple</h3>
+<span class="font-body-lg text-body-lg font-semibold">$12.50</span>
+</div>
+<div class="flex gap-2 mb-3">
+<span class="inline-flex items-center px-2 py-1 rounded bg-secondary-container text-on-secondary-container font-label-md text-xs">
+                                Pendiente
+                            </span>
+</div>
+</div>
+<!-- Action Menu (Absolute on Desktop, Inline on Mobile) -->
+<div class="flex items-start">
+<div class="dropdown relative">
+<button class="w-12 h-12 flex items-center justify-center rounded-full hover:bg-surface-container-highest text-on-surface transition-colors" onclick="this.parentElement.classList.toggle('open')">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<div class="dropdown-content absolute right-0 mt-2 w-48 bg-surface border border-outline-variant rounded-lg shadow-xl z-10 py-1">
+<button class="w-full text-left px-4 py-3 hover:bg-surface-container-highest text-on-surface font-body-md flex items-center gap-3">
+<span class="material-symbols-outlined">edit</span> Editar
+                                </button>
+<button class="w-full text-left px-4 py-3 hover:bg-surface-container-highest text-on-surface font-body-md flex items-center gap-3">
+<span class="material-symbols-outlined">check_circle</span> Marcar Hecho
+                                </button>
+<div class="h-px bg-outline-variant my-1"></div>
+<button class="w-full text-left px-4 py-3 hover:bg-error-container text-error font-body-md flex items-center gap-3">
+<span class="material-symbols-outlined">delete</span> Borrar
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Item Card 2 - Edited with modifiers -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex gap-4 shadow-sm relative group transition-all hover:shadow-md">
+<div class="w-1 absolute left-0 top-0 bottom-0 bg-error rounded-l-xl"></div>
+<div class="flex-1 pl-2">
+<div class="flex items-start justify-between mb-2">
+<h3 class="font-ticket-item text-ticket-item text-on-background">1x Hamburguesa Simple (Editada)</h3>
+<span class="font-body-lg text-body-lg font-semibold">$12.50</span>
+</div>
+<ul class="mb-3 space-y-1">
+<li class="font-body-md text-error flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">remove</span> Sin cebolla
+                            </li>
+<li class="font-body-md text-error flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">remove</span> Sin tomate
+                            </li>
+<li class="font-body-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span> Extra queso
+                            </li>
+</ul>
+<div class="flex gap-2">
+<span class="inline-flex items-center px-2 py-1 rounded bg-[#34A853] text-white font-label-md text-xs">
+                                Hecho
+                            </span>
+</div>
+</div>
+<!-- Action Menu -->
+<div class="flex items-start">
+<div class="dropdown relative">
+<button class="w-12 h-12 flex items-center justify-center rounded-full hover:bg-surface-container-highest text-on-surface transition-colors" onclick="this.parentElement.classList.toggle('open')">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<div class="dropdown-content absolute right-0 mt-2 w-48 bg-surface border border-outline-variant rounded-lg shadow-xl z-10 py-1">
+<button class="w-full text-left px-4 py-3 hover:bg-surface-container-highest text-on-surface font-body-md flex items-center gap-3">
+<span class="material-symbols-outlined">edit</span> Editar
+                                </button>
+<button class="w-full text-left px-4 py-3 hover:bg-surface-container-highest text-on-surface font-body-md flex items-center gap-3">
+<span class="material-symbols-outlined">undo</span> Marcar Pendiente
+                                </button>
+<div class="h-px bg-outline-variant my-1"></div>
+<button class="w-full text-left px-4 py-3 hover:bg-error-container text-error font-body-md flex items-center gap-3">
+<span class="material-symbols-outlined">delete</span> Borrar
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Item Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex gap-4 shadow-sm relative group transition-all hover:shadow-md">
+<div class="flex-1">
+<div class="flex items-start justify-between mb-2">
+<h3 class="font-ticket-item text-ticket-item text-on-background">1x Coca Cola 1L</h3>
+<span class="font-body-lg text-body-lg font-semibold">$4.00</span>
+</div>
+<div class="flex gap-2 mb-3">
+<span class="inline-flex items-center px-2 py-1 rounded bg-[#34A853] text-white font-label-md text-xs">
+                                Entregado
+                            </span>
+</div>
+</div>
+<!-- Action Menu -->
+<div class="flex items-start">
+<div class="dropdown relative">
+<button class="w-12 h-12 flex items-center justify-center rounded-full hover:bg-surface-container-highest text-on-surface transition-colors" onclick="this.parentElement.classList.toggle('open')">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<div class="dropdown-content absolute right-0 mt-2 w-48 bg-surface border border-outline-variant rounded-lg shadow-xl z-10 py-1">
+<button class="w-full text-left px-4 py-3 hover:bg-surface-container-highest text-on-surface font-body-md flex items-center gap-3">
+<span class="material-symbols-outlined">edit</span> Editar
+                                </button>
+<button class="w-full text-left px-4 py-3 hover:bg-surface-container-highest text-on-surface font-body-md flex items-center gap-3">
+<span class="material-symbols-outlined">undo</span> Deshacer Entrega
+                                </button>
+<div class="h-px bg-outline-variant my-1"></div>
+<button class="w-full text-left px-4 py-3 hover:bg-error-container text-error font-body-md flex items-center gap-3">
+<span class="material-symbols-outlined">delete</span> Borrar
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Footer for Total & Checkout -->
+<div class="absolute bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant p-margin-mobile md:p-margin-desktop shadow-[0_-4px_16px_rgba(0,0,0,0.05)] z-40">
+<div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex flex-col w-full md:w-auto">
+<span class="font-body-md text-on-surface-variant">Total a pagar</span>
+<span class="font-headline-lg text-headline-lg font-bold text-on-background">$29.00</span>
+</div>
+<button class="w-full md:w-auto min-w-[240px] h-[64px] bg-primary hover:bg-primary-container text-on-primary font-headline-md text-headline-md rounded-xl shadow-lg transition-all active:scale-95 flex items-center justify-center gap-3"><span class="material-symbols-outlined">credit_card</span>
+                    PAGAR CUENTA</button>
+</div>
+</div>
+</main>
+<script>
+        // Simple click outside to close dropdowns
+        document.addEventListener('click', function(event) {
+            const dropdowns = document.querySelectorAll('.dropdown');
+            dropdowns.forEach(dropdown => {
+                if (!dropdown.contains(event.target)) {
+                    dropdown.classList.remove('open');
+                }
+            });
+        });
+    </script>
+
+
+
+
+
+
+
+
+</body></html>

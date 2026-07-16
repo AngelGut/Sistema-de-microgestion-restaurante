@@ -1,0 +1,348 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Ficha de Empleado - Vamos pa' que coco</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#351000",
+                        "inverse-surface": "#203243",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#2b1611",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#e3efff",
+                        "surface-bright": "#f7f9ff",
+                        "secondary-fixed-dim": "#eec209",
+                        "surface-container-high": "#d9eaff",
+                        "secondary": "#735c00",
+                        "primary-container": "#c64f00",
+                        "tertiary": "#73554e",
+                        "tertiary-container": "#8d6d66",
+                        "secondary-container": "#fed023",
+                        "surface": "#f7f9ff",
+                        "inverse-primary": "#ffb595",
+                        "on-tertiary-fixed-variant": "#5c403a",
+                        "inverse-on-surface": "#e8f2ff",
+                        "on-primary-fixed-variant": "#7c2e00",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#594238",
+                        "surface-variant": "#d1e4fb",
+                        "outline-variant": "#e0c0b2",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#fffbff",
+                        "surface-container-highest": "#d1e4fb",
+                        "surface-dim": "#c9dcf3",
+                        "primary-fixed": "#ffdbcd",
+                        "outline": "#8c7166",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-container": "#6f5900",
+                        "on-primary": "#ffffff",
+                        "background": "#f7f9ff",
+                        "secondary-fixed": "#ffe084",
+                        "on-secondary-fixed": "#231b00",
+                        "tertiary-fixed": "#ffdad2",
+                        "surface-container-low": "#edf4ff",
+                        "on-secondary-fixed-variant": "#574500",
+                        "surface-tint": "#a23f00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#091d2e",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#ffb595",
+                        "primary": "#9e3d00",
+                        "tertiary-fixed-dim": "#e5beb5",
+                        "on-background": "#091d2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "base": "8px",
+                        "touch-target": "48px",
+                        "margin-mobile": "16px",
+                        "margin-tablet": "24px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "ticket-item": ["Inter"],
+                        "display-lg": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-xl": ["Inter"],
+                        "headline-lg": ["Montserrat"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "ticket-item": ["22px", { "lineHeight": "26px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "label-xl": ["20px", { "lineHeight": "20px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-low border-r border-outline-variant shadow-sm h-screen w-64 fixed left-0 top-0 hidden lg:flex flex-col z-50">
+<div class="flex flex-col h-full py-6">
+<!-- Brand -->
+<div class="px-6 mb-8">
+<h1 class="font-headline-lg text-headline-lg font-black text-primary leading-tight">Vamos pa'<br>que coco</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Gestión de Restaurante</p>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 flex flex-col gap-2 overflow-y-auto">
+<!-- Inactive Items -->
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">table_restaurant</span>
+                    Mesas
+                </a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">restaurant</span>Cocina</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">inventory_2</span>Inventario</a>
+<!-- Active Item -->
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 mx-2 font-label-md text-label-md scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">badge</span>
+                    Personal
+                </a>
+</nav>
+<!-- CTA -->
+<div class="px-4 mt-6">
+<button class="w-full bg-primary text-on-primary rounded-xl py-3 flex items-center justify-center gap-2 font-label-md text-label-md hover:opacity-90 transition-opacity shadow-sm">
+<span class="material-symbols-outlined">add</span>
+                    Nuevo Pedido
+                </button>
+</div>
+<!-- Footer -->
+<div class="mt-auto px-2 pt-6">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Ajustes
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-64 flex flex-col min-h-screen bg-surface-bright">
+<!-- TopAppBar (Mobile & Tablet) -->
+<header class="bg-surface border-b border-outline-variant h-16 px-6 flex items-center justify-between sticky top-0 z-40 lg:hidden shadow-sm">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant p-2 -ml-2 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary truncate">Personal</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant p-2 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="Avatar" class="w-8 h-8 rounded-full object-cover ml-2" data-alt="A profile picture of a restaurant administrator, smiling, professional lighting, modern corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm7xlYKWjGeAU0MBhvGtYNW8UjhrJLwuMKz7kA83Uy42PHYMyju8aniz4oeKEhC8edpNwRcixjNXGFlqOG3lC9Pvhfn8yefQ1O5ES2ft_YaSc79nQhIMN2FThnmM4k-IBHesyjgUAWoWhGQ-xRtYF-_e_jSz3xW-oS6fEeFiWKpiAIwXm8IJHuuTZcmIX-nfj-Z0AtCOLzdlJFGHWB4xKx7FK5LOPvvBq9pZMxtoEcRvfeF8c5y4A09cW-OYihIRhF8hI2SVLO5so">
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-margin-mobile md:p-margin-tablet lg:p-margin-desktop max-w-5xl mx-auto w-full flex-1">
+<!-- Page Header -->
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-on-surface p-2 rounded-full hover:bg-surface-container-highest transition-colors flex items-center justify-center w-touch-target h-touch-target -ml-2">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface m-0">Ficha de Empleado</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Gestión de datos del personal</p>
+</div>
+</div>
+<div class="hidden md:flex gap-4">
+<button class="h-touch-target px-6 font-label-md text-label-md text-primary hover:bg-surface-container-high rounded-full transition-colors border border-outline-variant">
+                        Cancelar
+                    </button>
+<button class="h-touch-target px-6 font-label-md text-label-md bg-primary text-on-primary hover:bg-primary-container rounded-full transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined">save</span>
+                        Guardar Empleado
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Form Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Avatar / Summary Card (Left Column) -->
+<div class="md:col-span-4 lg:col-span-3 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant flex flex-col items-center text-center">
+<div class="relative w-32 h-32 mb-4 group cursor-pointer">
+<img alt="Employee Photo" class="w-full h-full rounded-full object-cover border-4 border-surface" data-alt="A blank generic profile avatar placeholder with a soft gray background and a subtle outline." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdqzAn614nN9C_jWBzg435X9HhxHOsspmKiuDdd20vg5hIbQfKHRCstLPIXWkWEbBWVNceVn8l09b4WCI0NLhgoV21fwb9wGa46VeLj94zcuefkl7BylMYBqdpG5Oh48mDDkMe51OUj8vLbgXtuafggrmTp_j-AVa4ixl4XG1f6flKcNNhXsQSyJ8EsANF3OEKUMeL0If3p_zwQbh19PXUWJ9FkYDZ3euzsfBTACqiMb21RnKxyoYFKZo1ycYwn9R8vSTsej6E3k4">
+<div class="absolute inset-0 bg-on-surface/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-3xl">photo_camera</span>
+</div>
+</div>
+<h3 class="font-label-xl text-label-xl text-on-surface mb-1">Nuevo Empleado</h3>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md mt-2">
+<span class="material-symbols-outlined text-sm">badge</span>
+                            ID: Auto-generado
+                        </span>
+</div>
+<!-- Quick Status Actions -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-4 uppercase tracking-wider">Estado Actual</h4>
+<div class="flex gap-2">
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="status" type="radio" value="active">
+<div class="text-center py-2 px-3 rounded-lg border-2 border-outline-variant peer-checked:border-secondary-container peer-checked:bg-secondary-container/10 font-label-md text-label-md text-on-surface-variant peer-checked:text-on-surface transition-all">
+                                    Activo
+                                </div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="status" type="radio" value="inactive">
+<div class="text-center py-2 px-3 rounded-lg border-2 border-outline-variant peer-checked:border-error peer-checked:bg-error-container/20 font-label-md text-label-md text-on-surface-variant peer-checked:text-error transition-all">
+                                    Inactivo
+                                </div>
+</label>
+</div>
+</div>
+</div>
+<!-- Main Form Data (Right Column) -->
+<div class="md:col-span-8 lg:col-span-9 bg-surface-container-lowest rounded-xl p-6 md:p-8 border border-outline-variant shadow-sm">
+<form class="space-y-8">
+<!-- Personal Info Section -->
+<div>
+<h3 class="font-label-xl text-label-xl text-on-surface mb-6 flex items-center gap-2 border-b border-outline-variant pb-2">
+<span class="material-symbols-outlined text-primary">person</span>
+                                Información Personal
+                            </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- ID (Read Only usually, but editable per sketch) -->
+<div class="col-span-1">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="empId">ID Empleado</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">tag</span>
+</div>
+<input class="w-full pl-10 h-touch-target rounded-lg border-outline-variant bg-surface focus:border-primary focus:ring-primary text-on-surface font-body-md" id="empId" name="empId" placeholder="Ej. 1042" type="text">
+</div>
+</div>
+<!-- Nombre -->
+<div class="col-span-1 md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="nombre">Nombre Completo</label>
+<div class="relative">
+<input class="w-full h-touch-target rounded-lg border-outline-variant bg-surface focus:border-primary focus:ring-primary text-on-surface font-body-md px-4" id="nombre" name="nombre" placeholder="Nombres y Apellidos" type="text">
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-outline hover:text-on-surface-variant" type="button">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+</div>
+<!-- DNI -->
+<div class="col-span-1">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="dni">DNI / Cédula</label>
+<input class="w-full h-touch-target rounded-lg border-outline-variant bg-surface focus:border-primary focus:ring-primary text-on-surface font-body-md px-4" id="dni" name="dni" placeholder="Documento de Identidad" type="text">
+</div>
+<!-- Teléfono -->
+<div class="col-span-1">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="telefono">Teléfono</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">call</span>
+</div>
+<input class="w-full pl-10 h-touch-target rounded-lg border-outline-variant bg-surface focus:border-primary focus:ring-primary text-on-surface font-body-md" id="telefono" name="telefono" placeholder="+58 412 0000000" type="tel">
+</div>
+</div>
+</div>
+</div>
+<!-- Contact & Details Section -->
+<div>
+<h3 class="font-label-xl text-label-xl text-on-surface mb-6 flex items-center gap-2 border-b border-outline-variant pb-2 mt-8">
+<span class="material-symbols-outlined text-primary">contact_mail</span>
+                                Contacto y Dirección
+                            </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Correo -->
+<div class="col-span-1 md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="correo">Correo Electrónico</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">mail</span>
+</div>
+<input class="w-full pl-10 h-touch-target rounded-lg border-outline-variant bg-surface focus:border-primary focus:ring-primary text-on-surface font-body-md" id="correo" name="correo" placeholder="correo@ejemplo.com" type="email">
+</div>
+</div>
+<!-- Dirección -->
+<div class="col-span-1 md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="direccion">Dirección de Domicilio</label>
+<div class="relative">
+<div class="absolute top-3 left-3 flex items-start pointer-events-none">
+<span class="material-symbols-outlined text-outline">location_on</span>
+</div>
+<textarea class="w-full pl-10 py-3 rounded-lg border-outline-variant bg-surface focus:border-primary focus:ring-primary text-on-surface font-body-md resize-none" id="direccion" name="direccion" placeholder="Dirección completa" rows="3"></textarea>
+</div>
+</div>
+</div>
+</div>
+<!-- Role & Assignation Section -->
+<div>
+<h3 class="font-label-xl text-label-xl text-on-surface mb-6 flex items-center gap-2 border-b border-outline-variant pb-2 mt-8">
+<span class="material-symbols-outlined text-primary">work</span>
+                                Asignación de Rol
+                            </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Rol Dropdown -->
+<div class="col-span-1 md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="rol">Rol del Empleado (Enum)</label>
+<div class="relative">
+<select class="w-full h-touch-target rounded-lg border-outline-variant bg-surface focus:border-primary focus:ring-primary text-on-surface font-body-md px-4 appearance-none" id="rol" name="rol">
+<option disabled="" selected="" value="">Seleccione un rol...</option>
+<option value="mesero">Mesero</option>
+<option value="cocinero">Cocinero</option>
+<option value="administrador">Administrador</option>
+<option value="cajero">Cajero</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none text-outline">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+<p class="mt-2 font-label-md text-label-md text-on-surface-variant text-sm">Determina los permisos de acceso al sistema POS.</p>
+</div>
+</div>
+</div>
+<!-- Mobile Actions (Sticky Bottom on small screens) -->
+<div class="flex flex-col gap-3 mt-8 pt-6 border-t border-outline-variant md:hidden">
+<button class="h-touch-target w-full font-label-xl text-label-xl bg-primary text-on-primary hover:bg-primary-container rounded-full transition-colors shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">save</span>
+                                Guardar
+                            </button>
+<button class="h-touch-target w-full font-label-md text-label-md text-on-surface-variant bg-surface-container hover:bg-surface-container-high rounded-full transition-colors border border-outline-variant">
+                                Cancelar
+                            </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</main>
+
+
+</body></html>

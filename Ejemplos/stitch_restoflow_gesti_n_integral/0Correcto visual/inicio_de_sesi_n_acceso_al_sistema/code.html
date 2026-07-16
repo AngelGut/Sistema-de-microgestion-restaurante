@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Login - Vamos pa' que coco</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#c9dcf3",
+                        "secondary-fixed": "#ffe084",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#7c2e00",
+                        "tertiary-fixed-dim": "#e5beb5",
+                        "secondary-container": "#fed023",
+                        "on-error-container": "#93000a",
+                        "on-background": "#091d2e",
+                        "on-primary-fixed": "#351000",
+                        "primary-fixed": "#ffdbcd",
+                        "outline-variant": "#e0c0b2",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f7f9ff",
+                        "inverse-surface": "#203243",
+                        "surface-container-high": "#d9eaff",
+                        "surface-container-highest": "#d1e4fb",
+                        "on-primary-container": "#fffbff",
+                        "background": "#f7f9ff",
+                        "surface-variant": "#d1e4fb",
+                        "tertiary-fixed": "#ffdad2",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container": "#e3efff",
+                        "surface-container-low": "#edf4ff",
+                        "on-primary": "#ffffff",
+                        "outline": "#8c7166",
+                        "inverse-primary": "#ffb595",
+                        "secondary-fixed-dim": "#eec209",
+                        "primary-fixed-dim": "#ffb595",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-secondary-fixed": "#231b00",
+                        "primary": "#9e3d00",
+                        "tertiary": "#73554e",
+                        "inverse-on-surface": "#e8f2ff",
+                        "tertiary-container": "#8d6d66",
+                        "surface-tint": "#a23f00",
+                        "on-tertiary-fixed": "#2b1611",
+                        "surface": "#f7f9ff",
+                        "on-secondary-container": "#6f5900",
+                        "on-surface-variant": "#594238",
+                        "error-container": "#ffdad6",
+                        "secondary": "#735c00",
+                        "primary-container": "#c64f00",
+                        "on-surface": "#091d2e",
+                        "on-tertiary-fixed-variant": "#5c403a",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "touch-target": "48px",
+                        "margin-tablet": "24px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "label-xl": ["Inter"],
+                        "ticket-item": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-xl": ["20px", { "lineHeight": "20px", "fontWeight": "700" }],
+                        "ticket-item": ["22px", { "lineHeight": "26px", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex items-center justify-center relative overflow-hidden font-body-md">
+<!-- Decorative Background Elements -->
+<div class="absolute inset-0 z-0 pointer-events-none opacity-20" data-alt="A subtle, high-key light mode background pattern featuring abstract, softly blurred shapes in warm terracotta and pastel orange tones, creating a welcoming and modern organic texture suitable for a restaurant management interface." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC3BJkkw8H-BV3hlUklgPMqgNNDkm7SJ1HDnZ6wA8Xw00IUDv5SwEiRYSgWGHPTiaYNUTu9P-0NVUPkpeI0RHFbDdLrq_rLClayKlUydXDnvRwTm5u8W_VWbw-9UGkLLD-DuzsgssAQ3dzQTV2gOjx90LYDUxSYoy0426v7QfM8L5Esbah83aHpoIKR0HpmOEngHv7O5Q5HMZO44dwIDSvuKl4pC4GUX-_qZJVAnmQNhW6dqTcdROGssCfNAvqf9UdMO-4mJR-IO8M')"></div>
+<div class="absolute -top-32 -left-32 w-96 h-96 bg-primary-container rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+<div class="absolute -bottom-32 -right-32 w-96 h-96 bg-secondary-container rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+<!-- Login Card -->
+<div class="relative z-10 w-full max-w-md px-margin-mobile md:px-0">
+<div class="bg-surface-container-lowest rounded-xl shadow-lg border border-surface-variant overflow-hidden flex flex-col p-8 md:p-10">
+<!-- Logo & Header -->
+<div class="flex flex-col items-center text-center mb-8">
+<div class="w-32 h-32 mb-6 rounded-full bg-surface-container-low border-4 border-surface-container flex items-center justify-center overflow-hidden shadow-sm">
+<img alt="Vamos pa' que coco Logo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQZUYEyr9RdfVdDlvrzrASUUaBTzNjO7SoCv3XMrkr5wLbrMk6LBJ5Ll8Mn8FBEVG-b_LZComz2Ec87dsNKyThDUBw3sXpmaJy2ImGKUdyVjPdwsGqEQPK65cLpix_G8j9AuW6Adhq3Yu-NPxcmmAzrDaXMKe4g_A44AUUFJlOn0T177LupC-XUVmrGruY8MMzT_LT67y90pSPBvTpux5deij2b9oUnoSGSbayXhiO8MQ9TQjVYPSH2YvVqmRnV-hgiJ0aBtYUYYI">
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Bienvenido a Vamos pa' que coco</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Inicia sesión para acceder a tu panel de gestión</p>
+</div>
+<!-- Login Form -->
+<form action="#" class="flex flex-col gap-6" method="POST">
+<!-- Role Indicator (Informational) -->
+<div class="bg-surface-container-low text-on-surface-variant px-4 py-3 rounded-lg flex items-center gap-3 border border-surface-variant">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">badge</span>
+<span class="font-label-md text-label-md">El panel se asignará automáticamente según tus credenciales.</span>
+</div>
+<!-- Username/Email Field -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="username">Usuario o Correo Electrónico</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">person</span>
+<input class="w-full h-touch-target pl-10 pr-10 bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-body-md text-on-surface transition-colors" id="username" name="username" placeholder="Ej: admin o chef@vamospaque.com" required="" type="text">
+<button aria-label="Clear field" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface focus:outline-none" type="button">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="password">Contraseña</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">lock</span>
+<input class="w-full h-touch-target pl-10 pr-10 bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-body-md text-on-surface transition-colors" id="password" name="password" placeholder="••••••••" required="" type="password">
+<button aria-label="Toggle password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface focus:outline-none" type="button">
+<span class="material-symbols-outlined text-lg">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full h-touch-target bg-primary hover:bg-surface-tint text-on-primary font-label-xl text-label-xl rounded-lg shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center justify-center mt-2" type="submit">
+                    INICIAR SESIÓN
+                </button>
+</form>
+<!-- Footer Links -->
+<div class="mt-8 flex flex-col items-center gap-4 border-t border-outline-variant pt-6">
+<a class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors" href="#">¿Olvidaste tu contraseña?</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-sm">support_agent</span>
+                    Contactar soporte
+                </a>
+</div>
+</div>
+</div>
+</body></html>

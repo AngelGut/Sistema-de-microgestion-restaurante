@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Caja - Vamos pa' que coco</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#091d2e",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#e8f2ff",
+                        "tertiary-fixed": "#ffdad2",
+                        "on-secondary-container": "#6f5900",
+                        "surface-tint": "#a23f00",
+                        "on-primary-container": "#fffbff",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffe084",
+                        "on-tertiary-fixed": "#2b1611",
+                        "on-secondary-fixed": "#231b00",
+                        "surface-dim": "#c9dcf3",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#8c7166",
+                        "tertiary-fixed-dim": "#e5beb5",
+                        "on-secondary-fixed-variant": "#574500",
+                        "inverse-surface": "#203243",
+                        "error": "#ba1a1a",
+                        "on-background": "#091d2e",
+                        "secondary-fixed-dim": "#eec209",
+                        "on-primary-fixed": "#351000",
+                        "surface": "#f7f9ff",
+                        "on-primary-fixed-variant": "#7c2e00",
+                        "outline-variant": "#e0c0b2",
+                        "secondary": "#735c00",
+                        "tertiary-container": "#8d6d66",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#d1e4fb",
+                        "secondary-container": "#fed023",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#ffb595",
+                        "primary-fixed": "#ffdbcd",
+                        "tertiary": "#73554e",
+                        "inverse-primary": "#ffb595",
+                        "primary-container": "#c64f00",
+                        "surface-container-high": "#d9eaff",
+                        "surface-container": "#e3efff",
+                        "surface-container-low": "#edf4ff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#5c403a",
+                        "on-surface-variant": "#594238",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f7f9ff",
+                        "background": "#f7f9ff",
+                        "primary": "#9e3d00",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-variant": "#d1e4fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "touch-target": "48px",
+                        "margin-desktop": "32px",
+                        "margin-tablet": "24px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "ticket-item": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-xl": ["Inter"],
+                        "headline-md": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "ticket-item": ["22px", { "lineHeight": "26px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-xl": ["20px", { "lineHeight": "20px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col md:flex-row">
+<!-- Top Navigation (Mobile Only) -->
+<header class="md:hidden w-full h-16 sticky top-0 z-40 bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-margin-mobile">
+<button aria-label="Volver" class="text-on-surface-variant p-2">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary">Caja</span>
+<div class="w-10"></div> <!-- Spacer for center alignment -->
+</header>
+<!-- Side Navigation (Desktop/Tablet) -->
+<nav class="h-screen w-64 fixed left-0 top-0 hidden md:flex flex-col bg-surface-container-low border-r border-outline-variant shadow-sm py-6 z-50">
+<div class="px-6 mb-8 flex flex-col items-start gap-4">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A stylized, modern geometric logo representing a tropical coconut and a coastal breeze. Warm colors like terracotta and sand. Minimalist design suitable for a high-end restaurant." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXcCLbD8ODWSQQJ8SBFHtWvj0-u4huWpUyMVhNhE9842Qi5rjQFZbo8KyyNAUASx3zvNtkCWl5A34PHeWc3cFXKmCn7u919-SSxlOc81uNcCIuaOUXPjCmTVKa479ot3PoJifHoJ2IttJyhVA-9actY2W56ZmPJ4GCiGFRN25_Gp0iFtWFZvPl54BIklaXIVAoEi_JC_aQmDilbddi_ax6-Y9ZIv5nuWze6itx7E8I4aAw88x8bVE1chVRvlG7psSNB-wN9s7hMvc">
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary leading-tight">Vamos pa'<br>que coco</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Gestión de Restaurante</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary rounded-xl py-3 px-4 font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-on-primary-fixed transition-colors shadow-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+                Nuevo Pedido
+            </button>
+</div>
+<div class="flex-1 overflow-y-auto space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-colors rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-colors rounded-xl" href="#">
+<span class="material-symbols-outlined">table_restaurant</span>
+<span class="font-label-md text-label-md">Mesas</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-colors rounded-xl" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-label-md text-label-md">Cocina</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-colors rounded-xl" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Inventario</span>
+</a>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 mx-2 scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">point_of_sale</span>
+<span class="font-label-md text-label-md">Caja</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-colors rounded-xl" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md text-label-md">Personal</span>
+</a>
+</div>
+<div class="mt-auto px-2">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-colors rounded-xl" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Cerrar Sesión</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-margin-mobile md:p-margin-desktop bg-surface-bright pb-24 md:pb-margin-desktop min-h-screen">
+<div class="max-w-7xl mx-auto">
+<!-- Page Header -->
+<div class="hidden md:flex justify-between items-end mb-8 border-b border-outline-variant pb-4">
+<div>
+<div class="flex items-center gap-2 text-on-surface-variant mb-2">
+<a class="hover:text-primary" href="#"><span class="material-symbols-outlined">arrow_back</span></a>
+<span class="font-body-md text-body-md">Volver a Mesas</span>
+</div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Caja: Cuenta Ángel</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Mesa 12 • 4 Personas • Atendido por Juan P.</p>
+</div>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline rounded-lg text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">print</span>
+<span class="font-label-md text-label-md">Pre-cuenta</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline rounded-lg text-error hover:bg-error-container transition-colors">
+<span class="material-symbols-outlined">cancel</span>
+<span class="font-label-md text-label-md">Anular</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid Layout for Checkout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Order Summary (Ticket) -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm flex-1 flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6 border-b border-outline-variant pb-4">Detalle del Pedido</h3>
+<!-- Items List -->
+<div class="flex-1 overflow-y-auto space-y-4 pr-2 mb-6">
+<!-- Item 1 -->
+<div class="flex justify-between items-start pb-4 border-b border-surface-variant">
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-label-xl text-label-xl text-primary">2x</span>
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">Arepa Pelúa</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant ml-8">Sin tomate, extra queso</p>
+</div>
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">$12.00</span>
+</div>
+<!-- Item 2 -->
+<div class="flex justify-between items-start pb-4 border-b border-surface-variant">
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-label-xl text-label-xl text-primary">1x</span>
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">Cachapa con Queso</span>
+</div>
+</div>
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">$8.50</span>
+</div>
+<!-- Item 3 -->
+<div class="flex justify-between items-start pb-4 border-b border-surface-variant">
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-label-xl text-label-xl text-primary">3x</span>
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">Jugo de Papelón</span>
+</div>
+</div>
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">$9.00</span>
+</div>
+</div>
+<!-- Totals Section -->
+<div class="bg-surface-container-low rounded-xl p-5 space-y-3">
+<div class="flex justify-between text-on-surface-variant">
+<span class="font-body-lg text-body-lg">Subtotal</span>
+<span class="font-body-lg text-body-lg">$29.50</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span class="font-body-lg text-body-lg">IVA (16%)</span>
+<span class="font-body-lg text-body-lg">$4.72</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span class="font-body-lg text-body-lg flex items-center gap-1">Propina (10%) <span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-primary">edit</span></span>
+<span class="font-body-lg text-body-lg">$2.95</span>
+</div>
+<div class="pt-3 border-t border-outline-variant flex justify-between items-center mt-2">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">TOTAL</span>
+<span class="font-headline-lg text-headline-lg font-black text-primary">$37.17</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Payment Logic -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<!-- Payment Methods -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Método de Pago</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<button class="h-24 flex flex-col items-center justify-center gap-2 border-2 border-primary bg-primary-container text-on-primary-container rounded-xl transition-all shadow-md relative overflow-hidden">
+<div class="absolute inset-0 bg-primary opacity-10"></div>
+<span class="material-symbols-outlined text-[32px]">payments</span>
+<span class="font-label-md text-label-md">Efectivo</span>
+<div class="absolute top-2 right-2 bg-primary text-on-primary rounded-full w-5 h-5 flex items-center justify-center"><span class="material-symbols-outlined text-[14px]">check</span></div>
+</button>
+<button class="h-24 flex flex-col items-center justify-center gap-2 border border-outline bg-surface text-on-surface rounded-xl hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[32px] text-on-surface-variant">credit_card</span>
+<span class="font-label-md text-label-md">Tarjeta</span>
+</button>
+<button class="h-24 flex flex-col items-center justify-center gap-2 border border-outline bg-surface text-on-surface rounded-xl hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[32px] text-on-surface-variant">account_balance</span>
+<span class="font-label-md text-label-md">Transf.</span>
+</button>
+<button class="h-24 flex flex-col items-center justify-center gap-2 border border-outline bg-surface text-on-surface rounded-xl hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[32px] text-on-surface-variant">qr_code_scanner</span>
+<span class="font-label-md text-label-md">Pago Móvil</span>
+</button>
+</div>
+<div class="mt-4 flex justify-end">
+<button class="text-primary font-label-md text-label-md flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[18px]">add_circle</span> Pago Múltiple
+                            </button>
+</div>
+</div>
+<!-- Cash Calculator (Visible only when Cash is selected) -->
+<div class="bg-surface-container-low border border-outline-variant rounded-2xl p-6 shadow-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Calculadora de Cambio</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Input -->
+<div>
+<label class="block font-body-lg text-body-lg text-on-surface-variant mb-2">Monto Recibido</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 font-headline-md text-headline-md text-on-surface-variant">$</span>
+<input class="w-full h-[64px] pl-10 pr-12 text-right font-headline-lg text-headline-lg text-on-surface bg-surface border-2 border-outline-variant rounded-xl focus:border-primary focus:ring-0" type="text" value="50.00">
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-error">
+<span class="material-symbols-outlined">backspace</span>
+</button>
+</div>
+<div class="flex gap-2 mt-4">
+<button class="flex-1 py-3 bg-surface border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container">$40</button>
+<button class="flex-1 py-3 bg-primary-container text-on-primary-container border-2 border-primary rounded-lg font-label-md text-label-md">$50</button>
+<button class="flex-1 py-3 bg-surface border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container">$100</button>
+</div>
+</div>
+<!-- Output -->
+<div class="flex flex-col justify-center space-y-4 bg-secondary-container/20 p-6 rounded-xl border border-secondary-container">
+<div>
+<p class="font-body-md text-body-md text-on-surface-variant">Total a Pagar</p>
+<p class="font-headline-md text-headline-md text-on-surface">$37.17</p>
+</div>
+<div class="w-full h-px bg-outline-variant"></div>
+<div>
+<p class="font-body-md text-body-md text-on-surface-variant">Cambio a Entregar</p>
+<p class="font-display-lg text-display-lg text-primary">$12.83</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Finalize Action -->
+<div class="mt-auto pt-4">
+<button class="w-full h-20 bg-primary text-on-primary rounded-2xl flex items-center justify-between px-8 hover:bg-on-primary-fixed-variant transition-all shadow-lg active:scale-[0.98]">
+<span class="font-headline-md text-headline-md font-bold">Finalizar Pago</span>
+<div class="flex items-center gap-4">
+<span class="font-headline-lg text-headline-lg font-black">$37.17</span>
+<span class="material-symbols-outlined text-[32px]">arrow_forward</span>
+</div>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 h-20 border-t border-outline-variant bg-surface/90 backdrop-blur-md shadow-[0_-4px_10px_rgba(0,0,0,0.05)] flex justify-around items-center px-4 pb-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant w-16" href="#">
+<span class="material-symbols-outlined mb-1">table_restaurant</span>
+<span class="font-label-md text-label-md text-[10px]">Mesas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant w-16" href="#">
+<span class="material-symbols-outlined mb-1">restaurant</span>
+<span class="font-label-md text-label-md text-[10px]">Cocina</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-4 py-1 w-20" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">point_of_sale</span>
+<span class="font-label-md text-label-md text-[10px] font-bold">Caja</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant w-16" href="#">
+<span class="material-symbols-outlined mb-1">menu</span>
+<span class="font-label-md text-label-md text-[10px]">Más</span>
+</a>
+</nav>
+</body></html>

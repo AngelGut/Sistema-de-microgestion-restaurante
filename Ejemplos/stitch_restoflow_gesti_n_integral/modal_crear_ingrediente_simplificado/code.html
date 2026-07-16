@@ -1,0 +1,212 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Crear Ingrediente - Vamos pa' que coco</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#73554e",
+                        "surface-container": "#e3efff",
+                        "background": "#f7f9ff",
+                        "surface-variant": "#d1e4fb",
+                        "error-container": "#ffdad6",
+                        "outline": "#8c7166",
+                        "surface": "#f7f9ff",
+                        "tertiary-fixed-dim": "#e5beb5",
+                        "inverse-primary": "#ffb595",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#e0c0b2",
+                        "tertiary-fixed": "#ffdad2",
+                        "on-primary-fixed-variant": "#7c2e00",
+                        "surface-bright": "#f7f9ff",
+                        "on-surface": "#091d2e",
+                        "surface-dim": "#c9dcf3",
+                        "on-error-container": "#93000a",
+                        "secondary": "#735c00",
+                        "on-secondary-container": "#6f5900",
+                        "surface-container-high": "#d9eaff",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#edf4ff",
+                        "on-tertiary-fixed-variant": "#5c403a",
+                        "tertiary-container": "#8d6d66",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "secondary-fixed-dim": "#eec209",
+                        "primary-container": "#c64f00",
+                        "primary-fixed-dim": "#ffb595",
+                        "on-surface-variant": "#594238",
+                        "on-tertiary-container": "#fffbff",
+                        "inverse-surface": "#203243",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#a23f00",
+                        "secondary-fixed": "#ffe084",
+                        "primary": "#9e3d00",
+                        "inverse-on-surface": "#e8f2ff",
+                        "surface-container-highest": "#d1e4fb",
+                        "secondary-container": "#fed023",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-secondary-fixed": "#231b00",
+                        "on-background": "#091d2e",
+                        "primary-fixed": "#ffdbcd",
+                        "on-tertiary-fixed": "#2b1611",
+                        "on-primary-fixed": "#351000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target": "48px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "margin-tablet": "24px",
+                        "base": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "ticket-item": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "label-xl": ["Inter"],
+                        "headline-lg": ["Montserrat"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "ticket-item": ["22px", { "lineHeight": "26px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-xl": ["20px", { "lineHeight": "20px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen relative font-body-md overflow-hidden">
+<!-- Mocked Background UI (Inventario) to show overlay context -->
+<div class="h-screen w-full flex opacity-40 blur-[2px] pointer-events-none">
+<!-- SideNav Mock -->
+<aside class="w-64 bg-surface-container-low border-r border-outline-variant flex flex-col h-full py-6 px-4 gap-2 shadow-sm">
+<div class="mb-8 px-4">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Vamos pa' que coco</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Turno de Almuerzo</p>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant rounded-lg" href="#"><span class="material-symbols-outlined">grid_view</span> <span class="font-label-md text-label-md">Mesas</span></a>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg font-semibold" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span> <span class="font-label-md text-label-md">Inventario</span></a>
+</nav>
+</aside>
+<main class="flex-1 p-margin-desktop bg-surface">
+<header class="flex justify-between items-center mb-8">
+<h2 class="font-headline-lg text-headline-lg font-extrabold text-primary">Gestión de Inventario</h2>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md text-label-md shadow-md">NUEVO INGREDIENTE</button>
+</header>
+<div class="grid grid-cols-4 gap-6">
+<!-- Mock Cards -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-[#EAECEE] shadow-sm">
+<h3 class="font-label-xl text-label-xl text-on-surface mb-2">Harina PAN</h3>
+<p class="text-3xl font-bold text-primary mb-1">45 Kg</p>
+<span class="inline-block px-3 py-1 bg-surface-container-highest text-on-surface-variant rounded-full text-xs font-semibold">Stock Normal</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-[#EAECEE] shadow-sm">
+<h3 class="font-label-xl text-label-xl text-on-surface mb-2">Carne Mechada</h3>
+<p class="text-3xl font-bold text-error mb-1">5 Kg</p>
+<span class="inline-block px-3 py-1 bg-error-container text-on-error-container rounded-full text-xs font-semibold">Alerta Stock Mínimo</span>
+</div>
+</div>
+</main>
+</div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 bg-inverse-surface/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+<!-- Modal Container (Level 2 Elevation with High Diffusion Shadow) -->
+<div class="bg-surface-container-lowest w-full max-w-lg rounded-xl shadow-[0px_16px_48px_-12px_rgba(211,84,0,0.15)] flex flex-col max-h-[921px] overflow-hidden transform transition-all duration-300 scale-100 opacity-100">
+<!-- Modal Header -->
+<div class="px-8 py-6 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary m-0">Crear Ingrediente</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Añade un nuevo insumo al catálogo.</p>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container-highest p-2 rounded-full transition-colors h-touch-target w-touch-target flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+</div>
+<!-- Modal Body (Form) -->
+<div class="p-8 overflow-y-auto flex-1 bg-surface-container-lowest">
+<form class="flex flex-col gap-6">
+<!-- Input: Nombre del Ingrediente -->
+<div class="flex flex-col gap-2 relative">
+<label class="font-label-md text-label-md text-on-surface" for="ingrediente_nombre">Nombre del ingrediente</label>
+<div class="relative flex items-center">
+<input class="w-full h-touch-target px-4 border border-outline rounded-lg bg-surface text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all pr-12" id="ingrediente_nombre" name="ingrediente_nombre" placeholder="Ej: Queso Guayanés" type="text">
+<!-- Clear Button -->
+<button class="absolute right-2 text-outline hover:text-primary p-2 flex items-center justify-center h-full" type="button">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+</div>
+<!-- Row: Dropdowns -->
+<div class="grid grid-cols-1 gap-6">
+<!-- Select: Tipo de Ingrediente -->
+<!-- Select: Unidad -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="ingrediente_unidad">Unidad de Medida</label>
+<div class="relative">
+<select class="w-full h-touch-target px-4 border border-outline rounded-lg bg-surface text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none appearance-none cursor-pointer" id="ingrediente_unidad" name="ingrediente_unidad">
+<option disabled="" selected="" value="">Seleccione unidad...</option>
+<option value="kg">Kilogramos (Kg)</option>
+<option value="g">Gramos (g)</option>
+<option value="l">Litros (L)</option>
+<option value="ml">Mililitros (ml)</option>
+<option value="ud">Unidades (Ud)</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-on-surface-variant">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Input: Alerta de Stock -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="ingrediente_alerta">Stock Mínimo (Alerta)</label>
+<p class="text-sm text-on-surface-variant mb-1">Te avisaremos cuando el inventario caiga por debajo de este nivel.</p>
+<div class="relative flex items-center max-w-[200px]">
+<span class="absolute left-4 text-error font-bold flex items-center">
+<span class="material-symbols-outlined mr-1 text-lg">warning</span>
+</span>
+<input class="w-full h-touch-target pl-12 pr-4 border border-outline rounded-lg bg-surface text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" id="ingrediente_alerta" min="0" name="ingrediente_alerta" placeholder="0.00" step="0.1" type="number">
+</div>
+</div>
+</form>
+</div>
+<!-- Modal Footer -->
+<div class="px-8 py-6 border-t border-outline-variant bg-surface flex justify-end gap-4 items-center">
+<button class="h-touch-target px-6 py-2 rounded-lg font-label-md text-label-md text-primary hover:bg-surface-container-highest transition-colors flex items-center justify-center" type="button">
+                    CANCELAR
+                </button>
+<button class="h-touch-target px-8 py-2 rounded-lg font-label-md text-label-md bg-primary text-on-primary shadow-sm hover:shadow-md hover:bg-primary-container transition-all flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">save</span>
+                    GUARDAR INGREDIENTE
+                </button>
+</div>
+</div>
+</div>
+</body></html>

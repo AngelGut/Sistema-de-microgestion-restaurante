@@ -1,0 +1,405 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Historial de Cuentas y Auditoría - Vamos pa' que coco</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#e5beb5",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#c9dcf3",
+                        "outline": "#8c7166",
+                        "surface-tint": "#a23f00",
+                        "on-secondary-fixed-variant": "#574500",
+                        "tertiary-container": "#8d6d66",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#ffe084",
+                        "on-tertiary-fixed": "#2b1611",
+                        "surface-container-high": "#d9eaff",
+                        "outline-variant": "#e0c0b2",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#594238",
+                        "secondary-fixed-dim": "#eec209",
+                        "on-tertiary-container": "#fffbff",
+                        "background": "#f7f9ff",
+                        "tertiary-fixed": "#ffdad2",
+                        "on-primary-fixed": "#351000",
+                        "inverse-surface": "#203243",
+                        "surface-variant": "#d1e4fb",
+                        "on-tertiary-fixed-variant": "#5c403a",
+                        "on-primary-container": "#fffbff",
+                        "on-secondary-container": "#6f5900",
+                        "surface-container-highest": "#d1e4fb",
+                        "on-background": "#091d2e",
+                        "primary-container": "#c64f00",
+                        "surface-container-low": "#edf4ff",
+                        "surface-bright": "#f7f9ff",
+                        "surface": "#f7f9ff",
+                        "secondary-container": "#fed023",
+                        "primary-fixed-dim": "#ffb595",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#e8f2ff",
+                        "on-surface": "#091d2e",
+                        "primary-fixed": "#ffdbcd",
+                        "primary": "#9e3d00",
+                        "on-primary-fixed-variant": "#7c2e00",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e3efff",
+                        "tertiary": "#73554e",
+                        "inverse-primary": "#ffb595",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#231b00",
+                        "secondary": "#735c00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target": "48px",
+                        "base": "8px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "margin-tablet": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "label-xl": ["Inter"],
+                        "display-lg": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "ticket-item": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "label-xl": ["20px", { "lineHeight": "20px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "ticket-item": ["22px", { "lineHeight": "26px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[style*="FILL: 1"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Glassmorphism utility for modern look */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        
+        /* Custom scrollbar for tables */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- Side Navigation -->
+<aside class="bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none h-screen w-64 fixed left-0 top-0 hidden lg:flex flex-col z-50">
+<div class="flex flex-col h-full p-4 gap-2">
+<!-- Brand -->
+<div class="px-6 mb-8 mt-6">
+<h1 class="font-headline-lg text-headline-lg font-black text-primary dark:text-primary-fixed-dim leading-tight">Vamos pa'<br>que coco</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Gestión de Restaurante</p>
+</div>
+<!-- CTA -->
+<div class="px-4 mt-6">
+<button class="w-full bg-primary text-on-primary rounded-xl py-3 flex items-center justify-center gap-2 font-label-md text-label-md hover:opacity-90 transition-opacity shadow-sm">
+<span class="material-symbols-outlined">add</span>
+                    Nuevo Pedido
+                </button>
+</div>
+<!-- Nav Links -->
+<nav class="flex-1 flex flex-col gap-2 overflow-y-auto">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-inverse-on-surface px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-inverse-on-surface px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">table_restaurant</span>
+                    Mesas
+                </a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-inverse-on-surface px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">restaurant</span>Cocina</a>
+<a class="flex items-center gap-3 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl px-4 py-3 mx-2 font-label-md text-label-md scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+                    Historial
+                </a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-inverse-on-surface px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">inventory_2</span>Inventario</a>
+</nav>
+<!-- Bottom User Profile -->
+<div class="mt-auto px-2 pt-6">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-inverse-on-surface px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">badge</span>
+                    Personal
+                </a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-inverse-on-surface px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Ajustes
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-64 flex flex-col min-h-screen">
+<!-- Top App Bar -->
+<header class="docked full-width top-0 sticky z-40 border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none bg-surface dark:bg-on-background h-16 px-6 flex justify-between items-center w-full">
+<!-- Mobile Menu Toggle (Visible on small screens) -->
+<button class="lg:hidden text-on-surface hover:bg-surface-container dark:hover:bg-inverse-surface rounded-full p-2 transition-all">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Search Bar / Title Area -->
+<div class="flex items-center gap-4 flex-1">
+<h2 class="hidden md:block font-headline-md text-headline-md font-bold text-on-surface">Historial de Cuentas y Auditoría</h2>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-2">
+<div class="relative focus-within:ring-2 focus-within:ring-primary rounded-full hidden md:flex items-center bg-surface-container-low px-4 h-10 w-64 mr-4">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none outline-none w-full text-sm font-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 p-0" placeholder="Buscar mesa o cliente..." type="text">
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface rounded-full p-2 transition-all w-10 h-10 flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface rounded-full p-2 transition-all w-10 h-10 flex items-center justify-center">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="ml-2 w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Avatar del administrador" class="w-full h-full object-cover" data-alt="A professional headshot of a restaurant manager in a brightly lit office setting, warm tone, smiling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOD9Qrzlp6jaq8M8V0jaO3Z5u0mJ2TvwcfRmec1h5JXanTYRne49gFNiIk1ofkTfbQbc74kBzpNzvsKQAwcT0D0myWeZVMKTZvZsYFFX1C0VlgQ35lVvHcTSmgDxvR4Z0-zZbF4pEbsZW_KIR6UjFt9rSrAEg8-LKqh7T83tz40-NNmTWYU7K0BK5_0ZX6mKp0U1y0h66uZ1m_jZ-K4P7Ekbue1rVVyPGuvDnmo5R8RmWuVkXS24WQY-a31UNI95ON4qN3QhCPqF0">
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-6 md:p-8 flex-1 overflow-y-auto space-y-8 bg-surface-bright">
+<!-- Filters & Controls Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-surface rounded-xl p-4 border border-outline-variant shadow-sm">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant mr-2 flex items-center"><span class="material-symbols-outlined mr-1 text-sm">filter_list</span> Filtros:</span>
+<!-- Date Filters Group -->
+<div class="flex bg-surface-container-low rounded-lg p-1 border border-outline-variant">
+<button class="px-4 py-2 text-sm font-label-md rounded-md bg-secondary-container text-on-secondary-container transition-colors">Hoy</button>
+<button class="px-4 py-2 text-sm font-label-md rounded-md text-on-surface-variant hover:bg-surface-container-high transition-colors">Semana</button>
+<button class="px-4 py-2 text-sm font-label-md rounded-md text-on-surface-variant hover:bg-surface-container-high transition-colors">Mes</button>
+</div>
+<!-- Date Picker Placeholder -->
+<button class="flex items-center gap-2 px-4 py-2 bg-surface border border-outline-variant rounded-lg text-sm font-body-md text-on-surface hover:bg-surface-container-low h-[38px]">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+                        Personalizado
+                    </button>
+</div>
+<div class="flex items-center gap-2 w-full md:w-auto">
+<button class="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-surface border border-outline-variant rounded-lg text-sm font-label-md text-on-surface hover:bg-surface-container-low h-[38px]">
+<span class="material-symbols-outlined text-sm">download</span>
+                        Exportar
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout for Main Content -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column: Cuentas Pagadas (Takes up more space) -->
+<div class="lg:col-span-2 space-y-6">
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col h-full border border-outline-variant bg-surface">
+<div class="px-6 py-5 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-headline-md text-lg font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">receipt_long</span>
+                                Cuentas Cerradas
+                            </h3>
+<span class="bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full text-xs font-label-md">Total: 45 Hoy</span>
+</div>
+<div class="overflow-x-auto custom-scrollbar flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-sm">
+<th class="px-6 py-4 font-semibold whitespace-nowrap">ID Cuenta</th>
+<th class="px-6 py-4 font-semibold">Mesa / Ref</th>
+<th class="px-6 py-4 font-semibold">Cliente</th>
+<th class="px-6 py-4 font-semibold">Hora</th>
+<th class="px-6 py-4 font-semibold">Método</th>
+<th class="px-6 py-4 font-semibold text-right">Total</th>
+<th class="px-6 py-4 font-semibold text-center">Acción</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-md text-sm">
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-4 font-medium text-on-surface">#001-492</td>
+<td class="px-6 py-4">Mesa 04</td>
+<td class="px-6 py-4">Consumidor Final</td>
+<td class="px-6 py-4 text-on-surface-variant">14:30</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 bg-surface-variant text-on-surface-variant px-2 py-1 rounded text-xs font-medium">
+<span class="material-symbols-outlined text-[14px]">point_of_sale</span> Punto
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right font-bold text-on-surface">$ 45.50</td>
+<td class="px-6 py-4 text-center">
+<button class="text-primary hover:bg-primary-container hover:text-on-primary-container p-2 rounded-full transition-colors inline-flex" title="Ver Detalle">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-4 font-medium text-on-surface">#001-491</td>
+<td class="px-6 py-4">Barra 02</td>
+<td class="px-6 py-4">Juan Pérez</td>
+<td class="px-6 py-4 text-on-surface-variant">14:15</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 bg-surface-variant text-on-surface-variant px-2 py-1 rounded text-xs font-medium">
+<span class="material-symbols-outlined text-[14px]">payments</span> Efectivo
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right font-bold text-on-surface">$ 12.00</td>
+<td class="px-6 py-4 text-center">
+<button class="text-primary hover:bg-primary-container hover:text-on-primary-container p-2 rounded-full transition-colors inline-flex" title="Ver Detalle">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors group bg-surface-container-low border-l-4 border-l-primary">
+<td class="px-6 py-4 font-medium text-on-surface">#001-490</td>
+<td class="px-6 py-4">Mesa 12</td>
+<td class="px-6 py-4">María López</td>
+<td class="px-6 py-4 text-on-surface-variant">13:50</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 bg-surface-variant text-on-surface-variant px-2 py-1 rounded text-xs font-medium">
+<span class="material-symbols-outlined text-[14px]">account_balance</span> Zelle
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right font-bold text-on-surface">$ 85.00</td>
+<td class="px-6 py-4 text-center">
+<button class="text-primary hover:bg-primary-container hover:text-on-primary-container p-2 rounded-full transition-colors inline-flex" title="Ver Detalle">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination footer -->
+<div class="px-6 py-4 border-t border-outline-variant flex items-center justify-between bg-surface-container-lowest">
+<span class="text-sm text-on-surface-variant">Mostrando 1-3 de 45</span>
+<div class="flex gap-1">
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Auditoría de Cancelaciones & Detail View Preview -->
+<div class="space-y-6">
+<!-- Auditoría Section (Based on instructions) -->
+<div class="bg-surface rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col h-[400px]">
+<div class="px-5 py-4 border-b border-outline-variant bg-error-container/20 flex items-center gap-2">
+<span class="material-symbols-outlined text-error">gavel</span>
+<h3 class="font-headline-md text-base font-semibold text-on-surface">Auditoría Cancelaciones</h3>
+</div>
+<div class="p-4 flex-1 overflow-y-auto space-y-4 custom-scrollbar bg-surface-container-lowest">
+<!-- Cancellation Card 1 -->
+<div class="p-3 border border-error/20 bg-error-container/10 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md font-bold text-on-surface">Mesa 08</span>
+<span class="text-xs text-on-surface-variant">14:05</span>
+</div>
+<div class="text-sm font-body-md text-on-surface mb-2">
+<span class="font-medium">Canceló:</span> Ana Gómez (Caja)
+                                </div>
+<div class="bg-surface rounded p-2 text-sm italic text-on-surface-variant border-l-2 border-error">
+                                    "Cliente cambió de idea, se retiró antes de que saliera el plato."
+                                </div>
+<div class="mt-2 text-right">
+<span class="text-xs font-bold text-error">-$ 24.50</span>
+</div>
+</div>
+<!-- Cancellation Card 2 -->
+<div class="p-3 border border-error/20 bg-error-container/10 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md font-bold text-on-surface">Para Llevar #42</span>
+<span class="text-xs text-on-surface-variant">11:30</span>
+</div>
+<div class="text-sm font-body-md text-on-surface mb-2">
+<span class="font-medium">Canceló:</span> Carlos R. (Gerente)
+                                </div>
+<div class="bg-surface rounded p-2 text-sm italic text-on-surface-variant border-l-2 border-error">
+                                    "Error al tipear el pedido, se volvió a cargar correctamente en ticket #43."
+                                </div>
+<div class="mt-2 text-right">
+<span class="text-xs font-bold text-error">-$ 15.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- "Nota" Detail View (Read Only Placeholder for UI completeness based on sketch) -->
+<div class="bg-surface-container rounded-xl p-5 border border-outline-variant shadow-sm relative overflow-hidden">
+<!-- Decorative top accent mimicking a ticket -->
+<div class="absolute top-0 left-0 w-full h-1 bg-tertiary"></div>
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-headline-md text-sm font-bold text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">info</span> Vista Rápida
+                            </h4>
+<span class="text-xs bg-surface text-on-surface-variant px-2 py-1 rounded border border-outline-variant">Solo Lectura</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant mb-4 italic">
+                            Selecciona una cuenta en la tabla para ver sus detalles aquí sin necesidad de entrar a la pestaña de edición completa.
+                        </p>
+<!-- Mockup of a selected ticket -->
+<div class="bg-surface p-4 rounded border border-outline-variant shadow-sm opacity-50 grayscale">
+<div class="flex justify-between border-b border-outline-variant pb-2 mb-2">
+<span class="font-bold text-sm">#001-490</span>
+<span class="text-sm text-on-surface-variant">Mesa 12</span>
+</div>
+<ul class="text-sm space-y-1 mb-2">
+<li class="flex justify-between"><span class="">2x Arepa Pelúa</span> <span class="">$12.00</span></li>
+<li class="flex justify-between"><span class="">1x Cachapa c/Queso</span> <span class="">$8.50</span></li>
+</ul>
+<div class="flex justify-between font-bold pt-2 border-t border-outline-variant">
+<span class="">Total</span>
+<span class="">$20.50</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+</body></html>
