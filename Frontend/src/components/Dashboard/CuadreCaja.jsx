@@ -81,14 +81,26 @@ export function CuadreCaja() {
         <TotalCard label="Otros" valor={totales.otros} icon="more_horiz" />
       </div>
 
-      <div className="bg-primary-container border border-primary rounded-xl p-6 shadow-sm flex justify-between items-center">
-        <div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="bg-primary-container border border-primary rounded-xl p-6 shadow-sm flex flex-col justify-center">
           <div className="font-inter text-label-md text-on-primary-container">Total recaudado</div>
           <div className="font-montserrat text-display-lg text-on-primary-container">
             {formatPrecio(totales.total_recaudado)}
           </div>
           <div className="font-inter text-body-md text-on-primary-container mt-1">
             {totales.cuentas_incluidas} cuenta(s) por cerrar
+          </div>
+        </div>
+
+        <div className="bg-secondary-container border border-secondary rounded-xl p-6 shadow-sm flex flex-col justify-center">
+          <div className="font-inter text-label-md text-on-secondary-container flex items-center gap-2">
+            <Icon name="volunteer_activism" className="text-lg" /> Propinas
+          </div>
+          <div className="font-montserrat text-display-lg text-on-secondary-container">
+            {formatPrecio(totales.propinas)}
+          </div>
+          <div className="font-inter text-body-md text-on-secondary-container mt-1">
+            Ya incluidas arriba — esto es lo que le corresponde al mesero
           </div>
         </div>
       </div>

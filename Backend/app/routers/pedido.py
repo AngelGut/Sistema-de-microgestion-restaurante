@@ -17,6 +17,7 @@ from app.services.pedido_service import (
     obtener_pedido,
     cambiar_estado_pedido,
     cancelar_pedido,
+    editar_pedido,
     obtener_pedidos_por_estado,
 )
 from app.services.printer_service import imprimir_comanda, imprimir_anulacion
@@ -54,6 +55,17 @@ class PedidoEstadoRequest(BaseModel):
 
     class Config:
         json_schema_extra = {"example": {"estado": "en_proceso"}}
+
+
+class PedidoEditarRequest(BaseModel):
+    cantidad: int = Field(..., gt=0, description="Debe ser > 0")
+    especificaciones: dict = Field(default=None, description="Reemplaza las anteriores")
+    adicionales_ids: list[int] = Field(default=None, description="Reemplaza los anteriores")
+
+    class Config:
+        json_schema_extra = {
+            "example": {"cantidad": 2, "especificaciones": {"sin_cebolla": True}}
+        }
 
 
 class PedidoCancelarRequest(BaseModel):
@@ -204,6 +216,69 @@ async def cambiar_estado_pedido_endpoint(
 
 
 # ============================================================================
+# PUT /pedidos/{pedido_id}/editar - Corregir pedido (mesero)
+# ============================================================================
+
+
+@router.put(
+    "/{pedido_id}/editar",
+    response_model=dict,
+    summary="Editar pedido ya enviado",
+    description="Corrige cantidad/ingredientes/adicionales de un pedido que aún no fue entregado. Marca al ticket como editado para que cocina lo note.",
+)
+async def editar_pedido_endpoint(
+    pedido_id: int, request: PedidoEditarRequest, db: Session = Depends(get_db)
+):
+    """
+    PUT /api/pedidos/101/editar
+    {
+      "cantidad": 2,
+      "especificaciones": {"sin_cebolla": true},
+      "adicionales_ids": [3]
+    }
+
+    ERROR 400 - ya no editable:
+    {
+      "detail": "No se puede editar un pedido en estado 'entregado'"
+    }
+    """
+    pedido = obtener_pedido(db, pedido_id)
+
+    if not pedido:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Pedido {pedido_id} no existe",
+        )
+
+    try:
+        pedido_editado = editar_pedido(
+            db=db,
+            pedido_id=pedido_id,
+            cantidad=request.cantidad,
+            especificaciones=request.especificaciones,
+            adicionales_ids=request.adicionales_ids,
+        )
+
+        resultado = {
+            "id": pedido_editado.id,
+            "cuenta_id": pedido_editado.cuenta_id,
+            "producto": pedido_editado.producto.nombre,
+            "cantidad": pedido_editado.cantidad,
+            "precio_unitario": pedido_editado.precio_unitario,
+            "especificaciones": pedido_editado.especificaciones,
+            "estado": pedido_editado.estado,
+            "editado_en": pedido_editado.editado_en.isoformat(),
+        }
+
+        await manager.broadcast("pedido_editado", resultado)
+
+        return resultado
+
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
+
+# ============================================================================
 # DELETE /pedidos/{pedido_id} - Cancelar pedido (mesero)
 # ============================================================================
 
@@ -342,6 +417,7 @@ def listar_pedidos_por_estado(estado: str = "espera", db: Session = Depends(get_
                 "estado": pedido.estado,
                 "created_at": pedido.created_at.isoformat(),
                 "tiempo_espera_minutos": round(tiempo_espera, 1),
+                "editado_en": pedido.editado_en.isoformat() if pedido.editado_en else None,
             }
         )
 

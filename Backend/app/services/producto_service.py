@@ -35,13 +35,15 @@ def obtener_todos_productos(db: Session, solo_activos: bool = True) -> list[Prod
 
 def obtener_producto(db: Session, producto_id: int) -> Producto | None:
     """
-    Obtiene un producto específico.
+    Obtiene un producto específico (activo o inactivo).
+
+    NOTA: no filtra por `activo` a propósito — se usa tanto para el detalle
+    admin (editar, subir foto, agregar ingredientes/adicionales) como base
+    de `activar_producto`/`desactivar_producto`, y todos esos casos deben
+    poder encontrar productos inactivos. El listado público (menú del
+    mesero) ya filtra activos por su cuenta en `obtener_todos_productos`.
     """
-    return (
-        db.query(Producto)
-        .filter(Producto.id == producto_id, Producto.activo == True)
-        .first()
-    )
+    return db.query(Producto).filter(Producto.id == producto_id).first()
 
 
 def obtener_productos_por_categoria(db: Session, categoria_id: int) -> list[Producto]:
@@ -169,17 +171,13 @@ def activar_producto(db: Session, producto_id: int) -> Producto:
     """
     Reactiva un producto previamente desactivado.
 
-    NOTA: no puede reusar obtener_producto() porque esa función solo busca
-    entre los activos (por diseño, para el menú público) — justo el caso
-    contrario al que necesitamos aquí.
-
     Args:
       producto_id: ID del producto
 
     Returns:
       Producto activado
     """
-    producto = db.query(Producto).filter(Producto.id == producto_id).first()
+    producto = obtener_producto(db, producto_id)
 
     if not producto:
         raise ValueError("Producto no existe")

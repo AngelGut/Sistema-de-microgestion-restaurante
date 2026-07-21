@@ -26,6 +26,7 @@ import os
 from fastapi import FastAPI, WebSocket
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 
 from app.config.database import init_db, SessionLocal
 from app.config.settings import settings
@@ -56,6 +57,15 @@ from app.services.seed_service import crear_actividad_demo
 
 STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")
 os.makedirs(os.path.join(STATIC_DIR, "productos"), exist_ok=True)
+
+# Build de producción del frontend (Frontend/build, generado con `npm run
+# build`). Si no existe, la app sigue funcionando solo como API — útil en
+# desarrollo, donde el frontend corre aparte con `npm start`.
+FRONTEND_BUILD_DIR = os.path.join(
+    os.path.dirname(__file__), "..", "Frontend", "build"
+)
+FRONTEND_BUILD_DIR = os.path.abspath(FRONTEND_BUILD_DIR)
+SIRVE_FRONTEND = os.path.isdir(FRONTEND_BUILD_DIR)
 
 
 @asynccontextmanager
@@ -89,7 +99,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+app.mount("/media", StaticFiles(directory=STATIC_DIR), name="media")
+
+if SIRVE_FRONTEND:
+    app.mount(
+        "/static",
+        StaticFiles(directory=os.path.join(FRONTEND_BUILD_DIR, "static")),
+        name="frontend-static",
+    )
 
 app.include_router(auth.router, prefix="/api")
 app.include_router(mesa.router, prefix="/api")
@@ -113,3 +130,19 @@ async def ws_endpoint(websocket: WebSocket):
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
+
+
+# Sirve el frontend compilado (SPA de React). Debe quedar registrado AL
+# FINAL: si el path pedido coincide con un archivo real del build (ej.
+# favicon.ico, manifest.json) lo sirve tal cual; si no, cae a index.html
+# para que React Router resuelva la ruta del lado del cliente
+# (/tablet, /dashboard/menu, etc). Todo lo de arriba (/api, /ws, /media,
+# /static, /health) ya se resolvió antes de llegar acá.
+if SIRVE_FRONTEND:
+
+    @app.get("/{full_path:path}")
+    async def servir_frontend(full_path: str):
+        archivo = os.path.join(FRONTEND_BUILD_DIR, full_path)
+        if full_path and os.path.isfile(archivo):
+            return FileResponse(archivo)
+        return FileResponse(os.path.join(FRONTEND_BUILD_DIR, "index.html"))

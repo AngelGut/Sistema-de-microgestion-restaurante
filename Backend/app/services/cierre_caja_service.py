@@ -35,18 +35,26 @@ def obtener_cuentas_pendientes(db: Session) -> list[Cuenta]:
 def calcular_totales_pendientes(db: Session) -> dict:
     """
     Suma las cuentas pendientes de cierre, agrupadas por método de pago.
+
+    La propina se suma dentro del total de cada método (es plata real que
+    entró por ese mismo canal — si pagó $10 + $2 de propina por tarjeta, el
+    datáfono cobró $12) y además se reporta aparte en "propinas" para saber
+    cuánto hay que repartirle al mesero.
     """
     cuentas = obtener_cuentas_pendientes(db)
 
     totales = {"efectivo": 0.0, "tarjeta": 0.0, "transferencia": 0.0, "otros": 0.0}
+    propinas = 0.0
 
     for cuenta in cuentas:
         metodo = (cuenta.metodo_pago or "efectivo").lower()
         clave = metodo if metodo in METODOS_CONOCIDOS else "otros"
-        totales[clave] += cuenta.total or 0.0
+        totales[clave] += (cuenta.total or 0.0) + (cuenta.propina or 0.0)
+        propinas += cuenta.propina or 0.0
 
+    totales["propinas"] = propinas
     totales["total_recaudado"] = sum(
-        v for k, v in totales.items() if k != "total_recaudado"
+        v for k, v in totales.items() if k not in ("total_recaudado", "propinas")
     )
     totales["cuentas_incluidas"] = len(cuentas)
 
@@ -72,6 +80,7 @@ def cerrar_caja(db: Session, cajero_usuario_id: int = None) -> CierreCaja:
         total_transferencia=totales["transferencia"],
         total_otros=totales["otros"],
         total_recaudado=totales["total_recaudado"],
+        total_propinas=totales["propinas"],
         cuentas_incluidas=totales["cuentas_incluidas"],
     )
 

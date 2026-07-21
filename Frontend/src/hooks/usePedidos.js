@@ -6,7 +6,12 @@ import {
 } from '../services/pedidoService';
 import { useWebSocket } from './useWebSocket';
 
-const EVENTOS_RELEVANTES = ['pedido_creado', 'pedido_actualizado', 'pedido_cancelado'];
+const EVENTOS_RELEVANTES = [
+  'pedido_creado',
+  'pedido_actualizado',
+  'pedido_cancelado',
+  'pedido_editado',
+];
 
 export function usePedidos(estados) {
   const [pedidos, setPedidos] = useState([]);

@@ -509,7 +509,7 @@ async def subir_foto_producto_endpoint(
     with open(ruta_destino, "wb") as f:
         f.write(contenido)
 
-    imagen_url = f"/static/productos/{nombre_archivo}"
+    imagen_url = f"/media/productos/{nombre_archivo}"
     producto = actualizar_imagen_producto(db, producto_id, imagen_url)
 
     return {"id": producto.id, "imagen_url": producto.imagen_url}

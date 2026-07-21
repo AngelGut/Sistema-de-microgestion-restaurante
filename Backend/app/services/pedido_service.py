@@ -133,6 +133,84 @@ def crear_pedido(
 
 
 # ============================================================================
+# EDITAR PEDIDO
+# ============================================================================
+
+
+def editar_pedido(
+    db: Session,
+    pedido_id: int,
+    cantidad: int,
+    especificaciones: dict = None,
+    adicionales_ids: list[int] = None,
+) -> Pedido:
+    """
+    Corrige un pedido que ya se envió a cocina (alguien se equivocó al
+    tomarlo: cantidad, ingredientes o adicionales).
+
+    Reemplaza cantidad/especificaciones/adicionales por completo (mismo
+    contrato que crear_pedido, no un parche parcial) y marca `editado_en`
+    para que cocina vea la alerta en el ticket.
+
+    Solo se puede editar mientras no se haya entregado ni cancelado —
+    después de eso ya se sirvió, no tiene sentido "corregir".
+
+    Args:
+      pedido_id: ID del pedido
+      cantidad: nueva cantidad
+      especificaciones: dict {sin_cebolla: true, ...} (reemplaza el anterior)
+      adicionales_ids: IDs de adicionales pagados (reemplaza los anteriores)
+
+    Returns:
+      Pedido editado
+
+    Raises:
+      ValueError si el pedido no existe, ya no es editable, o los datos son inválidos
+    """
+    pedido = db.query(Pedido).filter(Pedido.id == pedido_id).first()
+    if not pedido:
+        raise ValueError(f"Pedido {pedido_id} no existe")
+
+    if pedido.estado not in ("espera", "en_proceso"):
+        raise ValueError(
+            f"No se puede editar un pedido en estado '{pedido.estado}'"
+        )
+
+    if cantidad <= 0:
+        raise ValueError("Cantidad debe ser > 0")
+
+    precio_unitario = pedido.producto.precio
+    especificaciones = dict(especificaciones) if especificaciones else {}
+
+    if adicionales_ids:
+        adicionales = (
+            db.query(Adicional)
+            .filter(
+                Adicional.id.in_(adicionales_ids),
+                Adicional.producto_id == pedido.producto_id,
+            )
+            .all()
+        )
+        if len(adicionales) != len(set(adicionales_ids)):
+            raise ValueError("Uno o más adicionales no son válidos para este producto")
+
+        precio_unitario += sum(a.precio_extra for a in adicionales)
+        especificaciones["_adicionales"] = [
+            f"{a.nombre} (+${a.precio_extra:.2f})" for a in adicionales
+        ]
+
+    pedido.cantidad = cantidad
+    pedido.especificaciones = especificaciones or None
+    pedido.precio_unitario = precio_unitario
+    pedido.editado_en = datetime.utcnow()
+
+    db.commit()
+    db.refresh(pedido)
+
+    return pedido
+
+
+# ============================================================================
 # OBTENER PEDIDOS
 # ============================================================================
 

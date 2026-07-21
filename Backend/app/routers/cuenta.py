@@ -85,12 +85,16 @@ def listar_cuentas_endpoint(estado: str = "abierta", db: Session = Depends(get_d
     """
     cuentas = listar_cuentas_por_estado(db, estado)
 
+    # NOTA: Cuenta.total en la BD solo se recalcula y guarda al cerrar
+    # (cerrar_cuenta). Para cuentas abiertas esa columna sigue en 0.0
+    # mientras se van agregando pedidos, así que acá se calcula al vuelo
+    # para que el panel de "Cuentas Activas" muestre el total real.
     return [
         {
             "id": c.id,
             "mesa_id": c.mesa_id,
             "nombre_cliente": c.nombre_cliente,
-            "total": c.total or 0.0,
+            "total": c.total if c.estado == "cerrada" else calcular_total_cuenta(db, c.id),
             "estado": c.estado,
             "metodo_pago": c.metodo_pago,
             "created_at": c.created_at.isoformat(),
@@ -243,12 +247,14 @@ def obtener_cuenta_endpoint(cuenta_id: int, db: Session = Depends(get_db)):
         "pedidos": [
             {
                 "id": p.id,
+                "producto_id": p.producto_id,
                 "producto": p.producto.nombre,
                 "cantidad": p.cantidad,
                 "precio_unitario": p.precio_unitario,
                 "especificaciones": p.especificaciones,
                 "estado": p.estado,
                 "created_at": p.created_at.isoformat(),
+                "editado_en": p.editado_en.isoformat() if p.editado_en else None,
             }
             for p in pedidos
         ],

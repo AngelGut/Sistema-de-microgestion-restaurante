@@ -1,4 +1,13 @@
-const WS_URL = process.env.REACT_APP_WS_URL || 'ws://localhost:8000/ws';
+// Se deriva del host actual (mismo esquema/host/puerto que sirvió la página)
+// para que funcione sin configurar nada desde cualquier dispositivo de la
+// red local, en vez de asumir "localhost" (que en un celular/tablet
+// apuntaría al propio dispositivo, no a la laptop-servidor).
+function urlWebSocketPorDefecto() {
+  const protocolo = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${protocolo}//${window.location.host}/ws`;
+}
+
+const WS_URL = process.env.REACT_APP_WS_URL || urlWebSocketPorDefecto();
 const RECONNECT_DELAY_MS = 3000;
 
 class WebSocketService {

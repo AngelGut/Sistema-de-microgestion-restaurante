@@ -28,6 +28,15 @@ export async function cambiarEstadoPedido(pedidoId, estado) {
   return data;
 }
 
+export async function editarPedido(pedidoId, { cantidad, especificaciones, adicionalesIds }) {
+  const { data } = await api.put(`/pedidos/${pedidoId}/editar`, {
+    cantidad,
+    especificaciones,
+    adicionales_ids: adicionalesIds,
+  });
+  return data;
+}
+
 export async function cancelarPedido(pedidoId, motivo, usuarioId) {
   const { data } = await api.delete(`/pedidos/${pedidoId}`, {
     data: { motivo, usuario_id: usuarioId },

@@ -1,6 +1,10 @@
 import axios from 'axios';
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000/api';
+// Relativa por defecto: así funciona sin configurar nada sin importar desde
+// qué dispositivo/IP de la red local se abra la app (backend y frontend
+// quedan servidos desde el mismo origen). REACT_APP_API_URL sigue
+// disponible para separar backend/frontend en desarrollo si hace falta.
+const API_URL = process.env.REACT_APP_API_URL || '/api';
 
 const api = axios.create({
   baseURL: API_URL,

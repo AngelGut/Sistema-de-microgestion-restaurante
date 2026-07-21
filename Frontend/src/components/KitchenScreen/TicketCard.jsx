@@ -1,5 +1,6 @@
 import { TimerDisplay } from './TimerDisplay';
 import { StateButtons } from './StateButtons';
+import { Icon } from '../Common/Icon';
 import { separarEspecificaciones } from '../../utils/formatters';
 
 const HEADER_TINTS = {
@@ -9,9 +10,19 @@ const HEADER_TINTS = {
 
 export function TicketCard({ pedido, onEnProceso, onEntregado }) {
   const { ingredientes, adicionales } = separarEspecificaciones(pedido.especificaciones);
+  const editado = !!pedido.editado_en;
 
   return (
-    <div className="bg-inverse-surface rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.5)] w-[320px] shrink-0 flex flex-col border-x border-b border-outline">
+    <div
+      className={`bg-inverse-surface rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.5)] w-[320px] shrink-0 flex flex-col border-x border-b ${
+        editado ? 'border-2 border-[#f59e0b] animate-pulse' : 'border-outline'
+      }`}
+    >
+      {editado && (
+        <div className="px-3 py-1.5 bg-[#f59e0b] text-[#1a1300] font-inter text-label-md font-bold flex items-center gap-1 rounded-t-xl">
+          <Icon name="warning" className="text-[18px]" /> PEDIDO EDITADO — revisar cambios
+        </div>
+      )}
       <div className={`p-3 border-b border-outline flex flex-col gap-1 ${HEADER_TINTS[pedido.estado] || ''}`}>
         <div className="flex justify-between items-center">
           <div className="font-montserrat text-headline-md text-secondary-fixed">

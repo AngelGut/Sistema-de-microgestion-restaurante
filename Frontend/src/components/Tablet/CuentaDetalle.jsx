@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { obtenerCuenta } from '../../services/cuentaService';
-import { cambiarEstadoPedido, cancelarPedido } from '../../services/pedidoService';
+import { cambiarEstadoPedido, cancelarPedido, editarPedido } from '../../services/pedidoService';
 import { useWebSocket } from '../../hooks/useWebSocket';
 import { useAuth } from '../../hooks/useAuth';
 import { useMesasBasePath } from '../../hooks/useMesasBasePath';
@@ -9,11 +9,17 @@ import { Loading } from '../Common/Loading';
 import { Modal } from '../Common/Modal';
 import { Icon } from '../Common/Icon';
 import { useToast } from '../Common/Toast';
+import { ProductoDetail } from './ProductoDetail';
 import { formatPrecio, formatEstadoPedido, separarEspecificaciones } from '../../utils/formatters';
 import { validarMotivoCancelacion } from '../../utils/validators';
 import { ESTADOS_PEDIDO } from '../../utils/constants';
 
-const EVENTOS_RELEVANTES = ['pedido_creado', 'pedido_actualizado', 'pedido_cancelado'];
+const EVENTOS_RELEVANTES = [
+  'pedido_creado',
+  'pedido_actualizado',
+  'pedido_cancelado',
+  'pedido_editado',
+];
 
 const BADGE_ESTILOS = {
   espera: 'bg-secondary-container text-on-secondary-container',
@@ -22,7 +28,7 @@ const BADGE_ESTILOS = {
   cancelado: 'bg-error-container text-on-error-container',
 };
 
-function ItemPedido({ pedido, onEntregar, onCancelar }) {
+function ItemPedido({ pedido, onEntregar, onCancelar, onEditar }) {
   const { ingredientes, adicionales } = separarEspecificaciones(pedido.especificaciones);
   const puedeAvanzar =
     pedido.estado === ESTADOS_PEDIDO.ESPERA || pedido.estado === ESTADOS_PEDIDO.EN_PROCESO;
@@ -30,8 +36,16 @@ function ItemPedido({ pedido, onEntregar, onCancelar }) {
   return (
     <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col gap-3 shadow-sm">
       <div className="flex items-start justify-between gap-3">
-        <h3 className="font-inter text-ticket-item text-on-background">
+        <h3 className="font-inter text-ticket-item text-on-background flex items-center gap-2">
           {pedido.cantidad}x {pedido.producto}
+          {pedido.editado_en && (
+            <span
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-md font-inter"
+              title="Se corrigió después de enviarse a cocina"
+            >
+              <Icon name="edit_note" className="text-sm" /> Editado
+            </span>
+          )}
         </h3>
         <span className="font-inter text-body-lg font-semibold">
           {formatPrecio(pedido.precio_unitario * pedido.cantidad)}
@@ -65,6 +79,12 @@ function ItemPedido({ pedido, onEntregar, onCancelar }) {
         {puedeAvanzar && (
           <div className="flex gap-2">
             <button
+              onClick={() => onEditar(pedido)}
+              className="px-3 py-2 rounded-lg bg-surface-container-high text-on-surface font-inter text-label-md flex items-center gap-1 active:scale-95"
+            >
+              <Icon name="edit" className="text-sm" /> Editar
+            </button>
+            <button
               onClick={() => onEntregar(pedido.id)}
               className="px-3 py-2 rounded-lg bg-primary text-on-primary font-inter text-label-md flex items-center gap-1 active:scale-95"
             >
@@ -93,6 +113,7 @@ export function CuentaDetalle() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [pedidoACancelar, setPedidoACancelar] = useState(null);
+  const [pedidoAEditar, setPedidoAEditar] = useState(null);
   const [motivo, setMotivo] = useState('');
 
   const cargar = useCallback(async () => {
@@ -121,6 +142,20 @@ export function CuentaDetalle() {
       cargar();
     } catch (err) {
       addToast(err.response?.data?.detail || 'Error al actualizar el pedido', 'error');
+    }
+  };
+
+  const handleGuardarEdicion = async ({ cantidad, especificaciones, adicionalesSeleccionados }) => {
+    try {
+      await editarPedido(pedidoAEditar.id, {
+        cantidad,
+        especificaciones,
+        adicionalesIds: adicionalesSeleccionados.map((a) => a.id),
+      });
+      addToast('Pedido corregido', 'success');
+      cargar();
+    } catch (err) {
+      addToast(err.response?.data?.detail || 'Error al editar el pedido', 'error');
     }
   };
 
@@ -153,6 +188,16 @@ export function CuentaDetalle() {
   if (!data) return null;
 
   const { cuenta, pedidos } = data;
+
+  let valoresEdicion = null;
+  if (pedidoAEditar) {
+    const { ingredientes, adicionales } = separarEspecificaciones(pedidoAEditar.especificaciones);
+    valoresEdicion = {
+      cantidad: pedidoAEditar.cantidad,
+      especificaciones: Object.fromEntries(ingredientes.map((nombre) => [nombre, true])),
+      adicionalesNombres: adicionales.map((texto) => texto.replace(/\s*\(\+\$[\d.]+\)$/, '')),
+    };
+  }
 
   return (
     <>
@@ -187,6 +232,7 @@ export function CuentaDetalle() {
                   pedido={pedido}
                   onEntregar={handleEntregar}
                   onCancelar={setPedidoACancelar}
+                  onEditar={setPedidoAEditar}
                 />
               ))
             )}
@@ -235,6 +281,14 @@ export function CuentaDetalle() {
           </button>
         </form>
       </Modal>
+
+      <ProductoDetail
+        productoId={pedidoAEditar?.producto_id}
+        isOpen={!!pedidoAEditar}
+        onClose={() => setPedidoAEditar(null)}
+        valoresIniciales={valoresEdicion}
+        onGuardar={handleGuardarEdicion}
+      />
     </>
   );
 }

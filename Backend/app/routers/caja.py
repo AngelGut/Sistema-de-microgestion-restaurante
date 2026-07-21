@@ -32,6 +32,7 @@ def _serializar_cierre(cierre) -> dict:
         "total_transferencia": cierre.total_transferencia,
         "total_otros": cierre.total_otros,
         "total_recaudado": cierre.total_recaudado,
+        "total_propinas": cierre.total_propinas,
         "cuentas_incluidas": cierre.cuentas_incluidas,
         "created_at": cierre.created_at.isoformat(),
     }

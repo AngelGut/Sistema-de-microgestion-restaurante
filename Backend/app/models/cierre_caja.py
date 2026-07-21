@@ -24,6 +24,7 @@ class CierreCaja(Base):
     total_transferencia = Column(Float, default=0.0, nullable=False)
     total_otros = Column(Float, default=0.0, nullable=False)
     total_recaudado = Column(Float, default=0.0, nullable=False)
+    total_propinas = Column(Float, default=0.0, nullable=False)
     cuentas_incluidas = Column(Integer, default=0, nullable=False)
 
     created_at = Column(DateTime, default=datetime.utcnow)

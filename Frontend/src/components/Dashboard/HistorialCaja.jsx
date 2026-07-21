@@ -52,6 +52,7 @@ export function HistorialCaja() {
                 <th className="p-4 font-inter text-label-md text-on-surface-variant">Efectivo</th>
                 <th className="p-4 font-inter text-label-md text-on-surface-variant">Tarjeta</th>
                 <th className="p-4 font-inter text-label-md text-on-surface-variant">Transferencia</th>
+                <th className="p-4 font-inter text-label-md text-on-surface-variant">Propinas</th>
                 <th className="p-4 font-inter text-label-md text-on-surface-variant">Total</th>
                 <th className="p-4" />
               </tr>
@@ -67,6 +68,9 @@ export function HistorialCaja() {
                   <td className="p-4 font-inter text-body-md">{formatPrecio(c.total_tarjeta)}</td>
                   <td className="p-4 font-inter text-body-md">
                     {formatPrecio(c.total_transferencia)}
+                  </td>
+                  <td className="p-4 font-inter text-body-md text-[#1e7e34]">
+                    {formatPrecio(c.total_propinas)}
                   </td>
                   <td className="p-4 font-inter text-label-xl text-primary">
                     {formatPrecio(c.total_recaudado)}

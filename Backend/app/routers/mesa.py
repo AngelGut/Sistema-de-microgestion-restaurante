@@ -17,6 +17,7 @@ from app.services.mesa_service import (
     obtener_cuentas_activas_mesa,
     crear_mesas_iniciales,
 )
+from app.services.cuenta_service import calcular_total_cuenta
 from app.models import Mesa, Cuenta
 
 router = APIRouter(prefix="/mesas", tags=["mesas"])
@@ -129,10 +130,13 @@ def obtener_mesa_endpoint(mesa_id: int, db: Session = Depends(get_db)):
         "estado": estado,
         "cuentas_activas": len(cuentas),
         "cuentas": [
+            # Estas son siempre cuentas abiertas (obtener_cuentas_activas_mesa),
+            # y Cuenta.total solo se recalcula/persiste al cerrar — por eso se
+            # calcula al vuelo acá, si no siempre saldría 0.0.
             {
                 "id": c.id,
                 "nombre_cliente": c.nombre_cliente,
-                "total": c.total or 0.0,
+                "total": calcular_total_cuenta(db, c.id),
                 "estado": c.estado,
             }
             for c in cuentas
@@ -196,7 +200,7 @@ def obtener_cuentas_mesa_endpoint(mesa_id: int, db: Session = Depends(get_db)):
             {
                 "id": cuenta.id,
                 "nombre_cliente": cuenta.nombre_cliente,
-                "total": cuenta.total or 0.0,
+                "total": calcular_total_cuenta(db, cuenta.id),
                 "estado": cuenta.estado,
                 "items_count": items,
             }

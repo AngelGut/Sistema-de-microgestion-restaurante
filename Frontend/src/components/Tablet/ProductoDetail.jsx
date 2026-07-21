@@ -6,24 +6,41 @@ import { Icon } from '../Common/Icon';
 import { useToast } from '../Common/Toast';
 import { formatPrecio } from '../../utils/formatters';
 
-export function ProductoDetail({ productoId, isOpen, onClose, onAgregar }) {
+export function ProductoDetail({
+  productoId,
+  isOpen,
+  onClose,
+  onAgregar,
+  valoresIniciales,
+  onGuardar,
+}) {
   const { addToast } = useToast();
   const [producto, setProducto] = useState(null);
   const [loading, setLoading] = useState(true);
   const [cantidad, setCantidad] = useState(1);
   const [especificaciones, setEspecificaciones] = useState({});
   const [adicionalesSeleccionados, setAdicionalesSeleccionados] = useState([]);
+  const modoEdicion = !!valoresIniciales;
 
   useEffect(() => {
     if (!isOpen || !productoId) return;
 
     setLoading(true);
-    setCantidad(1);
-    setEspecificaciones({});
+    setCantidad(valoresIniciales?.cantidad || 1);
+    setEspecificaciones(valoresIniciales?.especificaciones || {});
     setAdicionalesSeleccionados([]);
 
     obtenerProducto(productoId)
-      .then(setProducto)
+      .then((data) => {
+        setProducto(data);
+        if (valoresIniciales?.adicionalesNombres?.length) {
+          setAdicionalesSeleccionados(
+            (data.adicionales || []).filter((a) =>
+              valoresIniciales.adicionalesNombres.includes(a.nombre)
+            )
+          );
+        }
+      })
       .catch((err) => {
         addToast(err.response?.data?.detail || 'Error al cargar el producto', 'error');
         onClose();
@@ -48,7 +65,11 @@ export function ProductoDetail({ productoId, isOpen, onClose, onAgregar }) {
   const totalItem = producto ? (producto.precio + totalAdicionales) * cantidad : 0;
 
   const handleAgregar = () => {
-    onAgregar({ producto, cantidad, especificaciones, adicionalesSeleccionados });
+    if (modoEdicion) {
+      onGuardar({ cantidad, especificaciones, adicionalesSeleccionados });
+    } else {
+      onAgregar({ producto, cantidad, especificaciones, adicionalesSeleccionados });
+    }
     onClose();
   };
 
@@ -64,8 +85,8 @@ export function ProductoDetail({ productoId, isOpen, onClose, onAgregar }) {
             onClick={handleAgregar}
             className="w-full h-touch-target bg-primary text-on-primary font-inter text-label-xl rounded-lg flex items-center justify-center gap-2 active:scale-95"
           >
-            <Icon name="add_shopping_cart" />
-            Agregar · {formatPrecio(totalItem)}
+            <Icon name={modoEdicion ? 'save' : 'add_shopping_cart'} />
+            {modoEdicion ? 'Guardar Cambios' : 'Agregar'} · {formatPrecio(totalItem)}
           </button>
         )
       }

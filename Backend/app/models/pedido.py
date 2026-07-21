@@ -45,6 +45,9 @@ class Pedido(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     delivered_at = Column(DateTime, nullable=True)  # Cuándo se entregó
+    editado_en = Column(
+        DateTime, nullable=True
+    )  # Se corrigió algo (cantidad/ingredientes/adicionales) tras crearse
 
     cuenta = relationship("Cuenta", back_populates="pedidos")
     producto = relationship("Producto")
