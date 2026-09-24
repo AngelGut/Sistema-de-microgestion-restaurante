@@ -6,19 +6,35 @@ import { separarEspecificaciones } from '../../utils/formatters';
 const HEADER_TINTS = {
   espera: 'bg-[#fed023]/10',
   en_proceso: 'bg-[#c64f00]/10',
+  devuelto: 'bg-[#b3261e]/20',
 };
 
 export function TicketCard({ pedido, onEnProceso, onEntregado }) {
-  const { ingredientes, adicionales } = separarEspecificaciones(pedido.especificaciones);
+  const {
+    ingredientes,
+    adicionales,
+    motivoDevolucion: motivoDesdeEspecificaciones,
+  } = separarEspecificaciones(pedido.especificaciones);
   const editado = !!pedido.editado_en;
+  const esDevuelto = pedido.estado === 'devuelto';
+  const motivoDevolucion = motivoDesdeEspecificaciones;
 
   return (
     <div
       className={`bg-inverse-surface rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.5)] w-[320px] shrink-0 flex flex-col border-x border-b ${
-        editado ? 'border-2 border-[#f59e0b] animate-pulse' : 'border-outline'
+        esDevuelto
+          ? 'border-2 border-[#b3261e] ring-2 ring-[#b3261e]/50 animate-pulse'
+          : editado
+          ? 'border-2 border-[#f59e0b] animate-pulse'
+          : 'border-outline'
       }`}
     >
-      {editado && (
+      {esDevuelto && (
+        <div className="px-3 py-1.5 bg-[#b3261e] text-white font-inter text-label-md font-extrabold flex items-center gap-1 rounded-t-xl tracking-wide uppercase">
+          <Icon name="priority_high" className="text-[18px]" /> ALTA PRIORIDAD — DEVUELTO
+        </div>
+      )}
+      {!esDevuelto && editado && (
         <div className="px-3 py-1.5 bg-[#f59e0b] text-[#1a1300] font-inter text-label-md font-bold flex items-center gap-1 rounded-t-xl">
           <Icon name="warning" className="text-[18px]" /> PEDIDO EDITADO — revisar cambios
         </div>
@@ -39,6 +55,15 @@ export function TicketCard({ pedido, onEnProceso, onEntregado }) {
       </div>
 
       <div className="p-4 flex-1 overflow-y-auto space-y-4">
+        {esDevuelto && motivoDevolucion && (
+          <div className="p-2.5 rounded-lg bg-[#b3261e]/25 border border-[#b3261e]/60 text-[#ffb4ab] font-inter text-body-sm flex flex-col gap-1">
+            <span className="font-bold flex items-center gap-1 text-white">
+              <Icon name="assignment_late" className="text-[16px] text-[#ffb4ab]" /> Motivo de devolución:
+            </span>
+            <span>"{motivoDevolucion}"</span>
+          </div>
+        )}
+
         <div>
           <div className="font-inter text-ticket-item-lg text-inverse-on-surface">
             {pedido.cantidad}x {pedido.producto}

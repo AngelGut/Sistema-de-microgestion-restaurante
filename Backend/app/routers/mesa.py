@@ -137,6 +137,7 @@ def obtener_mesa_endpoint(mesa_id: int, db: Session = Depends(get_db)):
                 "id": c.id,
                 "nombre_cliente": c.nombre_cliente,
                 "total": calcular_total_cuenta(db, c.id),
+                "items_count": len([p for p in c.pedidos if p.estado != "cancelado"]),
                 "estado": c.estado,
             }
             for c in cuentas

@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { obtenerCuenta } from '../../services/cuentaService';
-import { cambiarEstadoPedido, cancelarPedido, editarPedido } from '../../services/pedidoService';
+import {
+  cambiarEstadoPedido,
+  cancelarPedido,
+  editarPedido,
+  devolverPedido,
+} from '../../services/pedidoService';
 import { useWebSocket } from '../../hooks/useWebSocket';
 import { useAuth } from '../../hooks/useAuth';
 import { useMesasBasePath } from '../../hooks/useMesasBasePath';
@@ -26,12 +31,16 @@ const BADGE_ESTILOS = {
   en_proceso: 'bg-primary-container text-on-primary-container',
   entregado: 'bg-[#34A853] text-white',
   cancelado: 'bg-error-container text-on-error-container',
+  devuelto: 'bg-[#b3261e] text-white font-bold animate-pulse',
 };
 
-function ItemPedido({ pedido, onEntregar, onCancelar, onEditar }) {
+function ItemPedido({ pedido, onEntregar, onCancelar, onEditar, onDevolver, onDeshacerEntrega }) {
   const { ingredientes, adicionales } = separarEspecificaciones(pedido.especificaciones);
   const puedeAvanzar =
-    pedido.estado === ESTADOS_PEDIDO.ESPERA || pedido.estado === ESTADOS_PEDIDO.EN_PROCESO;
+    pedido.estado === ESTADOS_PEDIDO.ESPERA ||
+    pedido.estado === ESTADOS_PEDIDO.EN_PROCESO ||
+    pedido.estado === ESTADOS_PEDIDO.DEVUELTO;
+  const puedeDevolver = pedido.estado === ESTADOS_PEDIDO.ENTREGADO;
 
   return (
     <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col gap-3 shadow-sm">
@@ -44,6 +53,14 @@ function ItemPedido({ pedido, onEntregar, onCancelar, onEditar }) {
               title="Se corrigió después de enviarse a cocina"
             >
               <Icon name="edit_note" className="text-sm" /> Editado
+            </span>
+          )}
+          {pedido.estado === ESTADOS_PEDIDO.DEVUELTO && (
+            <span
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error text-on-error text-label-md font-inter font-bold"
+              title="Pedido devuelto a cocina para rehacerse"
+            >
+              <Icon name="priority_high" className="text-sm" /> Prioridad Cocina
             </span>
           )}
         </h3>
@@ -67,6 +84,13 @@ function ItemPedido({ pedido, onEntregar, onCancelar, onEditar }) {
         </ul>
       )}
 
+      {pedido.especificaciones?._motivo_devolucion && (
+        <div className="p-2 rounded bg-error-container/30 border border-error/20 text-error font-inter text-body-sm flex items-center gap-2">
+          <Icon name="assignment_return" className="text-base shrink-0" />
+          <span><strong>Motivo devolución:</strong> {pedido.especificaciones._motivo_devolucion}</span>
+        </div>
+      )}
+
       <div className="flex items-center justify-between gap-3">
         <span
           className={`inline-flex items-center px-2 py-1 rounded font-inter text-label-md ${
@@ -76,28 +100,56 @@ function ItemPedido({ pedido, onEntregar, onCancelar, onEditar }) {
           {formatEstadoPedido(pedido.estado)}
         </span>
 
-        {puedeAvanzar && (
-          <div className="flex gap-2">
-            <button
-              onClick={() => onEditar(pedido)}
-              className="px-3 py-2 rounded-lg bg-surface-container-high text-on-surface font-inter text-label-md flex items-center gap-1 active:scale-95"
-            >
-              <Icon name="edit" className="text-sm" /> Editar
-            </button>
-            <button
-              onClick={() => onEntregar(pedido.id)}
-              className="px-3 py-2 rounded-lg bg-primary text-on-primary font-inter text-label-md flex items-center gap-1 active:scale-95"
-            >
-              <Icon name="check_circle" className="text-sm" /> Entregado
-            </button>
-            <button
-              onClick={() => onCancelar(pedido)}
-              className="px-3 py-2 rounded-lg bg-error-container text-error font-inter text-label-md flex items-center gap-1 active:scale-95"
-            >
-              <Icon name="delete" className="text-sm" /> Cancelar
-            </button>
-          </div>
-        )}
+        <div className="flex gap-2">
+          {puedeAvanzar && (
+            <>
+              <button
+                onClick={() => onEditar(pedido)}
+                className="px-3 py-2 rounded-lg bg-surface-container-high text-on-surface font-inter text-label-md flex items-center gap-1 active:scale-95"
+              >
+                <Icon name="edit" className="text-sm" /> Editar
+              </button>
+              <button
+                onClick={() => onEntregar(pedido.id)}
+                className="px-3 py-2 rounded-lg bg-primary text-on-primary font-inter text-label-md flex items-center gap-1 active:scale-95"
+              >
+                <Icon name="check_circle" className="text-sm" /> Entregado
+              </button>
+              <button
+                onClick={() => onCancelar(pedido)}
+                className="px-3 py-2 rounded-lg bg-error-container text-error font-inter text-label-md flex items-center gap-1 active:scale-95"
+              >
+                <Icon name="delete" className="text-sm" /> Cancelar
+              </button>
+            </>
+          )}
+
+          {puedeDevolver && (
+            <>
+              <button
+                onClick={() => onDeshacerEntrega(pedido.id)}
+                className="px-3 py-2 rounded-lg bg-surface-container-high text-on-surface font-inter text-label-md flex items-center gap-1 active:scale-95"
+                title="Deshacer entregado si se marcó por error y volver a cocina"
+              >
+                <Icon name="history" className="text-sm" /> Regresar
+              </button>
+              <button
+                onClick={() => onDevolver(pedido)}
+                className="px-3 py-2 rounded-lg bg-[#b3261e] text-white font-inter text-label-md flex items-center gap-1 active:scale-95 shadow-sm"
+                title="Devolver a cocina con alta prioridad si hubo algún reclamo"
+              >
+                <Icon name="undo" className="text-sm" /> Devuelto
+              </button>
+              <button
+                onClick={() => onCancelar(pedido)}
+                className="px-3 py-2 rounded-lg bg-error-container text-error font-inter text-label-md flex items-center gap-1 active:scale-95"
+                title="Cancelar pedido si se marcó entregado por error"
+              >
+                <Icon name="delete" className="text-sm" /> Cancelar
+              </button>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -114,7 +166,9 @@ export function CuentaDetalle() {
   const [loading, setLoading] = useState(true);
   const [pedidoACancelar, setPedidoACancelar] = useState(null);
   const [pedidoAEditar, setPedidoAEditar] = useState(null);
+  const [pedidoADevolver, setPedidoADevolver] = useState(null);
   const [motivo, setMotivo] = useState('');
+  const [motivoDevolucion, setMotivoDevolucion] = useState('');
 
   const cargar = useCallback(async () => {
     try {
@@ -142,6 +196,16 @@ export function CuentaDetalle() {
       cargar();
     } catch (err) {
       addToast(err.response?.data?.detail || 'Error al actualizar el pedido', 'error');
+    }
+  };
+
+  const handleDeshacerEntrega = async (pedidoId) => {
+    try {
+      await cambiarEstadoPedido(pedidoId, ESTADOS_PEDIDO.EN_PROCESO);
+      addToast('Pedido regresado a en proceso', 'success');
+      cargar();
+    } catch (err) {
+      addToast(err.response?.data?.detail || 'Error al regresar el pedido', 'error');
     }
   };
 
@@ -174,6 +238,25 @@ export function CuentaDetalle() {
       cargar();
     } catch (err) {
       addToast(err.response?.data?.detail || 'Error al cancelar el pedido', 'error');
+    }
+  };
+
+  const handleConfirmarDevolucion = async (e) => {
+    e.preventDefault();
+    const error = validarMotivoCancelacion(motivoDevolucion);
+    if (error) {
+      addToast(error, 'error');
+      return;
+    }
+
+    try {
+      await devolverPedido(pedidoADevolver.id, motivoDevolucion);
+      addToast('Pedido devuelto a cocina con alta prioridad', 'success');
+      setPedidoADevolver(null);
+      setMotivoDevolucion('');
+      cargar();
+    } catch (err) {
+      addToast(err.response?.data?.detail || 'Error al devolver el pedido', 'error');
     }
   };
 
@@ -231,8 +314,10 @@ export function CuentaDetalle() {
                   key={pedido.id}
                   pedido={pedido}
                   onEntregar={handleEntregar}
+                  onDeshacerEntrega={handleDeshacerEntrega}
                   onCancelar={setPedidoACancelar}
                   onEditar={setPedidoAEditar}
+                  onDevolver={setPedidoADevolver}
                 />
               ))
             )}
@@ -278,6 +363,35 @@ export function CuentaDetalle() {
             className="h-touch-target bg-error text-on-error font-inter text-label-xl rounded-lg"
           >
             Confirmar cancelación
+          </button>
+        </form>
+      </Modal>
+
+      <Modal
+        isOpen={!!pedidoADevolver}
+        onClose={() => setPedidoADevolver(null)}
+        title="Devolver pedido a cocina"
+      >
+        <form onSubmit={handleConfirmarDevolucion} className="flex flex-col gap-3">
+          <p className="font-inter text-body-md text-on-surface-variant">
+            {pedidoADevolver?.cantidad}x {pedidoADevolver?.producto}
+          </p>
+          <div className="p-3 rounded-lg bg-error-container/20 text-error font-inter text-body-sm">
+            Este pedido volverá a la pantalla de cocina marcado como <strong>ALTA PRIORIDAD</strong> para que se prepare de inmediato.
+          </div>
+          <textarea
+            placeholder="Motivo de la devolución (ej: Carne fría, término incorrecto... mín 5 caracteres)"
+            value={motivoDevolucion}
+            onChange={(e) => setMotivoDevolucion(e.target.value)}
+            className="p-3 border border-outline-variant rounded-lg font-inter text-body-md resize-none"
+            rows={3}
+            autoFocus
+          />
+          <button
+            type="submit"
+            className="h-touch-target bg-[#b3261e] text-white font-inter text-label-xl rounded-lg shadow-sm"
+          >
+            Devolver a cocina
           </button>
         </form>
       </Modal>

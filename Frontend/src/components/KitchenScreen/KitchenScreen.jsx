@@ -10,6 +10,7 @@ export function KitchenScreen() {
   const { pedidos, loading, marcarEnProceso, marcarEntregado } = usePedidos([
     'espera',
     'en_proceso',
+    'devuelto',
   ]);
   const { addToast } = useToast();
   const { user, logout } = useAuth();

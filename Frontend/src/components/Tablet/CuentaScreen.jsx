@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { obtenerMesa } from '../../services/mesaService';
 import { crearCuenta, cerrarCuenta, actualizarCuenta } from '../../services/cuentaService';
+import { useWebSocket } from '../../hooks/useWebSocket';
 import { useMesasBasePath } from '../../hooks/useMesasBasePath';
 import { Loading } from '../Common/Loading';
 import { Modal } from '../Common/Modal';
@@ -38,6 +39,21 @@ export function CuentaScreen() {
   useEffect(() => {
     cargarMesa();
   }, [cargarMesa]);
+
+  useWebSocket((mensaje) => {
+    if (
+      [
+        'pedido_creado',
+        'pedido_actualizado',
+        'pedido_cancelado',
+        'pedido_editado',
+        'cuenta_creada',
+        'cuenta_cerrada',
+      ].includes(mensaje.tipo)
+    ) {
+      cargarMesa();
+    }
+  });
 
   const handleCrearCuenta = async (e) => {
     e.preventDefault();
@@ -81,9 +97,17 @@ export function CuentaScreen() {
     }
   };
 
-  const handleCerrarCuenta = async (cuentaId) => {
+  const handleCerrarCuenta = async (cuenta) => {
+    // Si la cuenta tiene items o total > 0, obligar a ir a pagar a caja
+    const tieneConsumo = (Number(cuenta.items_count) > 0) || (Number(cuenta.total) > 0);
+    if (tieneConsumo) {
+      addToast('Cuentas con pedidos deben cobrarse en caja', 'info');
+      navigate(`${base}/cuenta/${cuenta.id}/pagar`);
+      return;
+    }
+
     try {
-      await cerrarCuenta(cuentaId);
+      await cerrarCuenta(cuenta.id);
       addToast('Cuenta cerrada', 'success');
       cargarMesa();
     } catch (err) {
@@ -92,6 +116,19 @@ export function CuentaScreen() {
   };
 
   const handleCerrarTodas = async () => {
+    // Si alguna cuenta tiene pedidos/consumo, no se puede hacer cierre masivo directo sin cobrar
+    const cuentasConConsumo = mesa.cuentas.filter(
+      (c) => (Number(c.items_count) > 0) || (Number(c.total) > 0)
+    );
+
+    if (cuentasConConsumo.length > 0) {
+      addToast(
+        'Hay cuentas con pedidos pendientes de cobro. Debe cobrarlas individualmente en caja.',
+        'error'
+      );
+      return;
+    }
+
     setProcesando(true);
     let algunError = false;
     for (const cuenta of mesa.cuentas) {
@@ -103,7 +140,7 @@ export function CuentaScreen() {
     }
     setProcesando(false);
     addToast(
-      algunError ? 'Algunas cuentas no pudieron cerrarse (items pendientes)' : 'Todas las cuentas cerradas',
+      algunError ? 'Algunas cuentas no pudieron cerrarse' : 'Todas las cuentas cerradas',
       algunError ? 'error' : 'success'
     );
     cargarMesa();
@@ -131,15 +168,18 @@ export function CuentaScreen() {
             >
               <Icon name="add" /> Nueva Cuenta
             </button>
-            {mesa.cuentas.length > 0 && (
-              <button
-                onClick={handleCerrarTodas}
-                disabled={procesando}
-                className="h-touch-target px-4 bg-surface-container text-on-surface-variant font-inter text-label-md rounded-lg border border-outline-variant disabled:opacity-50"
-              >
-                Cerrar Todas
-              </button>
-            )}
+            {mesa.cuentas.length > 0 &&
+              !mesa.cuentas.some(
+                (c) => (Number(c.items_count) > 0) || (Number(c.total) > 0)
+              ) && (
+                <button
+                  onClick={handleCerrarTodas}
+                  disabled={procesando}
+                  className="h-touch-target px-4 bg-surface-container text-on-surface-variant font-inter text-label-md rounded-lg border border-outline-variant disabled:opacity-50"
+                >
+                  Cerrar Todas
+                </button>
+              )}
           </div>
 
           {mesa.cuentas.length === 0 ? (
@@ -178,12 +218,22 @@ export function CuentaScreen() {
                     >
                       Pedir
                     </button>
-                    <button
-                      onClick={() => handleCerrarCuenta(cuenta.id)}
-                      className="h-touch-target px-4 bg-surface-container text-on-surface-variant font-inter text-label-md rounded-lg border border-outline-variant"
-                    >
-                      Cerrar
-                    </button>
+                    {(Number(cuenta.items_count) > 0 || Number(cuenta.total) > 0) ? (
+                      <button
+                        onClick={() => navigate(`${base}/cuenta/${cuenta.id}/pagar`)}
+                        className="h-touch-target px-4 bg-secondary-container text-on-secondary-container font-inter text-label-md rounded-lg border border-outline-variant font-medium flex items-center gap-1.5"
+                      >
+                        <Icon name="payments" className="text-base" />
+                        Cobrar
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => handleCerrarCuenta(cuenta)}
+                        className="h-touch-target px-4 bg-surface-container text-on-surface-variant font-inter text-label-md rounded-lg border border-outline-variant"
+                      >
+                        Cerrar
+                      </button>
+                    )}
                   </div>
                 </div>
               ))}

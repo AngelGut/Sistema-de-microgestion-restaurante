@@ -222,6 +222,7 @@ def contar_items_pendientes(db: Session, cuenta_id: int) -> int:
     Estados que CUENTAN como pendientes:
     - "espera" (recién creado)
     - "en_proceso" (cocinero está preparando)
+    - "devuelto" (cliente devolvió plato y debe rehacerse)
 
     Estados que NO cuentan:
     - "entregado" ✅
@@ -237,7 +238,7 @@ def contar_items_pendientes(db: Session, cuenta_id: int) -> int:
         db.query(Pedido)
         .filter(
             Pedido.cuenta_id == cuenta_id,
-            Pedido.estado.in_(["espera", "en_proceso"]),  # Pendientes
+            Pedido.estado.in_(["espera", "en_proceso", "devuelto"]),  # Pendientes
         )
         .count()
     )
@@ -254,21 +255,6 @@ def puede_cerrar_cuenta(db: Session, cuenta_id: int) -> tuple[bool, str | None]:
 
     REGLA CRÍTICA:
     NO se puede cerrar si hay items pendientes.
-
-    Ejemplo:
-      Cuenta tiene:
-      - Hamburguesa: entregado ✅
-      - Coca Cola: en_proceso ❌
-      → NO puede cerrar
-      → Mesero ve error: "Espera a que cocina termine Coca Cola"
-
-    Args:
-      cuenta_id: ID de la cuenta
-
-    Returns:
-      (bool, error_message)
-      - (True, None) si puede cerrar
-      - (False, "motivo") si NO puede
     """
     cuenta = obtener_cuenta(db, cuenta_id)
 
@@ -287,7 +273,7 @@ def puede_cerrar_cuenta(db: Session, cuenta_id: int) -> tuple[bool, str | None]:
             db.query(Pedido)
             .filter(
                 Pedido.cuenta_id == cuenta_id,
-                Pedido.estado.in_(["espera", "en_proceso"]),
+                Pedido.estado.in_(["espera", "en_proceso", "devuelto"]),
             )
             .all()
         )

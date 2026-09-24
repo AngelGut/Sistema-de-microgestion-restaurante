@@ -12,14 +12,46 @@ import { CuadreCaja } from './CuadreCaja';
 import { HistorialCaja } from './HistorialCaja';
 import { HistorialVentas } from './HistorialVentas';
 
+import { useAuth } from '../../hooks/useAuth';
+
+function AdminOnlyRoute({ children }) {
+  const { role } = useAuth();
+  const currentRole = role || localStorage.getItem('userRole');
+  if (currentRole !== 'admin') {
+    return <Navigate to="/dashboard/caja" replace />;
+  }
+  return children;
+}
+
 export function Dashboard() {
   return (
     <AdminLayout>
       <Routes>
         <Route index element={<ReportesView />} />
-        <Route path="menu" element={<MenuManager />} />
-        <Route path="menu/nuevo" element={<ProductoFormPage />} />
-        <Route path="menu/:productoId" element={<ProductoFormPage />} />
+        <Route
+          path="menu"
+          element={
+            <AdminOnlyRoute>
+              <MenuManager />
+            </AdminOnlyRoute>
+          }
+        />
+        <Route
+          path="menu/nuevo"
+          element={
+            <AdminOnlyRoute>
+              <ProductoFormPage />
+            </AdminOnlyRoute>
+          }
+        />
+        <Route
+          path="menu/:productoId"
+          element={
+            <AdminOnlyRoute>
+              <ProductoFormPage />
+            </AdminOnlyRoute>
+          }
+        />
         {/* Inventario: módulo adicional que se vende aparte, no incluido en esta entrega */}
         <Route path="inventario" element={<Navigate to="/dashboard" replace />} />
         <Route path="inventario/*" element={<Navigate to="/dashboard" replace />} />
@@ -31,8 +63,22 @@ export function Dashboard() {
             </AppProvider>
           }
         />
-        <Route path="usuarios" element={<UsuariosView />} />
-        <Route path="usuarios/:usuarioId" element={<FichaEmpleado />} />
+        <Route
+          path="usuarios"
+          element={
+            <AdminOnlyRoute>
+              <UsuariosView />
+            </AdminOnlyRoute>
+          }
+        />
+        <Route
+          path="usuarios/:usuarioId"
+          element={
+            <AdminOnlyRoute>
+              <FichaEmpleado />
+            </AdminOnlyRoute>
+          }
+        />
         <Route path="caja" element={<CuadreCaja />} />
         <Route path="caja/historial" element={<HistorialCaja />} />
         <Route path="ventas" element={<HistorialVentas />} />

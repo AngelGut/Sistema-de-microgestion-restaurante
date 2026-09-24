@@ -16,6 +16,7 @@ from app.services.pedido_service import (
     crear_pedido,
     obtener_pedido,
     cambiar_estado_pedido,
+    devolver_pedido,
     cancelar_pedido,
     editar_pedido,
     obtener_pedidos_por_estado,
@@ -76,6 +77,15 @@ class PedidoCancelarRequest(BaseModel):
 
     class Config:
         json_schema_extra = {"example": {"motivo": "Cliente cambió de idea"}}
+
+
+class PedidoDevolverRequest(BaseModel):
+    motivo: str = Field(
+        ..., min_length=5, max_length=255, description="Motivo devolución"
+    )
+
+    class Config:
+        json_schema_extra = {"example": {"motivo": "Plato frío o carne mal cocida"}}
 
 
 # ============================================================================
@@ -209,6 +219,38 @@ async def cambiar_estado_pedido_endpoint(
 
         await manager.broadcast("pedido_actualizado", resultado)
 
+        return resultado
+
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
+
+# ============================================================================
+# POST /pedidos/{pedido_id}/devolver - Devolver pedido (mesero)
+# ============================================================================
+
+
+@router.post(
+    "/{pedido_id}/devolver",
+    response_model=dict,
+    summary="Devolver pedido a cocina",
+    description="Mesero devuelve un pedido entregado con una nota de motivo para que cocina lo rehaga con alta prioridad",
+)
+async def devolver_pedido_endpoint(
+    pedido_id: int, request: PedidoDevolverRequest, db: Session = Depends(get_db)
+):
+    try:
+        pedido_devuelto = devolver_pedido(db=db, pedido_id=pedido_id, motivo=request.motivo)
+
+        resultado = {
+            "id": pedido_devuelto.id,
+            "producto": pedido_devuelto.producto.nombre,
+            "estado": pedido_devuelto.estado,
+            "motivo_devolucion": request.motivo,
+            "updated_at": pedido_devuelto.updated_at.isoformat(),
+        }
+
+        await manager.broadcast("pedido_actualizado", resultado)
         return resultado
 
     except ValueError as e:

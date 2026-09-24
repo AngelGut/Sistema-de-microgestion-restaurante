@@ -45,6 +45,7 @@ export function formatEstadoPedido(estado) {
     en_proceso: 'En proceso',
     entregado: 'Entregado',
     cancelado: 'Cancelado',
+    devuelto: 'Devuelto',
   };
   return nombres[estado] || estado;
 }
@@ -66,9 +67,17 @@ export function formatRol(rol) {
  * ingredientes = quitar algo (rojo), adicionales = sumar algo (verde).
  */
 export function separarEspecificaciones(especificaciones) {
-  const { _adicionales, ...resto } = especificaciones || {};
+  const {
+    _adicionales,
+    _motivo_devolucion: motivoDevolucion,
+    ...resto
+  } = especificaciones || {};
   const ingredientes = Object.entries(resto)
     .filter(([, activo]) => activo)
     .map(([nombre]) => nombre);
-  return { ingredientes, adicionales: _adicionales || [] };
+  return {
+    ingredientes,
+    adicionales: _adicionales || [],
+    motivoDevolucion: motivoDevolucion || null,
+  };
 }

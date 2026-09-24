@@ -10,6 +10,7 @@ export const ESTADOS_PEDIDO = {
   EN_PROCESO: 'en_proceso',
   ENTREGADO: 'entregado',
   CANCELADO: 'cancelado',
+  DEVUELTO: 'devuelto',
 };
 
 export const ESTADOS_MESA = {

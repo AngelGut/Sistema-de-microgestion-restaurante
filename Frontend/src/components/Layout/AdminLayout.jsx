@@ -64,7 +64,15 @@ export function AdminLayout({ children }) {
           </div>
 
           <nav className="flex-1 flex flex-col gap-2 overflow-y-auto">
-            {NAV_ITEMS.map((item) => (
+            {NAV_ITEMS.filter((item) => {
+              // Si el usuario es cajero, no ve 'Menú' ni 'Personal'
+              if (user?.rol === 'cajero' || (!user?.rol && localStorage.getItem('userRole') === 'cajero')) {
+                if (item.to === '/dashboard/menu' || item.to === '/dashboard/usuarios') {
+                  return false;
+                }
+              }
+              return true;
+            }).map((item) => (
               <SidebarNavItem key={item.to} {...item} collapsed={collapsed} />
             ))}
           </nav>

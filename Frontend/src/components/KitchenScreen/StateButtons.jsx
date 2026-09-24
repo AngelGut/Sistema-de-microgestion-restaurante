@@ -1,15 +1,24 @@
 import { Icon } from '../Common/Icon';
 
 export function StateButtons({ estado, onEnProceso, onEntregado }) {
-  if (estado === 'espera') {
+  if (estado === 'espera' || estado === 'devuelto') {
     return (
-      <div className="p-3 border-t border-outline">
+      <div className="p-3 border-t border-outline flex gap-2">
         <button
           onClick={onEnProceso}
-          className="w-full bg-secondary-container text-on-secondary-container h-touch-target rounded-lg font-inter text-label-xl hover:opacity-90 active:scale-95 transition-all"
+          className="flex-1 bg-secondary-container text-on-secondary-container h-touch-target rounded-lg font-inter text-label-xl hover:opacity-90 active:scale-95 transition-all"
         >
           En Proceso
         </button>
+        {estado === 'devuelto' && (
+          <button
+            onClick={onEntregado}
+            className="flex-1 bg-[#10b981] text-white h-touch-target rounded-lg font-inter text-label-xl hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-1"
+          >
+            <Icon name="check_circle" filled />
+            LISTO
+          </button>
+        )}
       </div>
     );
   }

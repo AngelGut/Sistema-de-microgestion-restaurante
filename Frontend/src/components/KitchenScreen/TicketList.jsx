@@ -11,9 +11,16 @@ export function TicketList({ pedidos, onEnProceso, onEntregado }) {
     );
   }
 
+  // Ordenar: pedidos con estado 'devuelto' van primero (alta prioridad)
+  const pedidosOrdenados = [...pedidos].sort((a, b) => {
+    if (a.estado === 'devuelto' && b.estado !== 'devuelto') return -1;
+    if (b.estado === 'devuelto' && a.estado !== 'devuelto') return 1;
+    return 0;
+  });
+
   return (
     <main className="flex-1 bg-on-surface p-4 overflow-x-auto flex gap-4 h-full">
-      {pedidos.map((pedido) => (
+      {pedidosOrdenados.map((pedido) => (
         <TicketCard
           key={pedido.id}
           pedido={pedido}

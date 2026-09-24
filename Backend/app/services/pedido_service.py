@@ -332,7 +332,7 @@ def cambiar_estado_pedido(db: Session, pedido_id: int, nuevo_estado: str) -> Ped
         raise ValueError(f"Pedido {pedido_id} no existe")
 
     # Estados válidos
-    estados_validos = ["espera", "en_proceso", "entregado", "cancelado"]
+    estados_validos = ["espera", "en_proceso", "entregado", "cancelado", "devuelto"]
 
     if nuevo_estado not in estados_validos:
         raise ValueError(f"Estado '{nuevo_estado}' no válido")
@@ -343,9 +343,10 @@ def cambiar_estado_pedido(db: Session, pedido_id: int, nuevo_estado: str) -> Ped
 
     # Validar transiciones válidas
     transiciones_validas = {
-        "espera": ["en_proceso", "cancelado"],
+        "espera": ["en_proceso", "entregado", "cancelado"],
         "en_proceso": ["entregado", "cancelado"],
-        "entregado": [],  # No se puede cambiar una vez entregado
+        "entregado": ["en_proceso", "devuelto", "cancelado"],
+        "devuelto": ["en_proceso", "entregado", "cancelado"],
     }
 
     if nuevo_estado not in transiciones_validas.get(pedido.estado, []):
@@ -361,6 +362,38 @@ def cambiar_estado_pedido(db: Session, pedido_id: int, nuevo_estado: str) -> Ped
     db.commit()
     db.refresh(pedido)
 
+    return pedido
+
+
+# ============================================================================
+# DEVOLVER PEDIDO (Reclamo de cliente -> Cocina con alta prioridad)
+# ============================================================================
+
+
+def devolver_pedido(db: Session, pedido_id: int, motivo: str) -> Pedido:
+    """
+    Mesero devuelve un pedido entregado debido a error/reclamo.
+    Vuelve a cocina en estado 'devuelto' con máxima prioridad.
+    """
+    pedido = obtener_pedido(db, pedido_id)
+    if not pedido:
+        raise ValueError(f"Pedido {pedido_id} no existe")
+
+    if pedido.estado != "entregado":
+        raise ValueError(f"Solo se puede devolver un pedido entregado (estado actual: '{pedido.estado}')")
+
+    if not motivo or len(motivo.strip()) < 5:
+        raise ValueError("El motivo de devolución debe tener al menos 5 caracteres")
+
+    especs = dict(pedido.especificaciones) if pedido.especificaciones else {}
+    especs["_motivo_devolucion"] = motivo.strip()
+
+    pedido.especificaciones = especs
+    pedido.estado = "devuelto"
+    pedido.updated_at = datetime.utcnow()
+
+    db.commit()
+    db.refresh(pedido)
     return pedido
 
 
@@ -407,7 +440,7 @@ def cancelar_pedido(
     if not motivo or len(motivo.strip()) < 5:
         raise ValueError("Motivo debe tener mínimo 5 caracteres")
 
-    if pedido.estado not in ["espera", "en_proceso"]:
+    if pedido.estado not in ["espera", "en_proceso", "entregado", "devuelto"]:
         raise ValueError(f"No se puede cancelar pedido en estado '{pedido.estado}'")
 
     # Cancelar

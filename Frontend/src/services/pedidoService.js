@@ -43,3 +43,10 @@ export async function cancelarPedido(pedidoId, motivo, usuarioId) {
   });
   return data;
 }
+
+export async function devolverPedido(pedidoId, motivo) {
+  const { data } = await api.post(`/pedidos/${pedidoId}/devolver`, {
+    motivo,
+  });
+  return data;
+}
