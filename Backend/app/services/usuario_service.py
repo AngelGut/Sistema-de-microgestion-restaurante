@@ -386,7 +386,7 @@ def seed_usuarios(db: Session):
         },
         {
             "nombre": "Cajero Ejemplo",
-            "username": "cajero1",
+            "username": "cajero",
             "password": "1234",
             "rol": "cajero",
         },
