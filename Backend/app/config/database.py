@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import sessionmaker, Session, declarative_base
 from sqlalchemy.pool import StaticPool
 import os
@@ -36,6 +36,18 @@ def get_db():
 
 
 def init_db():
-    """Crea todas las tablas"""
+    """Crea las tablas y aplica ajustes simples al esquema existente."""
     Base.metadata.create_all(bind=engine)
+
+    # create_all no añade columnas a una tabla que ya existe. Esta mejora es
+    # necesaria para instalaciones ya creadas antes de poder ocultar categorías
+    # del menú sin eliminar su historial.
+    columnas_categoria = {
+        columna["name"] for columna in inspect(engine).get_columns("categorias")
+    }
+    if "activo" not in columnas_categoria:
+        with engine.begin() as conexion:
+            conexion.execute(
+                text("ALTER TABLE categorias ADD COLUMN activo BOOLEAN NOT NULL DEFAULT 1")
+            )
     print("✅ Base de datos inicializada")

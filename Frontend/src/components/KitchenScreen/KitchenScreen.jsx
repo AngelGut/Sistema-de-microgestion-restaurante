@@ -39,17 +39,17 @@ export function KitchenScreen() {
 
   return (
     <div className="bg-on-surface text-inverse-on-surface font-inter h-screen overflow-hidden flex flex-col">
-      <header className="bg-on-surface w-full h-16 shrink-0 border-b border-outline shadow-sm flex justify-between items-center px-margin-desktop">
-        <h1 className="font-montserrat text-headline-md font-bold text-primary-fixed-dim">
+      <header className="bg-on-surface w-full h-16 2xl:h-20 shrink-0 border-b border-outline shadow-sm flex justify-between items-center gap-3 px-3 sm:px-6 lg:px-8 2xl:px-12">
+        <h1 className="min-w-0 truncate font-montserrat text-headline-md 2xl:text-headline-lg font-bold text-primary-fixed-dim">
           Vamos pa' que coco
         </h1>
-        <div className="flex items-center gap-4">
-          <span className="hidden md:block font-inter text-label-md text-primary-fixed opacity-80">
+        <div className="flex shrink-0 items-center gap-2 2xl:gap-4">
+          <span className="hidden md:block font-inter text-label-md 2xl:text-body-md text-primary-fixed opacity-80">
             {user?.nombre}
           </span>
           <button
             onClick={handleLogout}
-            className="flex items-center gap-2 px-3 py-1.5 bg-error text-on-error rounded-lg hover:opacity-90 transition-colors border-none cursor-pointer"
+            className="flex items-center gap-2 px-3 py-1.5 2xl:px-5 2xl:py-2.5 bg-error text-on-error rounded-lg hover:opacity-90 transition-colors border-none cursor-pointer"
           >
             <Icon name="logout" className="text-[20px]" />
             <span className="hidden md:block font-inter text-label-md">Salir</span>

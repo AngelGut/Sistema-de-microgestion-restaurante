@@ -141,8 +141,8 @@ export function MenuManager() {
         </button>
       </div>
 
-      <div className="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
-        <table className="w-full border-collapse">
+      <div className="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-x-auto shadow-sm">
+        <table className="w-full min-w-[700px] border-collapse">
           <thead>
             <tr className="text-left bg-surface-container-low">
               <th className="p-4 font-inter text-label-md text-on-surface-variant">Producto</th>

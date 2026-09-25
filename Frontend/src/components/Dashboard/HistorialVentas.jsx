@@ -168,19 +168,19 @@ export function HistorialVentas() {
             />
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2">
             <input
               type="date"
               value={fechaDesde}
               onChange={(e) => setFechaDesde(e.target.value)}
-              className="h-touch-target px-3 border border-outline-variant rounded-lg font-inter text-body-md bg-surface-container-lowest"
+              className="w-full sm:w-auto h-touch-target px-3 border border-outline-variant rounded-lg font-inter text-body-md bg-surface-container-lowest"
             />
             <span className="font-inter text-body-md text-on-surface-variant">a</span>
             <input
               type="date"
               value={fechaHasta}
               onChange={(e) => setFechaHasta(e.target.value)}
-              className="h-touch-target px-3 border border-outline-variant rounded-lg font-inter text-body-md bg-surface-container-lowest"
+              className="w-full sm:w-auto h-touch-target px-3 border border-outline-variant rounded-lg font-inter text-body-md bg-surface-container-lowest"
             />
           </div>
 
@@ -200,8 +200,8 @@ export function HistorialVentas() {
             Aún no hay ventas cerradas.
           </p>
         ) : (
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
-            <table className="w-full border-collapse">
+          <div className="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-x-auto shadow-sm">
+            <table className="w-full min-w-[760px] border-collapse">
               <thead>
                 <tr className="text-left bg-surface-container-low">
                   <th className="p-4 font-inter text-label-md text-on-surface-variant">#</th>
@@ -265,7 +265,7 @@ export function HistorialVentas() {
                   key={item.pedido_id}
                   className="bg-error-container/40 border border-error rounded-xl p-4 flex flex-col gap-1"
                 >
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between gap-2">
                     <span className="font-inter text-label-xl">{item.producto}</span>
                     <span className="font-inter text-label-xl text-error">
                       -{formatPrecio(item.monto)}

@@ -122,8 +122,8 @@ export function MesasScreen() {
   return (
     <>
       {/* Grid de mesas */}
-      <section className="flex-1 overflow-y-auto p-margin-mobile md:p-margin-tablet">
-        <div className="flex justify-between items-end mb-6">
+      <section className="flex-none md:flex-1 overflow-visible md:overflow-y-auto p-margin-mobile md:p-margin-tablet">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4 mb-6">
           <div>
             <h2 className="font-montserrat text-headline-lg text-on-surface">Mesas</h2>
             <p className="font-inter text-body-md text-on-surface-variant mt-1">
@@ -155,7 +155,7 @@ export function MesasScreen() {
       </section>
 
       {/* Panel de cuentas activas */}
-      <aside className="w-full md:w-[320px] bg-surface border-l border-outline-variant flex flex-col h-full shrink-0 shadow-[-4px_0_15px_rgba(0,0,0,0.03)] z-10">
+      <aside className="w-full md:w-[320px] bg-surface border-t md:border-t-0 md:border-l border-outline-variant flex flex-col h-auto md:h-full min-h-[24rem] shrink-0 shadow-[-4px_0_15px_rgba(0,0,0,0.03)] z-10">
         <div className="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
           <h3 className="font-montserrat text-headline-md text-on-surface flex items-center gap-2">
             <Icon name="receipt_long" className="text-primary" /> Cuentas Activas

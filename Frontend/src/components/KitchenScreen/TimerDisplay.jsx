@@ -16,7 +16,7 @@ export function TimerDisplay({ createdAt }) {
 
   return (
     <span
-      className={`font-inter text-label-md font-bold px-2 py-0.5 rounded flex items-center gap-1 ${
+      className={`font-inter text-label-md 2xl:text-body-md font-bold px-2 2xl:px-3 py-0.5 2xl:py-1 rounded flex items-center gap-1 ${
         urgente ? 'bg-error text-on-error animate-pulse' : 'text-secondary-fixed'
       }`}
     >
