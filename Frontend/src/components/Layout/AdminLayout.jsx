@@ -99,8 +99,8 @@ export function AdminLayout({ children }) {
         } ${collapsed ? 'md:ml-20' : 'md:ml-64'}`}
       >
         <header className="bg-surface text-primary shadow-sm w-full h-16 sticky top-0 z-40">
-          <div className="flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full h-full">
-            <div className="flex items-center gap-3">
+          <div className="flex justify-between items-center gap-3 px-margin-mobile md:px-margin-desktop 2xl:px-10 w-full h-full">
+            <div className="flex min-w-0 items-center gap-3">
               <button
                 onClick={() => navigate(-1)}
                 aria-label="Volver"
@@ -108,11 +108,11 @@ export function AdminLayout({ children }) {
               >
                 <Icon name="arrow_back" />
               </button>
-              <h2 className="font-montserrat text-headline-md font-bold text-primary md:hidden">
+              <h2 className="truncate font-montserrat text-headline-md font-bold text-primary md:hidden">
                 Vamos pa' que coco
               </h2>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex shrink-0 items-center gap-4">
               <div className="hidden md:flex flex-col items-end mr-2">
                 <span className="font-inter text-label-md text-on-surface">{user?.nombre}</span>
                 <span className="font-inter text-[12px] text-primary">Conectado</span>
@@ -127,8 +127,8 @@ export function AdminLayout({ children }) {
         <main
           className={
             esMesas
-              ? 'flex-1 flex flex-col md:flex-row overflow-hidden bg-surface-container-lowest'
-              : 'flex-1 p-margin-mobile md:p-margin-desktop flex flex-col gap-6 max-w-7xl mx-auto w-full'
+              ? 'flex-1 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden bg-surface-container-lowest'
+              : 'flex-1 p-margin-mobile md:p-margin-desktop 2xl:p-10 flex flex-col gap-6 2xl:gap-8 max-w-7xl 2xl:max-w-[1800px] mx-auto w-full'
           }
         >
           {children}

@@ -19,7 +19,7 @@ export function TicketList({ pedidos, onEnProceso, onEntregado }) {
   });
 
   return (
-    <main className="flex-1 bg-on-surface p-4 overflow-x-auto flex gap-4 h-full">
+    <main className="flex-1 bg-on-surface p-3 sm:p-4 2xl:p-6 overflow-x-auto overflow-y-hidden flex gap-3 sm:gap-4 2xl:gap-6 h-full">
       {pedidosOrdenados.map((pedido) => (
         <TicketCard
           key={pedido.id}

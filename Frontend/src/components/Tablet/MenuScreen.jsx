@@ -74,14 +74,14 @@ export function MenuScreen() {
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCat(cat.id)}
-                  className={`p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center gap-3 h-28 ${
+                  className={`min-w-0 p-3 sm:p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center gap-2 sm:gap-3 h-28 ${
                     activa
                       ? 'bg-primary-container text-on-primary-container'
                       : 'bg-surface-container text-on-surface border border-outline-variant'
                   }`}
                 >
                   <Icon name="restaurant" className={`text-4xl ${activa ? '' : 'text-primary'}`} />
-                  <span className="font-inter text-label-xl">{cat.nombre}</span>
+                  <span className="w-full truncate text-center font-inter text-label-xl">{cat.nombre}</span>
                 </button>
               );
             })}
@@ -111,7 +111,7 @@ export function MenuScreen() {
                   </div>
                 </div>
                 <div className="p-4 flex flex-col flex-1">
-                  <h3 className="font-inter text-label-xl mb-1">{prod.nombre}</h3>
+                  <h3 className="font-inter text-label-xl mb-1 break-words">{prod.nombre}</h3>
                   {prod.descripcion && (
                     <p className="font-inter text-body-md text-on-surface-variant mb-4 line-clamp-2">
                       {prod.descripcion}

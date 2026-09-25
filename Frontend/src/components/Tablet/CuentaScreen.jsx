@@ -161,7 +161,7 @@ export function CuentaScreen() {
         <div className="max-w-2xl mx-auto flex flex-col gap-6">
           <h2 className="font-montserrat text-headline-lg text-on-surface">Mesa {mesa.numero}</h2>
 
-          <div className="flex gap-3">
+          <div className="flex flex-col sm:flex-row gap-3">
             <button
               onClick={() => setModalNueva(true)}
               className="flex-1 h-touch-target bg-primary text-on-primary font-inter text-label-xl rounded-lg shadow-md flex items-center justify-center gap-2 active:scale-95"
@@ -191,7 +191,7 @@ export function CuentaScreen() {
               {mesa.cuentas.map((cuenta) => (
                 <div
                   key={cuenta.id}
-                  className="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex justify-between items-center gap-3 shadow-sm"
+                  className="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-3 shadow-sm"
                 >
                   <div>
                     <div className="font-inter text-label-xl text-on-surface">
@@ -201,7 +201,7 @@ export function CuentaScreen() {
                       {formatPrecio(cuenta.total)}
                     </div>
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2 w-full sm:w-auto">
                     <button
                       onClick={() => {
                         setCuentaAEditar(cuenta);
@@ -214,14 +214,14 @@ export function CuentaScreen() {
                     </button>
                     <button
                       onClick={() => navigate(`${base}/cuenta/${cuenta.id}`)}
-                      className="h-touch-target px-4 bg-primary text-on-primary font-inter text-label-md rounded-lg"
+                      className="flex-1 sm:flex-none h-touch-target px-4 bg-primary text-on-primary font-inter text-label-md rounded-lg"
                     >
                       Pedir
                     </button>
                     {(Number(cuenta.items_count) > 0 || Number(cuenta.total) > 0) ? (
                       <button
                         onClick={() => navigate(`${base}/cuenta/${cuenta.id}/pagar`)}
-                        className="h-touch-target px-4 bg-secondary-container text-on-secondary-container font-inter text-label-md rounded-lg border border-outline-variant font-medium flex items-center gap-1.5"
+                        className="flex-1 sm:flex-none h-touch-target px-4 bg-secondary-container text-on-secondary-container font-inter text-label-md rounded-lg border border-outline-variant font-medium flex items-center justify-center gap-1.5"
                       >
                         <Icon name="payments" className="text-base" />
                         Cobrar
@@ -229,7 +229,7 @@ export function CuentaScreen() {
                     ) : (
                       <button
                         onClick={() => handleCerrarCuenta(cuenta)}
-                        className="h-touch-target px-4 bg-surface-container text-on-surface-variant font-inter text-label-md rounded-lg border border-outline-variant"
+                        className="flex-1 sm:flex-none h-touch-target px-4 bg-surface-container text-on-surface-variant font-inter text-label-md rounded-lg border border-outline-variant"
                       >
                         Cerrar
                       </button>

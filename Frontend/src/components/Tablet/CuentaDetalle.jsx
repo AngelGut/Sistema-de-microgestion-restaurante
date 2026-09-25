@@ -44,8 +44,8 @@ function ItemPedido({ pedido, onEntregar, onCancelar, onEditar, onDevolver, onDe
 
   return (
     <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col gap-3 shadow-sm">
-      <div className="flex items-start justify-between gap-3">
-        <h3 className="font-inter text-ticket-item text-on-background flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+        <h3 className="font-inter text-ticket-item text-on-background flex flex-wrap items-center gap-2 break-words">
           {pedido.cantidad}x {pedido.producto}
           {pedido.editado_en && (
             <span
@@ -91,7 +91,7 @@ function ItemPedido({ pedido, onEntregar, onCancelar, onEditar, onDevolver, onDe
         </div>
       )}
 
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <span
           className={`inline-flex items-center px-2 py-1 rounded font-inter text-label-md ${
             BADGE_ESTILOS[pedido.estado] || ''
@@ -100,7 +100,7 @@ function ItemPedido({ pedido, onEntregar, onCancelar, onEditar, onDevolver, onDe
           {formatEstadoPedido(pedido.estado)}
         </span>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {puedeAvanzar && (
             <>
               <button
@@ -285,8 +285,8 @@ export function CuentaDetalle() {
   return (
     <>
       <div className="flex-1 flex flex-col h-full bg-surface">
-        <header className="h-20 shrink-0 flex items-center justify-between px-margin-mobile md:px-margin-desktop border-b border-outline-variant bg-surface/90 backdrop-blur-md">
-          <div>
+        <header className="min-h-20 shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-margin-mobile md:px-margin-desktop py-3 border-b border-outline-variant bg-surface/90 backdrop-blur-md">
+          <div className="min-w-0">
             <h2 className="font-montserrat text-headline-lg font-extrabold text-on-background">
               Cuenta: {cuenta.nombre_cliente}
             </h2>
@@ -324,7 +324,7 @@ export function CuentaDetalle() {
           </div>
         </div>
 
-        <div className="shrink-0 border-t border-outline-variant bg-surface-container-lowest p-margin-mobile md:p-margin-desktop flex items-center justify-between gap-4">
+        <div className="shrink-0 border-t border-outline-variant bg-surface-container-lowest p-margin-mobile md:p-margin-desktop flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span className="font-inter text-label-md text-on-surface-variant block">Total</span>
             <span className="font-inter text-headline-md text-primary font-bold">
@@ -334,7 +334,7 @@ export function CuentaDetalle() {
           <button
             onClick={() => navigate(`${base}/cuenta/${cuentaId}/pagar`)}
             disabled={pedidos.length === 0}
-            className="h-touch-target px-6 bg-primary text-on-primary font-inter text-label-xl rounded-lg shadow-md active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+            className="w-full sm:w-auto h-touch-target px-6 bg-primary text-on-primary font-inter text-label-xl rounded-lg shadow-md active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             <Icon name="payments" />
             Pagar Cuenta

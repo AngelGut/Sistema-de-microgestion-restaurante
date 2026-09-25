@@ -194,14 +194,17 @@ def activar_producto(db: Session, producto_id: int) -> Producto:
 # ============================================================================
 
 
-def obtener_todas_categorias(db: Session) -> list[Categoria]:
+def obtener_todas_categorias(db: Session, solo_activas: bool = True) -> list[Categoria]:
     """
     Obtiene todas las categorías ordenadas.
 
     Returns:
       [Categoria, ...]
     """
-    return db.query(Categoria).order_by(Categoria.orden, Categoria.nombre).all()
+    query = db.query(Categoria)
+    if solo_activas:
+        query = query.filter(Categoria.activo == True)
+    return query.order_by(Categoria.orden, Categoria.nombre).all()
 
 
 def obtener_categoria(db: Session, categoria_id: int) -> Categoria | None:
@@ -213,13 +216,36 @@ def obtener_categoria(db: Session, categoria_id: int) -> Categoria | None:
 
 def crear_categoria(db: Session, nombre: str, orden: int = 0) -> Categoria:
     """
-    Crea nueva categoría (admin).
+    Crea una categoría o vuelve a activar una que se había retirado del menú.
     """
-    categoria = Categoria(nombre=nombre, orden=orden)
+    nombre_limpio = nombre.strip()
+    existente = db.query(Categoria).filter(Categoria.nombre == nombre_limpio).first()
+    if existente:
+        if existente.activo:
+            raise ValueError("Ya existe una categoría con ese nombre")
+        existente.activo = True
+        existente.orden = orden
+        db.commit()
+        db.refresh(existente)
+        return existente
+
+    categoria = Categoria(nombre=nombre_limpio, orden=orden)
     db.add(categoria)
     db.commit()
     db.refresh(categoria)
 
+    return categoria
+
+
+def desactivar_categoria(db: Session, categoria_id: int) -> Categoria:
+    """Retira una categoría del menú preservando productos y ventas previas."""
+    categoria = obtener_categoria(db, categoria_id)
+    if not categoria:
+        raise ValueError(f"Categoría {categoria_id} no existe")
+
+    categoria.activo = False
+    db.commit()
+    db.refresh(categoria)
     return categoria
 
 

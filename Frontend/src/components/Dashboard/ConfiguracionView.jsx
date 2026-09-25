@@ -4,12 +4,12 @@ import { formatRol } from '../../utils/formatters';
 
 function Fila({ label, valor, icon }) {
   return (
-    <div className="flex items-center justify-between py-4 border-b border-outline-variant last:border-0">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-4 border-b border-outline-variant last:border-0">
       <span className="font-inter text-body-md text-on-surface-variant flex items-center gap-2">
         <Icon name={icon} className="text-lg" />
         {label}
       </span>
-      <span className="font-inter text-body-md font-semibold text-on-surface">{valor}</span>
+      <span className="font-inter text-body-md font-semibold text-on-surface break-words">{valor}</span>
     </div>
   );
 }

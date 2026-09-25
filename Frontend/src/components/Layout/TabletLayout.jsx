@@ -18,7 +18,7 @@ export function TabletLayout({ children }) {
 
   return (
     <div className="bg-background text-on-background h-screen overflow-hidden flex flex-col antialiased">
-      <header className="w-full h-16 shrink-0 bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-margin-tablet">
+      <header className="w-full h-16 shrink-0 bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-3 sm:px-margin-tablet">
         <div className="flex items-center gap-3 min-w-0">
           <button
             onClick={() => navigate(-1)}
@@ -31,7 +31,7 @@ export function TabletLayout({ children }) {
             Vamos pa' que coco
           </h1>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-4">
           <div className="hidden sm:flex flex-col items-end mr-2">
             <span className="font-inter text-body-md font-semibold text-on-surface">
               {user?.nombre}
@@ -72,7 +72,7 @@ export function TabletLayout({ children }) {
           </div>
         </aside>
 
-        <main className="flex-1 flex flex-col md:flex-row overflow-hidden bg-surface-container-lowest">
+        <main className="flex-1 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden bg-surface-container-lowest">
           {children}
         </main>
       </div>

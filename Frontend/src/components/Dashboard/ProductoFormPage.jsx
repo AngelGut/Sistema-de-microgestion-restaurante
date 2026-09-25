@@ -6,6 +6,7 @@ import {
   actualizarProducto,
   listarCategorias,
   crearCategoria,
+  eliminarCategoria,
   agregarIngrediente,
   eliminarIngrediente,
   listarCatalogoIngredientes,
@@ -147,6 +148,27 @@ export function ProductoFormPage() {
     }
   };
 
+  const handleEliminarCategoria = async (categoria) => {
+    const productos = categoria.productos_count || 0;
+    const detalle = productos
+      ? ` Sus ${productos} producto(s) dejarán de mostrarse a los meseros.`
+      : '';
+    if (!window.confirm(`¿Quitar la categoría “${categoria.nombre}” del menú?${detalle}`)) {
+      return;
+    }
+
+    try {
+      await eliminarCategoria(categoria.id);
+      addToast('Categoría retirada del menú', 'success');
+      if (String(form.categoria_id) === String(categoria.id)) {
+        setForm((prev) => ({ ...prev, categoria_id: '' }));
+      }
+      await cargarCategorias();
+    } catch (err) {
+      addToast(err.response?.data?.detail || 'Error al retirar la categoría', 'error');
+    }
+  };
+
   const handleAgregarIngrediente = async (e) => {
     e.preventDefault();
     if (!nombreIngrediente.trim()) return;
@@ -228,7 +250,7 @@ export function ProductoFormPage() {
             onClick={() => setModalCategoria(true)}
             className="h-10 px-4 bg-surface-container-high hover:bg-surface-variant text-on-surface rounded-lg font-inter text-label-md flex items-center gap-1 border border-outline-variant"
           >
-            <Icon name="category" className="text-[20px]" /> Crear Tipo
+            <Icon name="category" className="text-[20px]" /> Gestionar Tipos
           </button>
           {!esNuevo && (
             <button
@@ -387,7 +409,7 @@ export function ProductoFormPage() {
           </p>
         ) : producto?.ingredientes?.length > 0 ? (
           <div className="overflow-x-auto rounded-lg border border-outline-variant">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full min-w-[560px] text-left border-collapse">
               <thead>
                 <tr className="bg-surface-container-high border-b border-outline-variant">
                   <th className="p-4 font-inter text-label-md text-on-surface-variant">Nombre</th>
@@ -436,7 +458,7 @@ export function ProductoFormPage() {
           <>
             {producto?.adicionales?.length > 0 && (
               <div className="overflow-x-auto rounded-lg border border-outline-variant mb-4">
-                <table className="w-full text-left border-collapse">
+                <table className="w-full min-w-[560px] text-left border-collapse">
                   <thead>
                     <tr className="bg-surface-container-high border-b border-outline-variant">
                       <th className="p-4 font-inter text-label-md text-on-surface-variant">Nombre</th>
@@ -504,8 +526,8 @@ export function ProductoFormPage() {
         )}
       </section>
 
-      {/* Modal Crear Categoría */}
-      <Modal isOpen={modalCategoria} onClose={() => setModalCategoria(false)} title="Crear Tipo (Categoría)">
+      {/* Modal Gestionar Categorías */}
+      <Modal isOpen={modalCategoria} onClose={() => setModalCategoria(false)} title="Gestionar tipos">
         <form onSubmit={handleCrearCategoria} className="flex flex-col gap-3">
           <input
             type="text"
@@ -519,9 +541,43 @@ export function ProductoFormPage() {
             type="submit"
             className="h-touch-target bg-primary text-on-primary font-inter text-label-xl rounded-lg"
           >
-            Crear
+            Crear tipo
           </button>
         </form>
+        <div className="mt-6 border-t border-outline-variant pt-4">
+          <h3 className="font-inter text-label-xl text-on-surface mb-3">Tipos disponibles</h3>
+          {categorias.length === 0 ? (
+            <p className="font-inter text-body-md text-on-surface-variant">
+              Aún no hay tipos creados.
+            </p>
+          ) : (
+            <div className="flex flex-col gap-2">
+              {categorias.map((categoria) => (
+                <div
+                  key={categoria.id}
+                  className="flex items-center justify-between gap-3 rounded-lg bg-surface-container-low p-3"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate font-inter text-body-md font-semibold text-on-surface">
+                      {categoria.nombre}
+                    </p>
+                    <p className="font-inter text-label-md text-on-surface-variant">
+                      {categoria.productos_count || 0} producto(s) activo(s)
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleEliminarCategoria(categoria)}
+                    className="shrink-0 h-10 px-3 rounded-lg border border-error text-error font-inter text-label-md flex items-center gap-1 hover:bg-error-container"
+                    aria-label={`Quitar categoría ${categoria.nombre}`}
+                  >
+                    <Icon name="delete" className="text-lg" /> Quitar
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </Modal>
 
       {/* Modal Crear Ingrediente */}

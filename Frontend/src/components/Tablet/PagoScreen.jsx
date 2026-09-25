@@ -94,7 +94,7 @@ export function PagoScreen() {
     <>
       <div className="flex-1 flex flex-col h-full bg-surface overflow-y-auto">
         <header className="shrink-0 flex items-center gap-4 px-margin-mobile md:px-margin-desktop py-margin-mobile border-b border-outline-variant bg-surface/90 backdrop-blur-md">
-          <div>
+          <div className="min-w-0">
             <h2 className="font-montserrat text-headline-lg font-extrabold text-on-background">
               Cobrar: {cuenta.nombre_cliente}
             </h2>
@@ -113,7 +113,7 @@ export function PagoScreen() {
                 {pedidos.map((pedido) => (
                   <div
                     key={pedido.id}
-                    className="flex justify-between items-start pb-3 border-b border-surface-variant last:border-none last:pb-0"
+                    className="flex justify-between items-start gap-3 pb-3 border-b border-surface-variant last:border-none last:pb-0"
                   >
                     <div>
                       <span className="font-inter text-body-lg font-semibold text-on-surface">
@@ -156,12 +156,12 @@ export function PagoScreen() {
             <div className="lg:col-span-7 flex flex-col gap-4">
               <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 shadow-sm">
                 <h3 className="font-montserrat text-headline-md text-on-surface mb-4">Método de pago</h3>
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                   {OPCIONES_METODO.map((opcion) => (
                     <button
                       key={opcion.valor}
                       onClick={() => setMetodoPago(opcion.valor)}
-                      className={`h-24 flex flex-col items-center justify-center gap-2 rounded-xl transition-all ${
+                      className={`h-16 sm:h-24 flex sm:flex-col items-center justify-center gap-2 rounded-xl transition-all ${
                         metodoPago === opcion.valor
                           ? 'border-2 border-primary bg-primary-container text-on-primary-container shadow-md'
                           : 'border border-outline-variant bg-surface text-on-surface hover:bg-surface-container'
@@ -198,12 +198,12 @@ export function PagoScreen() {
                           className="w-full h-16 pl-9 pr-4 text-right font-montserrat text-headline-lg text-on-surface bg-surface border-2 border-outline-variant rounded-xl focus:border-primary focus:outline-none"
                         />
                       </div>
-                      <div className="flex gap-2 mt-3">
+                      <div className="grid grid-cols-2 sm:flex gap-2 mt-3">
                         {montosSugeridos.map((monto) => (
                           <button
                             key={monto}
                             onClick={() => setMontoRecibido(String(monto))}
-                            className={`flex-1 py-2 rounded-lg font-inter text-label-md ${
+                            className={`min-w-0 py-2 rounded-lg font-inter text-label-md ${
                               Number(montoRecibido) === monto
                                 ? 'bg-primary-container text-on-primary-container border-2 border-primary'
                                 : 'bg-surface border border-outline-variant text-on-surface hover:bg-surface-container'
@@ -243,7 +243,7 @@ export function PagoScreen() {
               <button
                 onClick={handleFinalizar}
                 disabled={!puedeFinalizar}
-                className="mt-auto h-20 bg-primary text-on-primary rounded-2xl flex items-center justify-between px-8 shadow-lg active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="mt-auto min-h-20 bg-primary text-on-primary rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-2 px-5 sm:px-8 py-3 shadow-lg active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <span className="font-montserrat text-headline-md font-bold">
                   {procesando ? 'Procesando...' : 'Finalizar Pago'}

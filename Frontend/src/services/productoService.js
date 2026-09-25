@@ -57,6 +57,10 @@ export async function actualizarCategoria(categoriaId, cambios) {
   return data;
 }
 
+export async function eliminarCategoria(categoriaId) {
+  await api.delete(`/categorias/${categoriaId}`);
+}
+
 export async function agregarIngrediente(productoId, nombre) {
   const { data } = await api.post(`/productos/${productoId}/ingredientes`, { nombre });
   return data;

@@ -222,7 +222,7 @@ export function ReportesView() {
 
       {/* Actividad reciente */}
       <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden shadow-sm">
-        <div className="p-6 border-b border-outline-variant flex justify-between items-center">
+        <div className="p-4 sm:p-6 border-b border-outline-variant flex flex-col sm:flex-row justify-between sm:items-center gap-3">
           <h3 className="font-montserrat text-headline-md text-on-surface">Actividad Reciente (Mesas)</h3>
           <button
             onClick={() => navigate('/dashboard/ventas')}
@@ -237,7 +237,7 @@ export function ReportesView() {
           </p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full min-w-[680px] text-left border-collapse">
               <thead>
                 <tr className="bg-surface-container-low text-on-surface-variant font-inter text-label-md uppercase tracking-wider">
                   <th className="p-4 font-semibold">Mesa</th>

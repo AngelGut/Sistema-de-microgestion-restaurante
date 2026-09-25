@@ -77,11 +77,11 @@ export function FichaEmpleado() {
       <h1 className="font-montserrat text-display-lg text-on-surface">Ficha de empleado</h1>
 
       <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-6">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <div className="w-20 h-20 rounded-full bg-primary text-on-primary flex items-center justify-center font-montserrat text-headline-lg shrink-0">
             {usuario.nombre?.[0]?.toUpperCase()}
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="font-inter text-label-xl text-on-surface">{usuario.username}</div>
             <span
               className={`inline-flex items-center px-2.5 py-0.5 rounded-full font-inter text-label-md mt-1 ${
@@ -95,7 +95,7 @@ export function FichaEmpleado() {
           </div>
           <button
             onClick={handleToggleEstado}
-            className="ml-auto h-touch-target px-4 rounded-lg border border-outline-variant font-inter text-label-md"
+            className="sm:ml-auto h-touch-target px-4 rounded-lg border border-outline-variant font-inter text-label-md"
           >
             {usuario.activo ? 'Desactivar' : 'Activar'}
           </button>
