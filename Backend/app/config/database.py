@@ -48,6 +48,6 @@ def init_db():
     if "activo" not in columnas_categoria:
         with engine.begin() as conexion:
             conexion.execute(
-                text("ALTER TABLE categorias ADD COLUMN activo BOOLEAN NOT NULL DEFAULT 1")
+                text("ALTER TABLE categorias ADD COLUMN activo BOOLEAN NOT NULL DEFAULT TRUE")
             )
     print("✅ Base de datos inicializada")
