@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { useSidebarCollapsed } from '../../hooks/useSidebarCollapsed';
 import { Icon } from '../Common/Icon';
@@ -9,7 +9,9 @@ const NAV_ITEMS = [{ to: '/tablet', label: 'Mesas', icon: 'table_restaurant', en
 export function TabletLayout({ children }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [collapsed, toggleCollapsed] = useSidebarCollapsed();
+  const isMesasRoute = location.pathname === '/tablet' || location.pathname === '/tablet/';
 
   const handleLogout = () => {
     logout();
@@ -32,6 +34,21 @@ export function TabletLayout({ children }) {
           </h1>
         </div>
         <div className="flex shrink-0 items-center gap-1 sm:gap-4">
+          <button
+            type="button"
+            onClick={() => navigate('/tablet')}
+            aria-label="Ir a mesas"
+            aria-current={isMesasRoute ? 'page' : undefined}
+            title="Mesas"
+            className={`h-touch-target min-w-touch-target px-3 flex items-center justify-center gap-2 rounded-full transition-colors border-none cursor-pointer active:scale-95 ${
+              isMesasRoute
+                ? 'bg-secondary-container text-on-secondary-container'
+                : 'bg-transparent text-on-surface-variant hover:bg-surface-container-highest hover:text-primary'
+            }`}
+          >
+            <Icon name="table_restaurant" />
+            <span className="hidden sm:inline font-inter text-label-md">Mesas</span>
+          </button>
           <div className="hidden sm:flex flex-col items-end mr-2">
             <span className="font-inter text-body-md font-semibold text-on-surface">
               {user?.nombre}

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { useSidebarCollapsed } from '../../hooks/useSidebarCollapsed';
@@ -16,18 +17,48 @@ const NAV_ITEMS = [
   { to: '/dashboard/configuracion', label: 'Ajustes', icon: 'settings' },
 ];
 
+function getVisibleNavItems(user) {
+  const role = user?.rol || localStorage.getItem('userRole');
+
+  return NAV_ITEMS.filter((item) => {
+    // Si el usuario es cajero, no ve 'Menú' ni 'Personal'.
+    if (role === 'cajero') {
+      return item.to !== '/dashboard/menu' && item.to !== '/dashboard/usuarios';
+    }
+    return true;
+  });
+}
+
 export function AdminLayout({ children }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [collapsed, toggleCollapsed] = useSidebarCollapsed();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const visibleNavItems = getVisibleNavItems(user);
 
   // El flujo de Mesas reusa las mismas pantallas que /tablet, que están
   // pensadas para un contenedor de altura fija con scroll interno propio
   // (no la página completa con padding como el resto del panel admin).
   const esMesas = location.pathname.startsWith('/dashboard/mesas');
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false);
+    };
+
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [mobileMenuOpen]);
+
   const handleLogout = () => {
+    setMobileMenuOpen(false);
     logout();
     navigate('/login');
   };
@@ -64,15 +95,7 @@ export function AdminLayout({ children }) {
           </div>
 
           <nav className="flex-1 flex flex-col gap-2 overflow-y-auto">
-            {NAV_ITEMS.filter((item) => {
-              // Si el usuario es cajero, no ve 'Menú' ni 'Personal'
-              if (user?.rol === 'cajero' || (!user?.rol && localStorage.getItem('userRole') === 'cajero')) {
-                if (item.to === '/dashboard/menu' || item.to === '/dashboard/usuarios') {
-                  return false;
-                }
-              }
-              return true;
-            }).map((item) => (
+            {visibleNavItems.map((item) => (
               <SidebarNavItem key={item.to} {...item} collapsed={collapsed} />
             ))}
           </nav>
@@ -92,6 +115,75 @@ export function AdminLayout({ children }) {
         </div>
       </aside>
 
+      {/* Navegación móvil: sustituye la barra lateral que se oculta bajo md. */}
+      {mobileMenuOpen && (
+        <button
+          type="button"
+          aria-label="Cerrar menú"
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-50 bg-on-surface/40 md:hidden border-none cursor-pointer"
+        />
+      )}
+      <aside
+        id="mobile-navigation"
+        aria-label="Navegación principal"
+        aria-hidden={!mobileMenuOpen}
+        inert={mobileMenuOpen ? undefined : ''}
+        className={`fixed inset-y-0 left-0 z-[60] flex w-[min(19rem,calc(100vw-3rem))] flex-col bg-surface-container-low shadow-2xl transition-transform duration-200 ease-out md:hidden ${
+          mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        <div className="flex items-start justify-between gap-3 px-6 py-6 border-b border-outline-variant">
+          <div>
+            <h2 className="font-montserrat text-headline-md font-black text-primary leading-tight">
+              Vamos pa' que coco
+            </h2>
+            <p className="font-inter text-label-md text-on-surface-variant mt-1">
+              Gestión de Restaurante
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label="Cerrar menú"
+            className="w-touch-target h-touch-target shrink-0 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant bg-transparent border-none cursor-pointer"
+          >
+            <Icon name="close" />
+          </button>
+        </div>
+
+        <nav className="flex-1 py-4 overflow-y-auto" aria-label="Secciones del panel">
+          {visibleNavItems.map((item) => (
+            <SidebarNavItem
+              key={item.to}
+              {...item}
+              collapsed={false}
+              onClick={() => setMobileMenuOpen(false)}
+            />
+          ))}
+        </nav>
+
+        <div className="border-t border-outline-variant p-3">
+          <div className="flex items-center gap-3 px-3 py-3">
+            <div className="w-9 h-9 shrink-0 rounded-full bg-primary text-on-primary flex items-center justify-center font-inter text-label-md">
+              {user?.nombre?.[0]?.toUpperCase() || 'A'}
+            </div>
+            <div className="min-w-0">
+              <p className="truncate font-inter text-label-md text-on-surface">{user?.nombre || 'Usuario'}</p>
+              <p className="font-inter text-[12px] text-primary">Conectado</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors font-inter text-label-md bg-transparent border-none cursor-pointer"
+          >
+            <Icon name="logout" />
+            Cerrar Sesión
+          </button>
+        </div>
+      </aside>
+
       {/* Main */}
       <div
         className={`flex-1 flex flex-col w-full h-screen bg-surface-bright relative transition-all ${
@@ -101,6 +193,16 @@ export function AdminLayout({ children }) {
         <header className="bg-surface text-primary shadow-sm w-full h-16 sticky top-0 z-40">
           <div className="flex justify-between items-center gap-3 px-margin-mobile md:px-margin-desktop 2xl:px-10 w-full h-full">
             <div className="flex min-w-0 items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(true)}
+                aria-label="Abrir menú"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation"
+                className="w-10 h-10 shrink-0 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant bg-transparent border-none cursor-pointer md:hidden"
+              >
+                <Icon name="menu" />
+              </button>
               <button
                 onClick={() => navigate(-1)}
                 aria-label="Volver"
