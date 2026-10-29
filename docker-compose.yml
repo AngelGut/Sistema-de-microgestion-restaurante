@@ -1,6 +1,7 @@
 services:
   postgres:
     image: postgres:16-alpine
+    container_name: restaurante-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-restaurante_db}
@@ -15,7 +16,10 @@ services:
       retries: 10
 
   backend:
-    build: ./Backend
+    build:
+      context: ./Backend
+    image: ${DOCKERHUB_USERNAME:-tu_usuario_docker}/restaurante-backend:${IMAGE_TAG:-1.0.0}
+    container_name: restaurante-backend
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-restaurante}:${POSTGRES_PASSWORD:-restaurante_dev}@postgres:5432/${POSTGRES_DB:-restaurante_db}
@@ -28,6 +32,14 @@ services:
         condition: service_healthy
     expose:
       - "8000"
+    volumes:
+      - backend_media:/app/static/productos
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 
   frontend:
     build:
@@ -35,11 +47,15 @@ services:
       args:
         REACT_APP_API_URL: /api
         REACT_APP_WS_URL: /ws
+    image: ${DOCKERHUB_USERNAME:-tu_usuario_docker}/restaurante-frontend:${IMAGE_TAG:-1.0.0}
+    container_name: restaurante-frontend
     restart: unless-stopped
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     ports:
       - "${APP_PORT:-3000}:80"
 
 volumes:
   postgres_data:
+  backend_media:
