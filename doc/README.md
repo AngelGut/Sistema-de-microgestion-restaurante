@@ -6,5 +6,6 @@
 - [Bocetos](diseno/bocetos/): dibujos iniciales de las pantallas.
 - [Referencias de diseño](diseno/referencias-stitch/): imágenes y prototipos HTML de pantallas.
 - [Entregables](entregables/): documentos preparados para presentar el proyecto.
+- [Propuesta](propuesta/): propuesta de restaurante y ficha descriptiva de RestoFlow.
 - [RFC](RFC/README.md): propuestas de cambios futuros para discusión y decisión.
 - [Línea base inicial](linea-base/linea-base-inicial.md): versión de referencia, alcance y verificaciones realizadas.
