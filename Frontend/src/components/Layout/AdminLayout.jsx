@@ -6,7 +6,7 @@ import { Icon } from '../Common/Icon';
 import { SidebarNavItem } from './SidebarNavItem';
 
 // Inventario es un módulo add-on que se vende aparte: no se lista aquí a
-// propósito (ver CONTEXTO.md para reactivarlo).
+// propósito (ver doc/proyecto/contexto.md para reactivarlo).
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: 'dashboard', end: true },
   { to: '/dashboard/menu', label: 'Menú', icon: 'restaurant' },

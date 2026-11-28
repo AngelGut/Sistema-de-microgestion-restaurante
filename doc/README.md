@@ -1,0 +1,8 @@
+# Documentación de RestoFlow
+
+- [Docker y despliegue](instalacion/docker.md): construcción y ejecución con Docker Compose.
+- [Desarrollo local](instalacion/desarrollo-local.md): preparación y comandos para ejecutar el proyecto.
+- [Contexto del proyecto](proyecto/contexto.md): registro histórico de decisiones, cambios y pendientes. Algunas instrucciones describen etapas anteriores; consulta las guías de instalación y el código para el estado actual.
+- [Bocetos](diseno/bocetos/): dibujos iniciales de las pantallas.
+- [Referencias de diseño](diseno/referencias-stitch/): imágenes y prototipos HTML de pantallas.
+- [Entregables](entregables/): documentos preparados para presentar el proyecto.

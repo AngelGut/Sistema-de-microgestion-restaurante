@@ -1,5 +1,7 @@
 # Contexto del proyecto — Vamos Pa' Que Coco
 
+> **Nota:** este archivo es un registro histórico. Algunas rutas, tecnologías y tareas pendientes pueden haber cambiado; consulta [la documentación actual](../README.md) y el código para verificar el estado vigente.
+
 > Documento de continuidad. Léelo primero en la próxima sesión para retomar sin perder el hilo.
 
 ## Qué es esto
@@ -53,7 +55,7 @@ El repo tenía el backend y frontend prácticamente vacíos/rotos:
 Se arregló todo lo anterior: modelos con `Base` compartida + relaciones, `main.py` real con CORS/routers/WebSocket, se construyeron desde cero todos los servicios/hooks/componentes del frontend (Tablet: mesas→cuenta→menú→carrito; Cocina con WebSocket en tiempo real; Dashboard admin), y se corrigió `index.html`.
 
 ### Fase 1 — Diseño real (Tailwind)
-El usuario mostró `Ejemplos/stitch_restoflow_gesti_n_integral/`: 20 mockups HTML reales (Tailwind) + `criollo_moderno/DESIGN.md` con el sistema de diseño oficial ("Criollo Moderno": terracota `#9e3d00`, amarillo `#fed023`, Montserrat/Inter, Material Symbols).
+El usuario mostró los diseños ahora ubicados en `doc/diseno/referencias-stitch/`: mockups HTML (Tailwind) + `criollo_moderno/DESIGN.md` con el sistema de diseño oficial ("Criollo Moderno": terracota `#9e3d00`, amarillo `#fed023`, Montserrat/Inter, Material Symbols).
 
 Se instaló Tailwind v3 (⚠️ no v4, rompe con el pipeline de CRA 5) con el set completo de tokens del `DESIGN.md`, y se restilizaron las 6 pantallas que ya existían (Login, Mesas, Menú, Cocina, Cuentas por mesa, Dashboard), más:
 - Nueva pantalla **CuentaDetalle** (ver pedidos ya enviados de una cuenta, marcar entregado/cancelar, pagar) — no existía antes.
@@ -182,8 +184,8 @@ En Fase 5 se agregó una técnica de verificación nueva: para probar cambios de
 - `Backend/app/routers/` — un archivo por recurso (auth, mesa, producto, categoria, ingrediente, adicional, insumo, pedido, cuenta, usuario, dashboard, caja).
 - `Frontend/src/App.jsx` — rutas raíz por rol (`/login`, `/tablet/*`, `/kitchen`, `/dashboard/*`).
 - `Frontend/src/components/Tablet/Tablet.jsx` y `Dashboard/Dashboard.jsx` — sub-rutas de cada sección.
-- `Frontend/tailwind.config.js` — tokens del sistema de diseño (colores/tipografía/spacing), portados de `Ejemplos/.../criollo_moderno/DESIGN.md`.
-- `Ejemplos/stitch_restoflow_gesti_n_integral/` — los 20 mockups originales + `DESIGN.md`. Referencia visual si hay que construir/ajustar algo más.
+- `Frontend/tailwind.config.js` — tokens del sistema de diseño (colores/tipografía/spacing), portados de `doc/diseno/referencias-stitch/0Correcto visual/criollo_moderno/DESIGN.md`.
+- `doc/diseno/referencias-stitch/` — los mockups originales + `DESIGN.md`. Referencia visual si hay que construir/ajustar algo más.
 
 ## Estado actual (última actualización: 2026-07-18)
 
@@ -195,4 +197,4 @@ Fase 5 quedó terminada y verificada — incluidos los 3 bugs reales encontrados
 
 ## Si retomas y quieres seguir
 
-Dile a Claude algo como: *"Lee CONTEXTO.md y dime en qué quedamos"* — con eso alcanza para recuperar el hilo completo. Si la prueba desde la tablet/celular ya funcionó (o si sigue fallando), dilo directo para retomar ahí. Si quieres atacar algo específico de lo pendiente, mencionalo directo (ej: "empecemos con el `.exe`", "implementemos la devolución de caja", "démosle su propio layout al cajero").
+Consulta `doc/proyecto/contexto.md` para recuperar el historial, contrastando sus pendientes con el estado actual del proyecto.
