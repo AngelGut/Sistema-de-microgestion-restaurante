@@ -8,4 +8,5 @@
 - [Entregables](entregables/): documentos preparados para presentar el proyecto.
 - [Propuesta](propuesta/): propuesta de restaurante y ficha descriptiva de RestoFlow.
 - [RFC](RFC/README.md): propuestas de cambios futuros para discusión y decisión.
+- [ADR](adr/README.md): decisiones de arquitectura ya tomadas y sus consecuencias.
 - [Línea base inicial](linea-base/linea-base-inicial.md): versión de referencia, alcance y verificaciones realizadas.
