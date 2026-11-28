@@ -6,3 +6,4 @@
 - [Bocetos](diseno/bocetos/): dibujos iniciales de las pantallas.
 - [Referencias de diseño](diseno/referencias-stitch/): imágenes y prototipos HTML de pantallas.
 - [Entregables](entregables/): documentos preparados para presentar el proyecto.
+- [RFC](RFC/README.md): propuestas de cambios futuros para discusión y decisión.
