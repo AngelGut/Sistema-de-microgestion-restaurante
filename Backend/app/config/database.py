@@ -1,4 +1,6 @@
-from sqlalchemy import create_engine, inspect, text
+from pathlib import Path
+
+from sqlalchemy import create_engine, inspect
 from sqlalchemy.orm import sessionmaker, Session, declarative_base
 from sqlalchemy.pool import StaticPool
 import os
@@ -35,19 +37,40 @@ def get_db():
         db.close()
 
 
-def init_db():
-    """Crea las tablas y aplica ajustes simples al esquema existente."""
-    Base.metadata.create_all(bind=engine)
+def _config_alembic():
+    """Configuración de Alembic con rutas absolutas, válida sin importar
+    desde qué carpeta se arranque la aplicación."""
+    from alembic.config import Config
 
-    # create_all no añade columnas a una tabla que ya existe. Esta mejora es
-    # necesaria para instalaciones ya creadas antes de poder ocultar categorías
-    # del menú sin eliminar su historial.
-    columnas_categoria = {
-        columna["name"] for columna in inspect(engine).get_columns("categorias")
-    }
-    if "activo" not in columnas_categoria:
-        with engine.begin() as conexion:
-            conexion.execute(
-                text("ALTER TABLE categorias ADD COLUMN activo BOOLEAN NOT NULL DEFAULT TRUE")
-            )
+    carpeta_backend = Path(__file__).resolve().parents[2]
+    config = Config(str(carpeta_backend / "alembic.ini"))
+    config.set_main_option(
+        "script_location", str(carpeta_backend / "app" / "migrations")
+    )
+    # Evita que Alembic reemplace la configuración de logs del servidor.
+    config.attributes["desde_aplicacion"] = True
+    return config
+
+
+def init_db():
+    """Aplica las migraciones pendientes de la base de datos (RFC 0002).
+
+    El esquema se versiona con Alembic (app/migrations). Una base creada
+    antes de adoptar Alembic se marca con la versión que ya tiene, sin
+    recrear sus tablas ni tocar sus datos, y luego recibe solo lo que falte.
+    """
+    from alembic import command
+
+    config = _config_alembic()
+    inspector = inspect(engine)
+    tablas = set(inspector.get_table_names())
+
+    if "alembic_version" not in tablas and "categorias" in tablas:
+        columnas_categoria = {
+            columna["name"] for columna in inspector.get_columns("categorias")
+        }
+        version_actual = "002" if "activo" in columnas_categoria else "001"
+        command.stamp(config, version_actual)
+
+    command.upgrade(config, "head")
     print("✅ Base de datos inicializada")

@@ -16,7 +16,12 @@ import app.models  # noqa: F401  (registra todas las tablas en Base.metadata)
 config = context.config
 config.set_main_option("sqlalchemy.url", DATABASE_URL.replace("%", "%%"))
 
-if config.config_file_name is not None:
+# Al ejecutar "alembic" desde la terminal se usa la configuración de logs de
+# alembic.ini. Cuando la propia aplicación aplica las migraciones al arrancar,
+# se respeta la configuración de logs del servidor.
+if config.config_file_name is not None and not config.attributes.get(
+    "desde_aplicacion"
+):
     fileConfig(config.config_file_name)
 
 target_metadata = Base.metadata
