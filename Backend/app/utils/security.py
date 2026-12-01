@@ -74,3 +74,13 @@ def require_admin(usuario: Usuario = Depends(get_current_user)) -> Usuario:
             detail="Requiere rol admin",
         )
     return usuario
+
+
+def require_admin_o_cajero(usuario: Usuario = Depends(get_current_user)) -> Usuario:
+    """Dependency: exige que el usuario autenticado tenga rol admin o cajero."""
+    if usuario.rol not in ("admin", "cajero"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Requiere rol admin o cajero",
+        )
+    return usuario
