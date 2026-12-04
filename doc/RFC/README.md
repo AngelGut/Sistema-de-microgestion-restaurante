@@ -5,7 +5,7 @@ Los RFC documentan propuestas de cambios relevantes para su discusión antes de 
 | RFC | Propuesta | Estado |
 | --- | --- | --- |
 | [0001](0001-asistente-inteligencia-artificial.md) | Asistente de inteligencia artificial | Propuesto |
-| [0002](0002-migraciones-base-datos.md) | Migraciones de base de datos | Propuesto |
+| [0002](0002-migraciones-base-datos.md) | Migraciones de base de datos | En revisión |
 | [0003](0003-integracion-entrega-continua.md) | Integración y entrega continua | Propuesto |
 
 Estados previstos: **Propuesto**, **En revisión**, **Aceptado**, **Rechazado** y **Reemplazado**. La aceptación requiere una decisión del equipo responsable; no debe inferirse de la existencia del documento.

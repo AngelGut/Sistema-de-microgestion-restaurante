@@ -1,7 +1,8 @@
 # RFC 0002: Migraciones de base de datos
 
-- **Estado:** Propuesto
+- **Estado:** En revisión
 - **Responsables y fecha de decisión:** por definir
+- **Implementación:** rama `feature/migraciones-bd`
 
 ## Problema
 
@@ -10,6 +11,8 @@ Los modelos cambian con el desarrollo y la creación automática de tablas no ac
 ## Situación actual
 
 El proyecto incluye Alembic entre sus dependencias y una versión inicial en `Backend/app/migrations/versions/`. Antes de adoptar un flujo de migraciones se debe revisar su contenido y comprobar cómo se ejecuta sobre las bases existentes. La presencia de esos archivos no demuestra que el proceso completo esté configurado o validado.
+
+> Esta sección describe el estado previo a la implementación. Al revisarlo se confirmó que `001_initial.py` estaba vacío y que no existían `alembic.ini` ni `env.py`; el esquema se creaba con `create_all` y la columna `categorias.activo` se agregaba con un `ALTER TABLE` manual en `init_db()`.
 
 ## Propuesta
 
@@ -23,10 +26,35 @@ Antes de adoptar la primera versión como referencia, identificar el estado de l
 2. **Scripts SQL manuales:** ofrecen control directo, aunque requieren gestionar el orden y las diferencias entre motores.
 3. **Recrear tablas:** puede servir para datos de prueba descartables, pero no es una estrategia adecuada para conservar datos existentes.
 
+## Implementación
+
+La implementación se desarrolla en la rama `feature/migraciones-bd` y queda pendiente de revisión mediante pull request hacia `develop`.
+
+- **Configuración:** `Backend/alembic.ini` y `Backend/app/migrations/env.py`. La conexión se toma de `DATABASE_URL`, con SQLite local como alternativa, igual que la aplicación; no hay credenciales en los archivos.
+- **Línea base `001`:** esquema existente antes de adoptar Alembic.
+- **Migración `002`:** agrega `categorias.activo` con valor por defecto verdadero y reemplaza el `ALTER TABLE` manual.
+- **Ejecución:** `init_db()` aplica las migraciones pendientes al iniciar el backend, tanto en local como en Docker.
+- **Bases existentes:** si no tienen la tabla `alembic_version`, se marcan con la versión que corresponde a su esquema (`001` o `002`) y luego se actualizan, sin recrear tablas ni eliminar datos.
+- **Procedimiento:** comandos, creación de migraciones, respaldo y recuperación en la [guía de migraciones](../instalacion/migraciones.md).
+
+### Validación realizada
+
+En SQLite y en PostgreSQL 16:
+
+- `alembic upgrade head`, `alembic downgrade base` y de nuevo `upgrade head` desde una base vacía.
+- `alembic check` sin diferencias entre las migraciones y los modelos.
+- Arranque del backend con una base nueva, con bases existentes creadas antes de Alembic (con y sin `categorias.activo`) y en un segundo arranque; los datos existentes se conservaron y el inicio de sesión respondió correctamente.
+- Respaldo y restauración de PostgreSQL con `pg_dump` y `psql`.
+- `pytest`: mismo resultado que antes del cambio (18 pruebas aprobadas y 1 fallida, `test_flujo_estados_pedido`, ajena a la base de datos).
+
+Pendiente: ejecutar la validación de migraciones en el pipeline de integración continua ([RFC 0003](0003-integracion-entrega-continua.md)) y confirmarla con Docker Compose.
+
 ## Riesgos y validación
 
 Una migración incorrecta puede afectar datos o dejar la base en un estado incompatible. Se propone probar desde una base vacía y desde una copia representativa de una base existente; verificar esquema y datos después de actualizar y ensayar la recuperación desde un respaldo.
 
 ## Decisiones pendientes
 
-Definir la línea base de cada entorno, la ubicación y ejecución de Alembic, la política de reversión y quién autoriza las migraciones en producción.
+Resueltas en la implementación: línea base (`001`) y ubicación y ejecución de Alembic.
+
+Pendientes: política de reversión en entornos con datos reales, quién autoriza las migraciones en producción y frecuencia de los respaldos.

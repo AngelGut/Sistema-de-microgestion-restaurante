@@ -62,6 +62,14 @@ Invoke-WebRequest http://localhost:3000/api/health
 
 La respuesta esperada contiene `status` con el valor `ok`.
 
+Al iniciar, el backend aplica las migraciones pendientes en PostgreSQL. Para consultar la versión del esquema:
+
+```powershell
+docker compose exec backend alembic current
+```
+
+La respuesta esperada termina en `(head)`. Antes de actualizar una instalación con datos reales, crea un respaldo como se indica en la [guía de migraciones](migraciones.md#respaldo-y-recuperación).
+
 Para ver los registros:
 
 ```powershell
