@@ -23,7 +23,7 @@ jobs:
 
       - name: Instalar dependencias
         working-directory: Frontend
-        run: npm ci
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
 
       - name: Ejecutar pruebas
         working-directory: Frontend
