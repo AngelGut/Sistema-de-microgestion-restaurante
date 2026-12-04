@@ -13,6 +13,14 @@ Crear flujos de GitHub Actions que, en cada pull request y según las ramas acor
 
 Como etapa posterior, evaluar la publicación de imágenes versionadas y el despliegue al entorno de demostración. La publicación y el despliegue requieren definir previamente el destino, los permisos y si serán automáticos o manuales; no se consideran implementados por este RFC.
 
+## Avance de la implementación
+
+El archivo `.github/workflows/ci.yml` define un flujo básico para pull requests hacia `develop` o `main`: instala las dependencias del frontend, ejecuta sus pruebas y compila la aplicación. El workflow está incorporado en ambas ramas.
+
+En la revisión local se aprobaron 9 pruebas del frontend y su compilación. Al documentar este avance aún no se había obtenido una ejecución del workflow en GitHub Actions ni evidencia de un pull request; los resultados locales no sustituyen esa validación.
+
+Quedan pendientes la verificación del flujo en GitHub, la automatización de pruebas del backend y la construcción de imágenes Docker. La publicación de imágenes y el despliegue continúan como una etapa posterior por decidir. La revisión de la configuración Docker se propone en el [RFC 0004](0004-verificacion-optimizacion-docker.md).
+
 ## Alternativas
 
 1. **GitHub Actions:** se integra con el repositorio y centraliza las comprobaciones, con límites y configuración propios de la plataforma.
@@ -25,4 +33,4 @@ Las pruebas pueden ser inestables, incompletas o depender de servicios externos.
 
 ## Decisiones pendientes
 
-Definir ramas y eventos, pruebas mínimas obligatorias, protección de la rama principal, registro de imágenes, política de versiones, destino de despliegue y controles de aprobación.
+El flujo inicial contempla pull requests hacia `develop` y `main`. Quedan por definir las pruebas mínimas obligatorias, la protección de la rama principal, el registro de imágenes, la política de versiones, el destino de despliegue y los controles de aprobación.
