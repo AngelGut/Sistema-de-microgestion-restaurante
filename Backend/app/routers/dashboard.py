@@ -12,6 +12,7 @@ GET /api/dashboard/actividad-reciente - mesas con cuentas abiertas
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.config.database import get_db
+from app.models import Usuario
 from app.services.reporte_service import (
     obtener_resumen,
     top_productos_periodo,
@@ -21,6 +22,7 @@ from app.services.reporte_service import (
     obtener_tendencia_ventas,
     obtener_actividad_reciente,
 )
+from app.utils.security import require_admin_o_cajero
 
 router = APIRouter(prefix="/dashboard", tags=["dashboard"])
 
@@ -35,7 +37,11 @@ router = APIRouter(prefix="/dashboard", tags=["dashboard"])
     summary="Resumen del período (dashboard principal)",
     description="Métricas principales para admin. periodo: hoy | semana | mes",
 )
-def obtener_resumen_endpoint(periodo: str = "hoy", db: Session = Depends(get_db)):
+def obtener_resumen_endpoint(
+    periodo: str = "hoy",
+    db: Session = Depends(get_db),
+    _usuario: Usuario = Depends(require_admin_o_cajero),
+):
     """
     GET /api/dashboard/resumen?periodo=hoy
 
@@ -86,7 +92,10 @@ def obtener_resumen_endpoint(periodo: str = "hoy", db: Session = Depends(get_db)
     summary="Top productos más vendidos",
     description="Ranking de productos por cantidad vendida hoy",
 )
-def obtener_top_productos(db: Session = Depends(get_db)):
+def obtener_top_productos(
+    db: Session = Depends(get_db),
+    _usuario: Usuario = Depends(require_admin_o_cajero),
+):
     """
     GET /api/dashboard/top-productos
     """
@@ -105,7 +114,10 @@ def obtener_top_productos(db: Session = Depends(get_db)):
     summary="Pedidos cancelados hoy",
     description="Auditoría: motivos de cancelación, quién, cuándo",
 )
-def obtener_cancelaciones(db: Session = Depends(get_db)):
+def obtener_cancelaciones(
+    db: Session = Depends(get_db),
+    _usuario: Usuario = Depends(require_admin_o_cajero),
+):
     """
     GET /api/dashboard/cancelaciones
     """
@@ -130,7 +142,10 @@ def obtener_cancelaciones(db: Session = Depends(get_db)):
     summary="Tendencia de ventas (últimos 7 días)",
     description="Para el gráfico de barras del dashboard",
 )
-def obtener_tendencia_ventas_endpoint(db: Session = Depends(get_db)):
+def obtener_tendencia_ventas_endpoint(
+    db: Session = Depends(get_db),
+    _usuario: Usuario = Depends(require_admin_o_cajero),
+):
     """
     GET /api/dashboard/tendencia-ventas
 
@@ -151,7 +166,10 @@ def obtener_tendencia_ventas_endpoint(db: Session = Depends(get_db)):
     summary="Actividad reciente de mesas",
     description="Cuentas abiertas con pedidos, para la tabla del dashboard",
 )
-def obtener_actividad_reciente_endpoint(db: Session = Depends(get_db)):
+def obtener_actividad_reciente_endpoint(
+    db: Session = Depends(get_db),
+    _usuario: Usuario = Depends(require_admin_o_cajero),
+):
     """
     GET /api/dashboard/actividad-reciente
 

@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { to: '/dashboard/usuarios', label: 'Personal', icon: 'groups' },
   { to: '/dashboard/caja', label: 'Caja', icon: 'point_of_sale' },
   { to: '/dashboard/ventas', label: 'Historial Ventas', icon: 'receipt_long' },
+  { to: '/dashboard/asistente', label: 'Asistente IA', icon: 'smart_toy', adminOnly: true },
   { to: '/dashboard/configuracion', label: 'Ajustes', icon: 'settings' },
 ];
 
@@ -21,6 +22,9 @@ function getVisibleNavItems(user) {
   const role = user?.rol || localStorage.getItem('userRole');
 
   return NAV_ITEMS.filter((item) => {
+    if (item.adminOnly && role !== 'admin') {
+      return false;
+    }
     // Si el usuario es cajero, no ve 'Menú' ni 'Personal'.
     if (role === 'cajero') {
       return item.to !== '/dashboard/menu' && item.to !== '/dashboard/usuarios';

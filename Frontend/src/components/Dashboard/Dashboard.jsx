@@ -11,6 +11,7 @@ import { ConfiguracionView } from './ConfiguracionView';
 import { CuadreCaja } from './CuadreCaja';
 import { HistorialCaja } from './HistorialCaja';
 import { HistorialVentas } from './HistorialVentas';
+import { AsistenteView } from './AsistenteView';
 
 import { useAuth } from '../../hooks/useAuth';
 
@@ -82,6 +83,14 @@ export function Dashboard() {
         <Route path="caja" element={<CuadreCaja />} />
         <Route path="caja/historial" element={<HistorialCaja />} />
         <Route path="ventas" element={<HistorialVentas />} />
+        <Route
+          path="asistente"
+          element={
+            <AdminOnlyRoute>
+              <AsistenteView />
+            </AdminOnlyRoute>
+          }
+        />
         <Route path="configuracion" element={<ConfiguracionView />} />
       </Routes>
     </AdminLayout>

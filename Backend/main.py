@@ -44,6 +44,7 @@ from app.routers import (
     usuario,
     dashboard,
     caja,
+    asistente,
 )
 
 # Inventario (insumo.router, crear_inventario_inicial): módulo add-on que se
@@ -120,6 +121,7 @@ app.include_router(cuenta.router, prefix="/api")
 app.include_router(usuario.router, prefix="/api")
 app.include_router(dashboard.router, prefix="/api")
 app.include_router(caja.router, prefix="/api")
+app.include_router(asistente.router, prefix="/api")
 
 
 @app.websocket("/ws")

@@ -36,6 +36,11 @@ class Settings(BaseSettings):
     POSTGRES_PASSWORD: str = "restaurante123"
     POSTGRES_DB: str = "restaurante_db"
 
+    # Gemini
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-3.8-flash"
+    GEMINI_TIMEOUT: int = 30
+
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"
