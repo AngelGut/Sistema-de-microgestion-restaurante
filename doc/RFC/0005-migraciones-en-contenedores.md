@@ -1,8 +1,8 @@
-# RFC 0004: Migraciones en el entorno de contenedores
+# RFC 0005: Migraciones en el entorno de contenedores
 
 - **Estado:** Propuesto
 - **Responsables y fecha de decisión:** por definir
-- **Relacionado con:** [RFC 0002](0002-migraciones-base-datos.md) y [ADR 0004](../adr/0004-docker-compose.md)
+- **Relacionado con:** [RFC 0002](0002-migraciones-base-datos.md), [RFC 0004](0004-verificacion-optimizacion-docker.md) y [ADR 0004](../adr/0004-docker-compose.md)
 
 ## Problema
 
@@ -11,6 +11,8 @@ El entorno de Docker Compose ejecuta PostgreSQL con un volumen persistente. Cuan
 ## Situación actual
 
 Con la implementación del RFC 0002, `init_db()` aplica las migraciones pendientes cada vez que arranca el backend. En Compose, el backend espera a que PostgreSQL responda (`depends_on` con `condition: service_healthy`) y recibe la conexión por la variable `DATABASE_URL`, construida a partir de los valores del archivo `.env`. El `Dockerfile` del backend copia `alembic.ini` y la carpeta `app/migrations`, por lo que la imagen ya contiene todo lo necesario.
+
+La prueba inicial del [RFC 0004](0004-verificacion-optimizacion-docker.md) levantó los servicios con Docker Compose y `alembic current` en el backend indicó `002 (head)` sobre PostgreSQL. Este RFC no repite esa verificación general de Docker: se centra en cómo y cuándo se aplican las migraciones en los contenedores.
 
 ## Propuesta
 
@@ -30,7 +32,7 @@ Con la implementación del RFC 0002, `init_db()` aplica las migraciones pendient
 
 Una migración que falla puede impedir que el backend inicie; el error queda en `docker compose logs backend` y la base conserva la versión anterior. Antes de actualizar una instalación con datos reales se debe crear un respaldo.
 
-Para validar la propuesta: levantar el entorno con un volumen vacío y comprobar que `alembic current` termina en `(head)`; repetir con un volumen que ya contenga datos y verificar que se conservan; y ensayar la restauración desde un respaldo.
+Para validar la propuesta: levantar el entorno con un volumen vacío y comprobar que `alembic current` termina en `(head)` (comprobado en la prueba inicial del RFC 0004); repetir con un volumen que ya contenga datos y verificar que se conservan; y ensayar la restauración desde un respaldo.
 
 ## Decisiones pendientes
 

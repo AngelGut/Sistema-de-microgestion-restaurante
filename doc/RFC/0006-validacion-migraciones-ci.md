@@ -1,4 +1,4 @@
-# RFC 0005: Validación de migraciones en integración continua
+# RFC 0006: Validación de migraciones en integración continua
 
 - **Estado:** Propuesto
 - **Responsables y fecha de decisión:** por definir
@@ -6,17 +6,17 @@
 
 ## Problema
 
-Un cambio en los modelos sin su migración, o una migración que falla en PostgreSQL, puede pasar desapercibido si solo se prueba en SQLite o de forma manual. Las pruebas actuales crean las tablas directamente desde los modelos, por lo que no verifican las migraciones.
+El workflow actual (`.github/workflows/ci.yml`) comprueba solo el frontend: instala dependencias, ejecuta sus pruebas y compila la aplicación. Un cambio en los modelos sin su migración, o una migración que falla en PostgreSQL, puede pasar desapercibido si solo se prueba en SQLite o de forma manual. Las pruebas actuales crean las tablas directamente desde los modelos, por lo que no verifican las migraciones.
 
 ## Propuesta
 
-Agregar al pipeline de GitHub Actions del RFC 0003 un trabajo que, en cada pull request hacia `develop` y `main`, valide las migraciones contra un PostgreSQL temporal de la misma versión que usa Docker Compose:
+Agregar al pipeline de GitHub Actions del RFC 0003 un trabajo `migraciones` que, en cada pull request hacia `develop` y `main`, valide las migraciones contra un PostgreSQL temporal de la misma versión que usa Docker Compose:
 
 1. `alembic upgrade head`: las migraciones se aplican sobre una base vacía.
 2. `alembic check`: no hay cambios en los modelos sin su migración.
 3. `alembic downgrade base` y de nuevo `alembic upgrade head`: las migraciones se pueden revertir y volver a aplicar.
 
-Configuración de referencia para integrarla en el flujo de CI:
+Configuración de referencia. Puede agregarse como un trabajo más dentro de `ci.yml`, junto al trabajo `frontend`, o como un workflow separado:
 
 ```yaml
 name: Validar migraciones
@@ -80,4 +80,4 @@ Para validar la propuesta: ejecutar el flujo con los cambios actuales y comproba
 
 ## Decisiones pendientes
 
-Definir si este trabajo forma parte del mismo flujo del RFC 0003 o de un archivo separado, si debe ser obligatorio para fusionar en `develop` y `main`, y si conviene ejecutarlo solo cuando cambien los modelos o las migraciones.
+Definir si este trabajo se agrega a `ci.yml` o a un archivo separado, si debe ser obligatorio para fusionar en `develop` y `main`, y si conviene ejecutarlo solo cuando cambien los modelos o las migraciones.
