@@ -53,7 +53,7 @@ jobs:
           python-version: '3.12'
 
       - name: Instalar dependencias
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install --require-hashes --only-binary :all: -r requirements-ci.lock
 
       - name: Ejecutar pruebas
         run: python -m pytest tests -q
@@ -91,7 +91,7 @@ jobs:
           python-version: '3.12'
 
       - name: Instalar dependencias
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install --require-hashes --only-binary :all: -r requirements-ci.lock
 
       - name: Aplicar migraciones
         run: python -m alembic upgrade head
