@@ -5,6 +5,7 @@
 - [Migraciones de base de datos](instalacion/migraciones.md): versionado del esquema con Alembic, respaldo y recuperación.
 - [Especificación técnica](tecnica/especificacion-tecnica.md): arquitectura, componentes, API y funcionamiento del asistente de IA.
 - [Base de datos](tecnica/base-datos.md): diagrama entidad-relación y diccionario de datos.
+- [Guía de uso por rol](tecnica/guia-uso.md): uso de la aplicación para meseros, cocineros, cajeros y administradores.
 - [Contexto del proyecto](proyecto/contexto.md): registro histórico de decisiones, cambios y pendientes. Algunas instrucciones describen etapas anteriores; consulta las guías de instalación y el código para el estado actual.
 - [Bocetos](diseno/bocetos/): dibujos iniciales de las pantallas.
 - [Referencias de diseño](diseno/referencias-stitch/): imágenes y prototipos HTML de pantallas.
