@@ -3,6 +3,7 @@
 - [Docker y despliegue](instalacion/docker.md): construcción y ejecución con Docker Compose.
 - [Desarrollo local](instalacion/desarrollo-local.md): preparación y comandos para ejecutar el proyecto.
 - [Migraciones de base de datos](instalacion/migraciones.md): versionado del esquema con Alembic, respaldo y recuperación.
+- [Base de datos](tecnica/base-datos.md): diagrama entidad-relación y diccionario de datos.
 - [Contexto del proyecto](proyecto/contexto.md): registro histórico de decisiones, cambios y pendientes. Algunas instrucciones describen etapas anteriores; consulta las guías de instalación y el código para el estado actual.
 - [Bocetos](diseno/bocetos/): dibujos iniciales de las pantallas.
 - [Referencias de diseño](diseno/referencias-stitch/): imágenes y prototipos HTML de pantallas.
