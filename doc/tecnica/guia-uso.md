@@ -56,7 +56,8 @@ Cada pedido muestra su estado: **En espera**, **En proceso**, **Entregado** o **
 - **Editar** un pedido ya enviado, por ejemplo para cambiar la cantidad.
 - Marcarlo como **Entregado** al llevarlo a la mesa. Si la cocina está saturada, se puede entregar directamente sin pasar por "En proceso".
 - **Cancelar** un pedido, indicando el motivo (mínimo 5 caracteres). La cancelación queda registrada en la auditoría.
-- **Devolver** a la cocina un pedido entregado, con su motivo. Vuelve a la cocina con alta prioridad.
+- Pulsar **Devuelto** en un pedido entregado si el cliente lo reclama, indicando el motivo. Vuelve a la cocina con alta prioridad.
+- Pulsar **Regresar** si un pedido se marcó como entregado por error; vuelve a En proceso.
 
 ### Cobrar
 
