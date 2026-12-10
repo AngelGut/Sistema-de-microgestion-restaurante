@@ -1,7 +1,7 @@
 # RFC 0002: Migraciones de base de datos
 
-- **Estado:** En revisión
-- **Responsables y fecha de decisión:** por definir
+- **Estado:** Aceptado
+- **Responsables y fecha de decisión:** equipo del proyecto, 10 de diciembre de 2026
 - **Implementación:** rama `feature/migraciones-bd`
 
 ## Problema
@@ -28,7 +28,7 @@ Antes de adoptar la primera versión como referencia, identificar el estado de l
 
 ## Implementación
 
-La implementación se desarrolla en la rama `feature/migraciones-bd` y queda pendiente de revisión mediante pull request hacia `develop`.
+La implementación se desarrolló en la rama `feature/migraciones-bd` y se integró en `develop` y `main` mediante el pull request #3.
 
 - **Configuración:** `Backend/alembic.ini` y `Backend/app/migrations/env.py`. La conexión se toma de `DATABASE_URL`, con SQLite local como alternativa, igual que la aplicación; no hay credenciales en los archivos.
 - **Línea base `001`:** esquema existente antes de adoptar Alembic.
