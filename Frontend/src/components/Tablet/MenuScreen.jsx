@@ -74,7 +74,7 @@ export function MenuScreen() {
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCat(cat.id)}
-                  className={`min-w-0 p-3 sm:p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center gap-2 sm:gap-3 h-28 ${
+                  className={`min-w-0 p-3 sm:p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center gap-2 sm:gap-3 min-h-28 ${
                     activa
                       ? 'bg-primary-container text-on-primary-container'
                       : 'bg-surface-container text-on-surface border border-outline-variant'
