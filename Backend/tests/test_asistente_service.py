@@ -242,3 +242,25 @@ def test_consultar_no_incluye_clave_api_en_prompt(db_session, monkeypatch):
     llamada = provider.llamadas[0]
     assert clave_ficticia not in llamada["prompt"]
     assert clave_ficticia not in llamada["system_instruction"]
+
+
+def test_system_prompt_instruye_lenguaje_natural_sin_jerga_tecnica(db_session):
+    provider = ProveedorSimulado(respuesta="No hay datos en el período consultado.")
+    consultar(
+        db_session,
+        "¿Cuál fue el tiempo promedio de cocina?",
+        "semana",
+        provider=provider,
+    )
+
+    sys_prompt = provider.llamadas[0]["system_instruction"]
+    sys_lower = sys_prompt.lower()
+
+    assert "español" in sys_lower
+    assert "breve" in sys_lower
+    assert "no inventes" in sys_lower or "nunca inventes" in sys_lower
+    assert "cifra" in sys_lower
+    assert "json" in sys_lower
+    assert "datos_faltantes" in sys_lower
+    assert "campos internos" in sys_lower
+    assert "en el período consultado" in sys_lower
