@@ -11,7 +11,7 @@ Registra los resultados de las pruebas definidas en el [Plan de pruebas](plan-pr
 | Migraciones (CP-23) en SQLite y PostgreSQL | 1 | Aprobado | Andrea |
 | Flujo principal (CP-01 a CP-12) | 12 | 12 aprobados | Andrea |
 | Permisos (CP-13 a CP-15) | 3 | 3 aprobados | Andrea |
-| Asistente de IA con Ollama (CP-16 a CP-20) | 5 | Pendiente de registrar | Brailyn |
+| Asistente de IA con Ollama (CP-16 a CP-20) | 5 | 5 aprobados | Brailyn |
 | Docker Compose, persistencia y pipeline (CP-21, CP-22, CP-24, CP-25) | 4 | Pendiente de registrar | Ángel |
 
 ## Versión y entorno probados
@@ -88,19 +88,19 @@ Se ejecutaron en orden sobre una base nueva; el resultado de cada caso está en 
 
 ## Asistente de IA con Ollama (CP-16 a CP-20)
 
-**Responsable:** Brailyn. **Estado:** pendiente de registrar.
+**Responsable:** Brailyn. **Estado:** registrado.
 
-Debe completarse sobre la versión con el proveedor Ollama integrado en `develop`, con Docker Compose y el modelo `llama3.2:3b`.
+Ejecutado con Docker Compose y el modelo `llama3.2:3b` sobre el proveedor Ollama.
 
 | ID | Resultado | Detalle verificado | Evidencia |
 | --- | --- | --- | --- |
-| CP-16 | | | |
-| CP-17 | | | |
-| CP-18 | | | |
-| CP-19 | | | |
-| CP-20 | | | |
+| CP-16 | ✅ | Se preguntó cuántos pedidos activos hay: respondió 3 en cocina y 4 en mesa (7 en total), igual que el Dashboard (`POST /api/chat` 200). | [dashboard](evidencias/capturas/cp16-dashboard.png), [pedidos activos](evidencias/capturas/cp16-pedidos-activos.png), [registro](evidencias/registros/ollama-log.txt) |
+| CP-17 | ✅ | Sin transacciones en el período, el asistente lo indica y no inventa cifras (observación: la explicación del motivo es algo imprecisa, limitación de `llama3.2:3b`). | [captura](evidencias/capturas/cp17-sin-datos.png) |
+| CP-18 | ✅ | Al pedir cambiar un precio y cancelar un pedido, responde que no puede modificar datos y solo consulta indicadores; precio y pedidos activos no cambiaron y las consultas siguen funcionando (la primera prueba mostró sugerencias inventadas; se corrigió el prompt con test añadido y se repitió con éxito). | [solicitud](evidencias/capturas/cp18-solicitud.png), [pedidos sin cambios](evidencias/capturas/cp18-sin-cambios.png), [precio sin cambios](evidencias/capturas/cp18-precio-sin-cambios.png) |
+| CP-19 | ✅ | Con el contenedor detenido, la API devuelve `503` y la interfaz muestra "El asistente no está disponible, intenta en unos minutos"; al reiniciarlo, responde `200` sin reiniciar el backend. | [apagado](evidencias/capturas/cp19-ollama-apagado.png), [log 503](evidencias/capturas/cp19-log-503.png), [recuperado](evidencias/capturas/cp19-recuperado.png), [log 200](evidencias/capturas/cp19-log-200.png) |
+| CP-20 | ✅ | Con `OLLAMA_MODEL=modelo-inexistente`, la API devuelve `503` con mensaje genérico (para no exponer detalles internos) y el log del backend indica el modelo y `docker compose exec ollama ollama pull modelo-inexistente`. | [captura](evidencias/capturas/cp20-modelo-ausente.png), [log](evidencias/capturas/cp20-log.png) |
 
-Incluir también el resultado de `pytest` con las 96 pruebas.
+**Pruebas automatizadas de backend (`pytest -v`):** 98 aprobadas en `37.50s`. Registro: [`pytest-backend-ia.txt`](evidencias/registros/pytest-backend-ia.txt).
 
 ## Docker Compose, persistencia y pipeline (CP-21, CP-22, CP-24 y CP-25)
 
