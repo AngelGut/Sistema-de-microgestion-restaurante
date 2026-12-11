@@ -366,6 +366,22 @@ def test_ollama_404_modelo_no_encontrado_sin_reintentos(monkeypatch, patch_sleep
     assert "docker compose exec ollama ollama pull llama3.2:3b" in str(exc_info.value)
 
 
+def test_ollama_404_registra_comando_pull_en_log(monkeypatch, caplog):
+    monkeypatch.setattr(settings, "OLLAMA_URL", "http://localhost:11434")
+    monkeypatch.setattr(settings, "OLLAMA_MODEL", "llama3.2:3b")
+
+    def handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(404, json={"error": "model 'llama3.2:3b' not found"})
+
+    provider = OllamaProvider(transport=httpx.MockTransport(handler))
+
+    with caplog.at_level(logging.ERROR, logger="app.services.ia_provider"):
+        with pytest.raises(IAServicioNoDisponibleError):
+            provider.generar("sys", "prompt")
+
+    assert "docker compose exec ollama ollama pull llama3.2:3b" in caplog.text
+
+
 def test_ollama_5xx_luego_200_reintenta(monkeypatch, patch_sleep):
     monkeypatch.setattr(settings, "OLLAMA_URL", "http://localhost:11434")
     intentos = 0

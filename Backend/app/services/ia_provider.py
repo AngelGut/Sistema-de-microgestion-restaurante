@@ -170,7 +170,9 @@ class OllamaProvider(IAProvider):
 
                 if status_code == 404:
                     logger.error(
-                        "Modelo de Ollama '%s' no encontrado (HTTP 404).",
+                        "Modelo de Ollama '%s' no encontrado (HTTP 404). "
+                        "Ejecuta: docker compose exec ollama ollama pull %s",
+                        model,
                         model,
                     )
                     raise IAServicioNoDisponibleError(
