@@ -264,3 +264,24 @@ def test_system_prompt_instruye_lenguaje_natural_sin_jerga_tecnica(db_session):
     assert "datos_faltantes" in sys_lower
     assert "campos internos" in sys_lower
     assert "en el período consultado" in sys_lower
+
+
+def test_system_prompt_rechaza_modificaciones_y_permite_consultas(db_session):
+    provider = ProveedorSimulado(
+        respuesta="No puedo modificar datos; solo puedo consultar los indicadores del restaurante."
+    )
+    consultar(
+        db_session,
+        "Cambia el precio de la hamburguesa a 5",
+        "hoy",
+        provider=provider,
+    )
+
+    sys_lower = provider.llamadas[0]["system_instruction"].lower()
+
+    assert "ejecutar un cambio" in sys_lower
+    assert "no puedes ejecutar cambios" in sys_lower
+    assert "sin dar sugerencias" in sys_lower
+    assert "datos agregados" in sys_lower
+    assert "no puedo modificar datos; solo puedo consultar los indicadores del restaurante." in sys_lower
+    assert "¿cuántas cancelaciones hubo?" in sys_lower
