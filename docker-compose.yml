@@ -15,6 +15,15 @@ services:
       timeout: 5s
       retries: 10
 
+  ollama:
+    image: ollama/ollama
+    container_name: restaurante-ollama
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
   backend:
     build:
       context: ./Backend
@@ -27,11 +36,17 @@ services:
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
       ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
       PRINTER_ENABLED: ${PRINTER_ENABLED:-False}
+      IA_PROVIDER: ${IA_PROVIDER:-ollama}
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+      OLLAMA_TIMEOUT: ${OLLAMA_TIMEOUT:-120}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
     depends_on:
       postgres:
         condition: service_healthy
+      ollama:
+        condition: service_started
     expose:
       - "8000"
     volumes:
@@ -61,3 +76,4 @@ services:
 volumes:
   postgres_data:
   backend_media:
+  ollama_data:

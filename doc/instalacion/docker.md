@@ -1,10 +1,11 @@
 # Entrega Docker — Sistema de microgestión de restaurante
 
-La aplicación se ejecuta con tres contenedores coordinados por Docker Compose:
+La aplicación se ejecuta con cuatro contenedores coordinados por Docker Compose:
 
 - `restaurante-frontend`: React compilado y servido por Nginx.
 - `restaurante-backend`: API FastAPI, WebSocket y archivos multimedia.
 - `restaurante-postgres`: base de datos PostgreSQL con volumen persistente.
+- `restaurante-ollama`: servidor Ollama para el asistente de IA con volumen persistente (`ollama_data`), publicado solo en local (`127.0.0.1:11434:11434`) para que también pueda usarse si se ejecuta el backend (`uvicorn`) directamente en el host.
 
 El navegador solo se conecta al frontend en el puerto configurado. Nginx reenvía
 `/api`, `/media` y `/ws` al servicio interno `backend`.
@@ -80,6 +81,14 @@ Para detener el grupo de servicios sin borrar sus datos:
 
 ```powershell
 docker compose down
+```
+
+## Asistente IA (Ollama)
+
+El backend utiliza `ollama` como proveedor por defecto (`IA_PROVIDER=ollama`, apuntando a `http://ollama:11434` dentro de Docker o a `http://localhost:11434` si corres `uvicorn` en el host). El sistema arranca con normalidad aunque el modelo aún no esté descargado, pero para usar el asistente debes descargar el modelo configurado (`llama3.2:3b` por defecto) una sola vez (se conserva en el volumen `ollama_data`):
+
+```powershell
+docker compose exec ollama ollama pull llama3.2:3b
 ```
 
 ### Prueba de un contenedor individual
