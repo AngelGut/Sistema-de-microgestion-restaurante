@@ -1,7 +1,7 @@
 # RFC 0006: Validación de migraciones en integración continua
 
-- **Estado:** Propuesto
-- **Responsables y fecha de decisión:** por definir
+- **Estado:** Aceptado
+- **Responsables y fecha de decisión:** equipo del proyecto, 10 de diciembre de 2026
 - **Relacionado con:** [RFC 0002](0002-migraciones-base-datos.md) y [RFC 0003](0003-integracion-entrega-continua.md)
 
 ## Problema

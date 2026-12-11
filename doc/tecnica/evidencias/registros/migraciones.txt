@@ -1,0 +1,101 @@
+=== SQLite (base vacía) ===
+$ alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 001, Esquema inicial (línea base) - RFC 0002
+INFO  [alembic.runtime.migration] Running upgrade 001 -> 002, Agregar categorias.activo - RFC 0002
+(código de salida: 0)
+
+$ alembic current
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+002 (head)
+(código de salida: 0)
+
+$ alembic check
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+No new upgrade operations detected.
+(código de salida: 0)
+
+$ alembic downgrade base
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 002 -> 001, Agregar categorias.activo - RFC 0002
+INFO  [alembic.runtime.migration] Running downgrade 001 -> , Esquema inicial (línea base) - RFC 0002
+(código de salida: 0)
+
+$ alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 001, Esquema inicial (línea base) - RFC 0002
+INFO  [alembic.runtime.migration] Running upgrade 001 -> 002, Agregar categorias.activo - RFC 0002
+(código de salida: 0)
+
+$ alembic history
+001 -> 002 (head), Agregar categorias.activo - RFC 0002
+<base> -> 001, Esquema inicial (línea base) - RFC 0002
+(código de salida: 0)
+
+=== PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) (base vacía) ===
+$ alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 001, Esquema inicial (línea base) - RFC 0002
+INFO  [alembic.runtime.migration] Running upgrade 001 -> 002, Agregar categorias.activo - RFC 0002
+(código de salida: 0)
+
+$ alembic current
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+002 (head)
+(código de salida: 0)
+
+$ alembic check
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.ddl.postgresql] Detected sequence named 'productos_id_seq' as owned by integer column 'productos(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'ingredientes_id_seq' as owned by integer column 'ingredientes(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'insumos_id_seq' as owned by integer column 'insumos(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'adicionales_id_seq' as owned by integer column 'adicionales(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'usuarios_id_seq' as owned by integer column 'usuarios(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'mesas_id_seq' as owned by integer column 'mesas(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'cuentas_id_seq' as owned by integer column 'cuentas(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'cierres_caja_id_seq' as owned by integer column 'cierres_caja(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'pedidos_id_seq' as owned by integer column 'pedidos(id)', assuming SERIAL and omitting
+No new upgrade operations detected.
+(código de salida: 0)
+
+--- Conservación de datos al revertir y reaplicar 002 ---
+$ alembic downgrade -1
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 002 -> 001, Agregar categorias.activo - RFC 0002
+(código de salida: 0)
+
+$ alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 001 -> 002, Agregar categorias.activo - RFC 0002
+(código de salida: 0)
+
+$ select nombre, activo from categorias where nombre='Prueba evidencia'
+      nombre      | activo 
+------------------+--------
+ Prueba evidencia | t
+(1 row)
+
+$ alembic downgrade base
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 002 -> 001, Agregar categorias.activo - RFC 0002
+INFO  [alembic.runtime.migration] Running downgrade 001 -> , Esquema inicial (línea base) - RFC 0002
+(código de salida: 0)
+
+$ alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 001, Esquema inicial (línea base) - RFC 0002
+INFO  [alembic.runtime.migration] Running upgrade 001 -> 002, Agregar categorias.activo - RFC 0002
+(código de salida: 0)
+
