@@ -21,6 +21,14 @@ En la revisión local se aprobaron 9 pruebas del frontend y su compilación. Al 
 
 Quedan pendientes la verificación del flujo en GitHub, la automatización de pruebas del backend y la construcción de imágenes Docker. La publicación de imágenes y el despliegue continúan como una etapa posterior por decidir. La revisión de la configuración Docker se propone en el [RFC 0004](0004-verificacion-optimizacion-docker.md).
 
+## Cómo comprobar el flujo en GitHub
+
+1. Abrir o actualizar un pull request hacia `develop` o `main`.
+2. Revisar la sección **Checks** del pull request o la pestaña **Actions** del repositorio.
+3. Abrir la ejecución de **Comprobaciones básicas** y revisar la instalación de dependencias, las pruebas y la compilación del frontend.
+
+La ejecución en GitHub confirma únicamente las comprobaciones incluidas en el workflow; las pruebas del backend, las imágenes Docker y el despliegue siguen pendientes.
+
 ## Alternativas
 
 1. **GitHub Actions:** se integra con el repositorio y centraliza las comprobaciones, con límites y configuración propios de la plataforma.
