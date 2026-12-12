@@ -18,3 +18,5 @@
 - [Línea base inicial](linea-base/linea-base-inicial.md): versión de referencia, alcance y verificaciones realizadas.
 - [Línea base de la semana 2](linea-base/linea-base-semana-2.md): estado integrado de los primeros RFC y verificaciones disponibles.
 - [Línea base de migraciones y CI](linea-base/linea-base-migraciones-2026-12-05.md): estado posterior a la integración de las propuestas de migraciones y evidencia de GitHub Actions.
+- [Línea base e informe de gestión de configuración v1.0.0](linea-base/linea-base-v1.0.0.md): configuración de entrega, trazabilidad y validación de la versión final.
+- [Historial de versiones](../CHANGELOG.md): cambios incluidos en cada release.
