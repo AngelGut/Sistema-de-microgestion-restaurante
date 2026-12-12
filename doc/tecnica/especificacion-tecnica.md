@@ -232,7 +232,7 @@ sequenceDiagram
 | --- | --- |
 | `400` | Pregunta o período no válidos. |
 | `502` | El modelo devolvió una respuesta vacía o no válida. |
-| `503` | Ollama no responde, excede el tiempo de espera, falla después de 3 intentos o el modelo no está descargado. El mensaje incluye el comando para descargarlo. |
+| `503` | Ollama no responde, excede el tiempo de espera, falla después de tres intentos o el modelo no está descargado. La API devuelve un mensaje genérico. Si falta el modelo, el backend registra el comando de descarga. |
 
 ## Configuración
 

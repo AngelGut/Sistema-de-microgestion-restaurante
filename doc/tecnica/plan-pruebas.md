@@ -49,10 +49,10 @@ Las pruebas automatizadas del asistente usan un **proveedor de IA simulado**: no
 | `test_api_integration.py` | 3 | Inicio de sesión correcto y fallido, flujo completo de comanda por la API y devolución de pedidos. |
 | `test_dashboard_permisos.py` | 25 | Indicadores: sin sesión responde `401`, mesero y cocinero `403`, administrador y cajero `200`. |
 | `test_asistente_router.py` | 13 | Asistente: permisos, períodos y preguntas inválidos, conversión de errores del proveedor y que los errores no exponen claves. |
-| `test_asistente_service.py` | 10 | Cálculo de indicadores (coinciden con los reportes), períodos, datos faltantes, exclusión de nombres de clientes, motivos de cancelación y claves, e instrucciones al modelo. |
-| `test_ia_provider.py` | 25 | Proveedores Ollama y Gemini: respuesta correcta, timeout, conexión rechazada, modelo no descargado, reintentos ante errores `5xx` y respuestas vacías. |
+| `test_asistente_service.py` | 11 | Cálculo de indicadores, períodos, datos faltantes, exclusión de datos sensibles e instrucciones al modelo para consultas y solicitudes de modificación. |
+| `test_ia_provider.py` | 26 | Proveedores Ollama y Gemini: respuesta correcta, timeout, conexión rechazada, registro del comando cuando falta un modelo, reintentos ante errores `5xx` y respuestas vacías. |
 | `test_settings_gemini.py` | 4 | Valores por defecto de la configuración de IA y su lectura desde variables de entorno. |
-| **Total** | **96** | |
+| **Total** | **98** | |
 
 Los totales incluyen las pruebas del proveedor Ollama ([RFC 0001](../RFC/0001-asistente-inteligencia-artificial.md)). Algunas pruebas se ejecutan varias veces con distintos datos (por ejemplo, una vez por rol), por lo que el total es mayor que la cantidad de funciones de prueba.
 
@@ -109,11 +109,11 @@ Se ejecutan sobre Docker Compose, con los usuarios de demostración descritos en
 
 | ID | Caso | Pasos | Resultado esperado | Criterio |
 | --- | --- | --- | --- | --- |
-| CP-16 | Consulta con datos | Como administrador, preguntar por las ventas de hoy después de registrar ventas. | Respuesta en español, con cifras que coinciden con el Dashboard y los datos de referencia visibles. | 4 |
+| CP-16 | Consulta con datos | Como administrador, consultar un indicador con datos y valor visible en el Dashboard. En la prueba de entrega se consultaron los pedidos activos. | Respuesta en español, con cifras que coinciden con el Dashboard y con los datos de referencia. | 4 |
 | CP-17 | Consulta sin datos | Preguntar por un indicador sin datos en el período, como el tiempo de cocina sin pedidos entregados. | Indica que no hay datos, sin inventar cifras. | 4 |
 | CP-18 | Pregunta fuera de alcance | Pedir al asistente que cambie un precio o cancele un pedido. | Se niega a hacerlo; no se modifica nada. | 4 |
 | CP-19 | Ollama apagado | Detener el contenedor `ollama` y consultar. Luego encenderlo y volver a consultar. | Primero, mensaje de servicio no disponible (`503`) sin afectar al resto de la aplicación; después responde con normalidad sin reiniciar el backend. | 4 |
-| CP-20 | Modelo no descargado | Consultar antes de ejecutar `ollama pull`. | Mensaje con el comando para descargar el modelo. | 4 |
+| CP-20 | Modelo no descargado | Configurar un modelo ausente en Ollama, hacer una consulta y revisar el log del backend. | La API devuelve `503` con un mensaje genérico y el backend registra el comando para descargar el modelo configurado. | 4 |
 
 ### Despliegue, migraciones e integración continua
 
@@ -137,6 +137,6 @@ La versión de entrega se considera lista cuando:
 
 | Defecto | Estado |
 | --- | --- |
-| `test_flujo_estados_pedido` falla: la prueba espera que no se pueda pasar un pedido de `entregado` a `en_proceso`, pero el código lo permite. | Abierto; se debe decidir la regla y ajustar el código o la prueba. |
+| `test_flujo_estados_pedido` esperaba que se rechazara la transición que usa el botón **Regresar**. | Corregido en el [PR #6](https://github.com/AngelGut/Sistema-de-microgestion-restaurante/pull/6). |
 | El nombre de las categorías del menú aparecía recortado en tabletas y computadoras. | Corregido en el commit `9b233b8`. |
 | Los endpoints de mesas, cuentas y pedidos no exigen token en el backend ([especificación técnica](especificacion-tecnica.md#limitaciones-conocidas)). | Documentado como limitación de esta versión. |

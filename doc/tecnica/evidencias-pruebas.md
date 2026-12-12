@@ -6,15 +6,15 @@ Registra los resultados de las pruebas definidas en el [Plan de pruebas](plan-pr
 
 | Bloque | Casos | Resultado | Responsable |
 | --- | --- | --- | --- |
-| Pruebas automatizadas de backend | 79 | 78 aprobadas, 1 fallida (defecto conocido) | Andrea |
+| Pruebas automatizadas de backend | 98 | 98 aprobadas en el PR #9 hacia `develop` | Equipo |
 | Pruebas automatizadas de frontend y compilación | 9 | 9 aprobadas; compilación correcta | Andrea |
 | Migraciones (CP-23) en SQLite y PostgreSQL | 1 | Aprobado | Andrea |
 | Flujo principal (CP-01 a CP-12) | 12 | 12 aprobados | Andrea |
 | Permisos (CP-13 a CP-15) | 3 | 3 aprobados | Andrea |
 | Asistente de IA con Ollama (CP-16 a CP-20) | 5 | 5 aprobados | Brailyn |
-| Docker Compose, persistencia y pipeline (CP-21, CP-22, CP-24, CP-25) | 4 | Pendiente de registrar | Ángel |
+| Docker Compose, persistencia y pipeline (CP-21, CP-22, CP-24, CP-25) | 4 | 4 aprobados | Ángel |
 
-## Versión y entorno probados
+## Versión y entorno de las pruebas de Andrea
 
 | Dato | Valor |
 | --- | --- |
@@ -31,11 +31,13 @@ Registra los resultados de las pruebas definidas en el [Plan de pruebas](plan-pr
 
 Comando: `pytest -v` en `Backend/`. Registro: [`pytest-backend.txt`](evidencias/registros/pytest-backend.txt).
 
-**Resultado: 78 aprobadas y 1 fallida, de 79.**
+**Resultado histórico en `302d2c1`: 78 aprobadas y 1 fallida, de 79.**
 
-La prueba fallida es `test_pedido_service.py::test_flujo_estados_pedido`: espera que un pedido no pueda pasar de `entregado` a `en_proceso`, pero el código lo permite para deshacer una entrega marcada por error (botón **Regresar**). Es el defecto conocido registrado en el plan; la decisión sobre la regla corresponde a Ángel (ver [Pendientes](#pendientes)).
+La prueba fallida era `test_pedido_service.py::test_flujo_estados_pedido`. El [PR #6](https://github.com/AngelGut/Sistema-de-microgestion-restaurante/pull/6) ajustó la prueba para cubrir la transición `entregado → en_proceso` que usa el botón **Regresar** al deshacer una entrega marcada por error.
 
-Esta versión todavía no incluye el proveedor Ollama. Con su integración ([RFC 0001](../RFC/0001-asistente-inteligencia-artificial.md)) el total pasa a 96 pruebas, que deben registrarse en la sección del asistente.
+El [PR #8 hacia `develop`](https://github.com/AngelGut/Sistema-de-microgestion-restaurante/pull/8) registró **96 de 96 pruebas aprobadas** después de integrar Ollama y la corrección del flujo de pedidos. [Registro del backend](https://github.com/AngelGut/Sistema-de-microgestion-restaurante/actions/runs/48788669357/job/149995583106)
+
+El [PR #9](https://github.com/AngelGut/Sistema-de-microgestion-restaurante/pull/9) agregó dos pruebas del asistente. GitHub Actions registró **98 de 98 pruebas aprobadas**. [Registro del backend](https://github.com/AngelGut/Sistema-de-microgestion-restaurante/actions/runs/48926750587/job/150479006603)
 
 ### Frontend
 
@@ -104,27 +106,21 @@ Ejecutado con Docker Compose y el modelo `llama3.2:3b` sobre el proveedor Ollama
 
 ## Docker Compose, persistencia y pipeline (CP-21, CP-22, CP-24 y CP-25)
 
-**Responsable:** Ángel. **Estado:** pendiente de registrar.
+**Responsable:** Ángel. **Estado:** 4 de 4 aprobados.
 
-Debe completarse sobre la versión final de `develop`, con los cuatro servicios (frontend, backend, postgres y ollama).
+Los casos de Compose se ejecutaron el 11 de diciembre de 2026 sobre [`develop` en `ed70f8e`](https://github.com/AngelGut/Sistema-de-microgestion-restaurante/commit/ed70f8e2021d392f0d7e698cb968aa2c30bbb603), con Docker Desktop (motor Linux 29.8.2), Compose v5.5.1 y PostgreSQL 16. Se usaron volúmenes nuevos y puertos locales para aislar la prueba. El puerto del frontend en esta ejecución fue `13081`.
 
 | ID | Resultado | Detalle verificado | Evidencia |
 | --- | --- | --- | --- |
-| CP-21 | | | |
-| CP-22 | | | |
-| CP-24 | | | |
-| CP-25 | | | |
+| CP-21 | ✅ Aprobado | `docker compose up -d --build --wait` dejó en ejecución `frontend`, `backend`, `postgres` y `ollama`. La portada respondió `200` y `/api/health` devolvió `200` con `{"status":"ok"}`. `ollama list` confirmó el modelo `llama3.2:3b` (2,0 GB). | [Registro de Compose](evidencias/registros/docker-compose-ed70f8e.txt) |
+| CP-22 | ✅ Aprobado | `docker compose exec -T backend alembic current` mostró `002 (head)` conectado al PostgreSQL del proyecto. | [Registro de Compose](evidencias/registros/docker-compose-ed70f8e.txt) |
+| CP-24 | ✅ Aprobado | Se cobró en efectivo la cuenta de prueba `#8`, con el pedido `#15` por `$8.00`. Tras `docker compose down` y `up -d`, se recreó PostgreSQL con el mismo volumen. La API devolvió la misma cuenta cerrada, el pedido entregado, el total, el método de pago y la fecha de cierre. El modelo también seguía disponible. | [Registro de Compose](evidencias/registros/docker-compose-ed70f8e.txt) |
+| CP-25 | ✅ Aprobado | GitHub Actions ejecutó «Comprobaciones básicas» en el PR #8 hacia `develop`. Pasaron frontend y compilación, backend (`96 passed`) y migraciones en PostgreSQL. SonarCloud también aprobó el PR. | [Ejecución de GitHub Actions](https://github.com/AngelGut/Sistema-de-microgestion-restaurante/actions/runs/48788669357) · [Comprobaciones del PR](https://github.com/AngelGut/Sistema-de-microgestion-restaurante/pull/8/checks) |
 
 ## Defectos encontrados
 
 | Defecto | Encontrado en | Estado |
 | --- | --- | --- |
-| `test_flujo_estados_pedido` falla: la prueba y el código no coinciden sobre si un pedido entregado puede volver a `en_proceso`. | Pruebas automatizadas | Abierto; responsable: Ángel |
+| `test_flujo_estados_pedido` esperaba que se rechazara `entregado → en_proceso`, transición que usa el botón **Regresar**. | Pruebas automatizadas | Corregido en el [PR #6](https://github.com/AngelGut/Sistema-de-microgestion-restaurante/pull/6) y verificado en el [CI del PR #9](https://github.com/AngelGut/Sistema-de-microgestion-restaurante/actions/runs/48926750587/job/150479006603). |
 | La pantalla de cobro lista los pedidos cancelados con su precio en el detalle, sin indicar que están cancelados. El subtotal y el total sí los excluyen. | CP-09 y CP-10 | Abierto |
 | El nombre de las categorías del menú aparecía recortado en tabletas y computadoras. | Revisión de la guía de uso | Corregido en `9b233b8` |
-
-## Pendientes
-
-- **Brailyn:** registrar CP-16 a CP-20 y el resultado de `pytest` con Ollama.
-- **Ángel:** registrar CP-21, CP-22, CP-24 y CP-25, decidir la regla de `test_flujo_estados_pedido` y actualizar su estado en la tabla de defectos.
-- Actualizar el [Resumen](#resumen) cuando se completen las secciones pendientes.
