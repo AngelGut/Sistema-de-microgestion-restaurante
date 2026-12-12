@@ -1,0 +1,121 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.3, pluggy-1.7.0 -- python3
+rootdir: /Backend
+plugins: anyio-3.7.1, asyncio-0.21.1
+asyncio: mode=Mode.STRICT
+collecting ... collected 79 items
+
+tests/test_api_integration.py::test_login_exitoso_y_fallido PASSED       [  1%]
+tests/test_api_integration.py::test_flujo_completo_api_comanda PASSED    [  2%]
+tests/test_api_integration.py::test_api_devolver_pedido_flujo PASSED     [  3%]
+tests/test_asistente_router.py::test_asistente_sin_token_retorna_401 PASSED [  5%]
+tests/test_asistente_router.py::test_asistente_roles_no_admin_retornan_403[mesero] PASSED [  6%]
+tests/test_asistente_router.py::test_asistente_roles_no_admin_retornan_403[cocinero] PASSED [  7%]
+tests/test_asistente_router.py::test_asistente_roles_no_admin_retornan_403[cajero] PASSED [  8%]
+tests/test_asistente_router.py::test_asistente_admin_retorna_200_con_respuesta_y_datos_referencia PASSED [ 10%]
+tests/test_asistente_router.py::test_asistente_periodo_invalido_retorna_400 PASSED [ 11%]
+tests/test_asistente_router.py::test_asistente_pregunta_invalida[-422] PASSED [ 12%]
+tests/test_asistente_router.py::test_asistente_pregunta_invalida[   -400] PASSED [ 13%]
+tests/test_asistente_router.py::test_asistente_pregunta_invalida[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-422] PASSED [ 15%]
+tests/test_asistente_router.py::test_asistente_traduce_excepciones_del_proveedor[exc0-503-El asistente no est\xe1 configurado] PASSED [ 16%]
+tests/test_asistente_router.py::test_asistente_traduce_excepciones_del_proveedor[exc1-503-El servicio de IA no est\xe1 disponible, intenta de nuevo en unos minutos] PASSED [ 17%]
+tests/test_asistente_router.py::test_asistente_traduce_excepciones_del_proveedor[exc2-502-El asistente no pudo generar una respuesta v\xe1lida] PASSED [ 18%]
+tests/test_asistente_router.py::test_asistente_error_no_expone_clave_ni_texto_excepcion PASSED [ 20%]
+tests/test_asistente_service.py::test_construir_datos_periodo_sin_datos PASSED [ 21%]
+tests/test_asistente_service.py::test_construir_datos_con_datos_conocidos_coincide_con_reporte_service PASSED [ 22%]
+tests/test_asistente_service.py::test_consultar_excluye_nombre_cliente_y_motivo_cancelacion PASSED [ 24%]
+tests/test_asistente_service.py::test_consultar_valida_periodo_y_pregunta PASSED [ 25%]
+tests/test_asistente_service.py::test_consultar_propaga_excepciones_del_proveedor[exc0] PASSED [ 26%]
+tests/test_asistente_service.py::test_consultar_propaga_excepciones_del_proveedor[exc1] PASSED [ 27%]
+tests/test_asistente_service.py::test_consultar_propaga_excepciones_del_proveedor[exc2] PASSED [ 29%]
+tests/test_asistente_service.py::test_consultar_no_incluye_clave_api_en_prompt PASSED [ 30%]
+tests/test_categoria_service.py::test_retirar_categoria_la_oculta_sin_borrar_productos PASSED [ 31%]
+tests/test_categoria_service.py::test_crear_categoria_reactiva_una_retirada_con_el_mismo_nombre PASSED [ 32%]
+tests/test_cuenta_service.py::test_crear_cuenta_secuencial PASSED        [ 34%]
+tests/test_cuenta_service.py::test_calcular_total_cuenta_con_pedidos_y_cancelados PASSED [ 35%]
+tests/test_cuenta_service.py::test_validar_y_cerrar_cuenta PASSED        [ 36%]
+tests/test_cuenta_service.py::test_actualizar_nombre_cliente PASSED      [ 37%]
+tests/test_cuenta_service.py::test_cuenta_no_cierra_con_pedido_devuelto PASSED [ 39%]
+tests/test_dashboard_permisos.py::test_dashboard_sin_token_retorna_401[/api/dashboard/resumen] PASSED [ 40%]
+tests/test_dashboard_permisos.py::test_dashboard_sin_token_retorna_401[/api/dashboard/top-productos] PASSED [ 41%]
+tests/test_dashboard_permisos.py::test_dashboard_sin_token_retorna_401[/api/dashboard/cancelaciones] PASSED [ 43%]
+tests/test_dashboard_permisos.py::test_dashboard_sin_token_retorna_401[/api/dashboard/tendencia-ventas] PASSED [ 44%]
+tests/test_dashboard_permisos.py::test_dashboard_sin_token_retorna_401[/api/dashboard/actividad-reciente] PASSED [ 45%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_no_autorizados_retorna_403[mesero-/api/dashboard/resumen] PASSED [ 46%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_no_autorizados_retorna_403[mesero-/api/dashboard/top-productos] PASSED [ 48%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_no_autorizados_retorna_403[mesero-/api/dashboard/cancelaciones] PASSED [ 49%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_no_autorizados_retorna_403[mesero-/api/dashboard/tendencia-ventas] PASSED [ 50%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_no_autorizados_retorna_403[mesero-/api/dashboard/actividad-reciente] PASSED [ 51%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_no_autorizados_retorna_403[cocinero-/api/dashboard/resumen] PASSED [ 53%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_no_autorizados_retorna_403[cocinero-/api/dashboard/top-productos] PASSED [ 54%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_no_autorizados_retorna_403[cocinero-/api/dashboard/cancelaciones] PASSED [ 55%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_no_autorizados_retorna_403[cocinero-/api/dashboard/tendencia-ventas] PASSED [ 56%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_no_autorizados_retorna_403[cocinero-/api/dashboard/actividad-reciente] PASSED [ 58%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_autorizados_retorna_200[admin-/api/dashboard/resumen] PASSED [ 59%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_autorizados_retorna_200[admin-/api/dashboard/top-productos] PASSED [ 60%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_autorizados_retorna_200[admin-/api/dashboard/cancelaciones] PASSED [ 62%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_autorizados_retorna_200[admin-/api/dashboard/tendencia-ventas] PASSED [ 63%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_autorizados_retorna_200[admin-/api/dashboard/actividad-reciente] PASSED [ 64%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_autorizados_retorna_200[cajero-/api/dashboard/resumen] PASSED [ 65%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_autorizados_retorna_200[cajero-/api/dashboard/top-productos] PASSED [ 67%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_autorizados_retorna_200[cajero-/api/dashboard/cancelaciones] PASSED [ 68%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_autorizados_retorna_200[cajero-/api/dashboard/tendencia-ventas] PASSED [ 69%]
+tests/test_dashboard_permisos.py::test_dashboard_roles_autorizados_retorna_200[cajero-/api/dashboard/actividad-reciente] PASSED [ 70%]
+tests/test_ia_provider.py::test_obtener_provider_devuelve_gemini_provider PASSED [ 72%]
+tests/test_ia_provider.py::test_generar_ignora_thought_y_une_model_output PASSED [ 73%]
+tests/test_ia_provider.py::test_clave_vacia_lanza_error_sin_llamar_red PASSED [ 74%]
+tests/test_ia_provider.py::test_503_luego_200_reintenta_y_devuelve_texto PASSED [ 75%]
+tests/test_ia_provider.py::test_503_en_tres_intentos_falla_tras_reintentos PASSED [ 77%]
+tests/test_ia_provider.py::test_403_no_reintenta PASSED                  [ 78%]
+tests/test_ia_provider.py::test_timeout_reintenta_y_lanza_servicio_no_disponible PASSED [ 79%]
+tests/test_ia_provider.py::test_respuesta_sin_texto_lanza_respuesta_invalida[payload0] PASSED [ 81%]
+tests/test_ia_provider.py::test_respuesta_sin_texto_lanza_respuesta_invalida[payload1] PASSED [ 82%]
+tests/test_ia_provider.py::test_respuesta_sin_texto_lanza_respuesta_invalida[payload2] PASSED [ 83%]
+tests/test_ia_provider.py::test_respuesta_sin_texto_lanza_respuesta_invalida[payload3] PASSED [ 84%]
+tests/test_ia_provider.py::test_clave_nunca_aparece_en_errores_ni_logs PASSED [ 86%]
+tests/test_mesa_service.py::test_obtener_mesas PASSED                    [ 87%]
+tests/test_mesa_service.py::test_dinamica_estado_mesa_segun_cuentas PASSED [ 88%]
+tests/test_mesa_service.py::test_mesa_mantenimiento PASSED               [ 89%]
+tests/test_pedido_service.py::test_crear_pedido_exitoso PASSED           [ 91%]
+tests/test_pedido_service.py::test_crear_pedido_validaciones PASSED      [ 92%]
+tests/test_pedido_service.py::test_flujo_estados_pedido FAILED           [ 93%]
+tests/test_pedido_service.py::test_devolver_pedido_flujo PASSED          [ 94%]
+tests/test_pedido_service.py::test_cancelar_pedido_con_motivo PASSED     [ 96%]
+tests/test_pedido_service.py::test_editar_pedido PASSED                  [ 97%]
+tests/test_settings_gemini.py::test_settings_gemini_valores_por_defecto PASSED [ 98%]
+tests/test_settings_gemini.py::test_settings_gemini_sobrescritura_por_entorno PASSED [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_flujo_estados_pedido ___________________________
+
+db_session = <sqlalchemy.orm.session.Session object at 0x7fb430136270>
+datos_semilla = {'adic1': <Adicional nombre=Extra Queso precio_extra=2.5>, 'admin': <Usuario id=1 username=admin_test rol=admin>, 'cat_comidas': <Categoria nombre=Comidas>, 'mesa1': <Mesa numero=1 estado=disponible capacidad=4>, ...}
+
+    def test_flujo_estados_pedido(db_session, datos_semilla):
+        """Valida el ciclo de vida: espera -> en_proceso -> entregado, o salto directo espera -> entregado."""
+        mesa = datos_semilla["mesa1"]
+        prod = datos_semilla["prod1"]
+        cuenta = crear_cuenta(db_session, mesa_id=mesa.id, nombre_cliente="Carlos")
+    
+        # 1. Salto directo de espera a entregado (requisito mesero cuando cocina está saturada)
+        p_directo = crear_pedido(db_session, cuenta_id=cuenta.id, producto_id=prod.id, cantidad=1)
+        p_directo = cambiar_estado_pedido(db_session, p_directo.id, "entregado")
+        assert p_directo.estado == "entregado"
+        assert p_directo.delivered_at is not None
+    
+        # 2. Flujo clásico: espera -> en_proceso -> entregado
+        p_clasico = crear_pedido(db_session, cuenta_id=cuenta.id, producto_id=prod.id, cantidad=1)
+        assert p_clasico.estado == "espera"
+        p_clasico = cambiar_estado_pedido(db_session, p_clasico.id, "en_proceso")
+        assert p_clasico.estado == "en_proceso"
+        p_clasico = cambiar_estado_pedido(db_session, p_clasico.id, "entregado")
+        assert p_clasico.estado == "entregado"
+    
+        # Transición inválida desde entregado (excepto a devuelto)
+>       with pytest.raises(ValueError, match="No se puede cambiar de 'entregado' a 'en_proceso'"):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pedido_service.py:81: Failed
+=========================== short test summary info ============================
+FAILED tests/test_pedido_service.py::test_flujo_estados_pedido - Failed: DID ...
+======================== 1 failed, 78 passed in 41.39s =========================

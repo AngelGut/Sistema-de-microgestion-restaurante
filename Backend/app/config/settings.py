@@ -36,7 +36,13 @@ class Settings(BaseSettings):
     POSTGRES_PASSWORD: str = "restaurante123"
     POSTGRES_DB: str = "restaurante_db"
 
-    # Gemini
+    # IA / Ollama
+    IA_PROVIDER: str = "ollama"
+    OLLAMA_URL: str = "http://localhost:11434"
+    OLLAMA_MODEL: str = "llama3.2:3b"
+    OLLAMA_TIMEOUT: int = 120
+
+    # Gemini (opcional)
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-3.8-flash"
     GEMINI_TIMEOUT: int = 30

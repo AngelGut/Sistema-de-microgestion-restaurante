@@ -1,0 +1,92 @@
+RestoFlow - pruebas Docker Compose sobre develop ed70f8e2021d392f0d7e698cb968aa2c30bbb603
+Fecha de ejecución: 11 de diciembre de 2026 (America/Santo_Domingo)
+Docker Compose version v5.5.1
+Motor Docker 29.8.2 / linux
+Proyecto aislado: restoflow-evidencia-ed70f8e. PostgreSQL 16 y Ollama usan volúmenes exclusivos. Puertos locales: frontend 13081 y Ollama 13082.
+
+CP-21 | Arranque y salud
+SERVICE    STATUS                    PORTS
+backend    Up 9 seconds (healthy)    8000/tcp
+frontend   Up 4 seconds              127.0.0.1:13081->80/tcp
+ollama     Up 15 seconds             127.0.0.1:13082->11434/tcp
+postgres   Up 15 seconds (healthy)   5432/tcp
+GET / -> HTTP 200
+GET /api/health -> HTTP 200 {"status":"ok"}
+
+CP-22 | Revisión de Alembic en ejecución
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+002 (head)
+
+CP-24 | Venta registrada antes de recrear los contenedores
+Antes del reinicio: {"cuenta_id":8,"pedido_id":15,"mesa_id":20,"cliente_de_prueba":"Evidencia CP-24 develop ed70f8e","estado":"cerrada","estado_pedido":"entregado","producto":"Hamburguesa Clásica","total":8.0,"metodo_pago":"efectivo","fecha_de_cierre":"2026-12-11T13:23:35.099653"}
+
+CP-21 | Modelo disponible en el volumen de Ollama
+NAME           ID              SIZE      MODIFIED
+llama3.2:3b    a80c4f17acd5    2.0 GB    1 second ago
+
+CP-24 | Recreación del proyecto conservando el volumen de PostgreSQL
+ Container restoflow-evidencia-ed70f8e-frontend-1 Stopping
+ Container restoflow-evidencia-ed70f8e-frontend-1 Stopped
+ Container restoflow-evidencia-ed70f8e-frontend-1 Removing
+ Container restoflow-evidencia-ed70f8e-frontend-1 Removed
+ Container restoflow-evidencia-ed70f8e-backend-1 Stopping
+ Container restoflow-evidencia-ed70f8e-backend-1 Stopped
+ Container restoflow-evidencia-ed70f8e-backend-1 Removing
+ Container restoflow-evidencia-ed70f8e-backend-1 Removed
+ Container restoflow-evidencia-ed70f8e-postgres-1 Stopping
+ Container restoflow-evidencia-ed70f8e-ollama-1 Stopping
+ Container restoflow-evidencia-ed70f8e-ollama-1 Stopped
+ Container restoflow-evidencia-ed70f8e-ollama-1 Removing
+ Container restoflow-evidencia-ed70f8e-ollama-1 Removed
+ Container restoflow-evidencia-ed70f8e-postgres-1 Stopped
+ Container restoflow-evidencia-ed70f8e-postgres-1 Removing
+ Container restoflow-evidencia-ed70f8e-postgres-1 Removed
+ Network restoflow-evidencia-ed70f8e_default Removing
+ Network restoflow-evidencia-ed70f8e_default Removed
+El volumen sigue presente después de down: restoflow-evidencia-ed70f8e_postgres_data
+ Network restoflow-evidencia-ed70f8e_default Creating
+ Network restoflow-evidencia-ed70f8e_default Creating
+ Network restoflow-evidencia-ed70f8e_default Created
+ Network restoflow-evidencia-ed70f8e_default Created
+ Container restoflow-evidencia-ed70f8e-postgres-1 Creating
+ Container restoflow-evidencia-ed70f8e-ollama-1 Creating
+ Container restoflow-evidencia-ed70f8e-ollama-1 Created
+ Container restoflow-evidencia-ed70f8e-postgres-1 Created
+ Container restoflow-evidencia-ed70f8e-backend-1 Creating
+ Container restoflow-evidencia-ed70f8e-backend-1 Created
+ Container restoflow-evidencia-ed70f8e-frontend-1 Creating
+ Container restoflow-evidencia-ed70f8e-frontend-1 Created
+ Container restoflow-evidencia-ed70f8e-ollama-1 Starting
+ Container restoflow-evidencia-ed70f8e-postgres-1 Starting
+ Container restoflow-evidencia-ed70f8e-ollama-1 Started
+ Container restoflow-evidencia-ed70f8e-postgres-1 Started
+ Container restoflow-evidencia-ed70f8e-postgres-1 Waiting
+ Container restoflow-evidencia-ed70f8e-postgres-1 Healthy
+ Container restoflow-evidencia-ed70f8e-backend-1 Starting
+ Container restoflow-evidencia-ed70f8e-backend-1 Started
+ Container restoflow-evidencia-ed70f8e-backend-1 Waiting
+ Container restoflow-evidencia-ed70f8e-backend-1 Healthy
+ Container restoflow-evidencia-ed70f8e-frontend-1 Starting
+ Container restoflow-evidencia-ed70f8e-frontend-1 Started
+ Container restoflow-evidencia-ed70f8e-ollama-1 Waiting
+ Container restoflow-evidencia-ed70f8e-backend-1 Waiting
+ Container restoflow-evidencia-ed70f8e-frontend-1 Waiting
+ Container restoflow-evidencia-ed70f8e-postgres-1 Waiting
+ Container restoflow-evidencia-ed70f8e-backend-1 Healthy
+ Container restoflow-evidencia-ed70f8e-frontend-1 Healthy
+ Container restoflow-evidencia-ed70f8e-ollama-1 Healthy
+ Container restoflow-evidencia-ed70f8e-postgres-1 Healthy
+ID del contenedor PostgreSQL antes: 828006980d15; después: 014ced1a3347.
+Volumen de PostgreSQL después: restoflow-evidencia-ed70f8e_postgres_data
+GET /api/health -> HTTP 200 {"status":"ok"}
+Después del reinicio: {"cuenta_id":8,"pedido_id":15,"mesa_id":20,"cliente_de_prueba":"Evidencia CP-24 develop ed70f8e","estado":"cerrada","estado_pedido":"entregado","producto":"Hamburguesa Clásica","total":8.0,"metodo_pago":"efectivo","fecha_de_cierre":"2026-12-11T13:23:35.099653"}
+CP-24: la venta, su pedido y el cierre permanecen disponibles tras reconstruir los contenedores.
+
+Modelo disponible después de recrear los servicios:
+NAME           ID              SIZE      MODIFIED
+llama3.2:3b    a80c4f17acd5    2.0 GB    20 seconds ago
+
+CP-25 | GitHub Actions, PR #8 hacia develop
+https://github.com/AngelGut/Sistema-de-microgestion-restaurante/actions/runs/48788669357
+Resultado: success. Frontend y compilación, backend (96 pruebas) y migraciones en PostgreSQL aprobados.

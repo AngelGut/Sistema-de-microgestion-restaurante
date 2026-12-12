@@ -1,7 +1,7 @@
 # RFC 0005: Migraciones en el entorno de contenedores
 
-- **Estado:** Propuesto
-- **Responsables y fecha de decisión:** por definir
+- **Estado:** Aceptado
+- **Responsables y fecha de decisión:** equipo del proyecto, 10 de diciembre de 2026
 - **Relacionado con:** [RFC 0002](0002-migraciones-base-datos.md), [RFC 0004](0004-verificacion-optimizacion-docker.md) y [ADR 0004](../adr/0004-docker-compose.md)
 
 ## Problema

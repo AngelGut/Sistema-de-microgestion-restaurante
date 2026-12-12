@@ -12,7 +12,8 @@ from app.services.ia_provider import (
     IARespuestaInvalidaError,
     IAServicioNoDisponibleError,
 )
-from app.services.reporte_service import obtener_resumen
+from app.services.reporte_service import obtener_resumen, rango_fechas
+import app.services.reporte_service as reporte_service
 
 
 class ProveedorSimulado(IAProvider):
@@ -52,8 +53,8 @@ def test_construir_datos_periodo_sin_datos(db_session):
 def test_construir_datos_con_datos_conocidos_coincide_con_reporte_service(
     db_session, datos_semilla
 ):
-    ahora = datetime.utcnow()
-    ayer = ahora - timedelta(days=1)
+    inicio_hoy, _ = rango_fechas("hoy")
+    ayer = inicio_hoy - timedelta(hours=12)
 
     mesa1 = datos_semilla["mesa1"]
     prod1 = datos_semilla["prod1"]
@@ -76,8 +77,8 @@ def test_construir_datos_con_datos_conocidos_coincide_con_reporte_service(
         estado="cerrada",
         total=100.0,
         metodo_pago="tarjeta",
-        created_at=ahora - timedelta(minutes=25),
-        closed_at=ahora,
+        created_at=inicio_hoy + timedelta(minutes=5),
+        closed_at=inicio_hoy + timedelta(minutes=25),
     )
     db_session.add_all([cuenta_ayer, cuenta_hoy])
     db_session.commit()
@@ -88,8 +89,8 @@ def test_construir_datos_con_datos_conocidos_coincide_con_reporte_service(
         cantidad=2,
         precio_unitario=prod1.precio,
         estado="entregado",
-        created_at=ahora - timedelta(minutes=20),
-        delivered_at=ahora - timedelta(minutes=5),
+        created_at=inicio_hoy + timedelta(minutes=5),
+        delivered_at=inicio_hoy + timedelta(minutes=20),
     )
     pedido_cancelado = Pedido(
         cuenta_id=cuenta_hoy.id,
@@ -99,7 +100,7 @@ def test_construir_datos_con_datos_conocidos_coincide_con_reporte_service(
         estado="cancelado",
         cancelado_por_motivo="Error en comanda",
         cancelado_por_usuario_id=mesero.id,
-        created_at=ahora - timedelta(minutes=10),
+        created_at=inicio_hoy + timedelta(minutes=10),
     )
     db_session.add_all([pedido_entregado, pedido_cancelado])
     db_session.commit()
@@ -126,10 +127,24 @@ def test_construir_datos_con_datos_conocidos_coincide_con_reporte_service(
     ]
 
 
+def test_construir_datos_cerca_medianoche_utc(db_session, datos_semilla, monkeypatch):
+    """Simula ejecución a las 00:05 UTC para verificar independencia de la hora."""
+
+    class MedianocheDatetime(datetime):
+        @classmethod
+        def utcnow(cls):
+            return cls(2026, 12, 10, 0, 5, 0)
+
+    monkeypatch.setattr(reporte_service, "datetime", MedianocheDatetime)
+    test_construir_datos_con_datos_conocidos_coincide_con_reporte_service(
+        db_session, datos_semilla
+    )
+
+
 def test_consultar_excluye_nombre_cliente_y_motivo_cancelacion(
     db_session, datos_semilla
 ):
-    ahora = datetime.utcnow()
+    inicio_hoy, _ = rango_fechas("hoy")
     mesa1 = datos_semilla["mesa1"]
     prod1 = datos_semilla["prod1"]
     admin = datos_semilla["admin"]
@@ -142,7 +157,7 @@ def test_consultar_excluye_nombre_cliente_y_motivo_cancelacion(
         numero_secuencial=10,
         nombre_cliente=nombre_cliente_sensible,
         estado="abierta",
-        created_at=ahora - timedelta(minutes=15),
+        created_at=inicio_hoy + timedelta(minutes=5),
     )
     db_session.add(cuenta_abierta)
     db_session.commit()
@@ -155,7 +170,7 @@ def test_consultar_excluye_nombre_cliente_y_motivo_cancelacion(
         estado="cancelado",
         cancelado_por_motivo=motivo_sensible,
         cancelado_por_usuario_id=admin.id,
-        created_at=ahora - timedelta(minutes=5),
+        created_at=inicio_hoy + timedelta(minutes=10),
     )
     db_session.add(pedido_cancelado)
     db_session.commit()
@@ -227,3 +242,46 @@ def test_consultar_no_incluye_clave_api_en_prompt(db_session, monkeypatch):
     llamada = provider.llamadas[0]
     assert clave_ficticia not in llamada["prompt"]
     assert clave_ficticia not in llamada["system_instruction"]
+
+
+def test_system_prompt_instruye_lenguaje_natural_sin_jerga_tecnica(db_session):
+    provider = ProveedorSimulado(respuesta="No hay datos en el período consultado.")
+    consultar(
+        db_session,
+        "¿Cuál fue el tiempo promedio de cocina?",
+        "semana",
+        provider=provider,
+    )
+
+    sys_prompt = provider.llamadas[0]["system_instruction"]
+    sys_lower = sys_prompt.lower()
+
+    assert "español" in sys_lower
+    assert "breve" in sys_lower
+    assert "no inventes" in sys_lower or "nunca inventes" in sys_lower
+    assert "cifra" in sys_lower
+    assert "json" in sys_lower
+    assert "datos_faltantes" in sys_lower
+    assert "campos internos" in sys_lower
+    assert "en el período consultado" in sys_lower
+
+
+def test_system_prompt_rechaza_modificaciones_y_permite_consultas(db_session):
+    provider = ProveedorSimulado(
+        respuesta="No puedo modificar datos; solo puedo consultar los indicadores del restaurante."
+    )
+    consultar(
+        db_session,
+        "Cambia el precio de la hamburguesa a 5",
+        "hoy",
+        provider=provider,
+    )
+
+    sys_lower = provider.llamadas[0]["system_instruction"].lower()
+
+    assert "ejecutar un cambio" in sys_lower
+    assert "no puedes ejecutar cambios" in sys_lower
+    assert "sin dar sugerencias" in sys_lower
+    assert "datos agregados" in sys_lower
+    assert "no puedo modificar datos; solo puedo consultar los indicadores del restaurante." in sys_lower
+    assert "¿cuántas cancelaciones hubo?" in sys_lower

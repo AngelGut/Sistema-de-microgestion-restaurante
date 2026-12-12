@@ -1,0 +1,21 @@
+Casos funcionales CP-01 a CP-15 - RestoFlow
+Rama feature/migraciones-bd, commit 302d2c1 - 10/12/2026
+Entorno: uvicorn + frontend compilado, SQLite nueva con datos de demostracion, Chrome automatizado (Puppeteer)
+
+CP-01  APROBADO  {"admin":"/dashboard","mesero1":"/tablet","cocinero1":"/kitchen","cajero":"/dashboard/caja"}
+CP-02  APROBADO  ruta /login, token no
+CP-03  APROBADO  cuenta id 8, mesa 15 ocupada
+CP-04  APROBADO  pedido 15, estado espera, precio_unitario 10, especificaciones {"Sin cebolla":true,"_adicionales":["Extra queso (+$2.00)"]}
+CP-05  APROBADO  ticket de "Evidencia" visible en cocina sin recargar: true
+CP-06  APROBADO  estados: en_proceso -> entregado
+CP-07  APROBADO  estado devuelto, alta prioridad visible en cocina: true
+CP-08  APROBADO  motivo "abc": estado espera; motivo válido: cancelado; total de la cuenta 10
+CP-09  APROBADO  estado de la cuenta: abierta; mensaje: "Items pendientes: Hamburguesa Clásica"
+CP-10  APROBADO  cuenta cerrada, total 10, método efectivo; mesa 15 disponible
+CP-11  APROBADO  venta "Evidencia" en historial: true; caja pendiente: 4 cuentas, efectivo 29, tarjeta 13, transferencia 14.5, propinas 8, recaudado 56.5
+CP-12  APROBADO  cierres registrados: 1; último: {"id":1,"cajero":"Cajero Ejemplo","total_efectivo":29,"total_tarjeta":13,"total_transferencia":14.5,"total_otros":0,"total_recaudado":56.5,"total_propinas":8,"cuentas_incluidas":4,"created_at":"2026-12-10T17:15:21.017624"}; pendiente tras cierre: 0 cuentas
+CP-13  APROBADO  mesero que abre /dashboard termina en /login
+CP-14  APROBADO  cajero que abre /dashboard/asistente termina en /dashboard/caja; menú: Dashboard, Mesas, Caja, Historial Ventas, Ajustes
+CP-15  APROBADO  sin token: 401; con token de mesero: 403
+
+Total: 15 aprobados de 15

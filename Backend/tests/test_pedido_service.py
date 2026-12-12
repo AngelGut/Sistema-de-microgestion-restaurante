@@ -58,7 +58,7 @@ def test_crear_pedido_validaciones(db_session, datos_semilla):
         crear_pedido(db_session, cuenta_id=9999, producto_id=prod.id, cantidad=1)
 
 def test_flujo_estados_pedido(db_session, datos_semilla):
-    """Valida el ciclo de vida: espera -> en_proceso -> entregado, o salto directo espera -> entregado."""
+    """Verifica la entrega de un pedido y la corrección de una entrega por error."""
     mesa = datos_semilla["mesa1"]
     prod = datos_semilla["prod1"]
     cuenta = crear_cuenta(db_session, mesa_id=mesa.id, nombre_cliente="Carlos")
@@ -77,9 +77,12 @@ def test_flujo_estados_pedido(db_session, datos_semilla):
     p_clasico = cambiar_estado_pedido(db_session, p_clasico.id, "entregado")
     assert p_clasico.estado == "entregado"
 
-    # Transición inválida desde entregado (excepto a devuelto)
-    with pytest.raises(ValueError, match="No se puede cambiar de 'entregado' a 'en_proceso'"):
-        cambiar_estado_pedido(db_session, p_clasico.id, "en_proceso")
+    with pytest.raises(ValueError, match="No se puede cambiar de 'entregado' a 'espera'"):
+        cambiar_estado_pedido(db_session, p_clasico.id, "espera")
+
+    # El botón Regresar deshace una entrega marcada por error.
+    p_clasico = cambiar_estado_pedido(db_session, p_clasico.id, "en_proceso")
+    assert p_clasico.estado == "en_proceso"
 
 
 def test_devolver_pedido_flujo(db_session, datos_semilla):

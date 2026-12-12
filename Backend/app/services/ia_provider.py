@@ -1,8 +1,8 @@
 """
 app/services/ia_provider.py
 
-Abstracción del proveedor de IA generativa y su implementación para la
-Interactions API de Gemini.
+Abstracción del proveedor de IA generativa y sus implementaciones para
+Ollama (/api/chat) y Gemini (Interactions API).
 """
 
 from abc import ABC, abstractmethod
@@ -24,7 +24,7 @@ ESPERAS_REINTENTO = (1, 2)
 
 
 class IANoConfiguradaError(Exception):
-    """Se lanza cuando falta la clave de API del proveedor de IA."""
+    """Se lanza cuando falta configuración obligatoria del proveedor de IA."""
 
 
 class IAServicioNoDisponibleError(Exception):
@@ -76,6 +76,130 @@ def _extraer_texto_respuesta(data: object) -> str:
     if not resultado:
         raise IARespuestaInvalidaError("La respuesta del proveedor IA no contiene texto.")
     return resultado
+
+
+def _extraer_texto_ollama(data: object) -> str:
+    """Extrae `message.content` de la respuesta de Ollama `/api/chat`."""
+    if not isinstance(data, dict):
+        raise IARespuestaInvalidaError("La respuesta de Ollama no tiene formato JSON válido.")
+
+    message = data.get("message")
+    if not isinstance(message, dict):
+        raise IARespuestaInvalidaError("La respuesta de Ollama no contiene el campo 'message'.")
+
+    content = message.get("content")
+    if not isinstance(content, str) or not content.strip():
+        raise IARespuestaInvalidaError("La respuesta de Ollama está vacía.")
+
+    return content.strip()
+
+
+class OllamaProvider(IAProvider):
+    """Implementación de IAProvider contra el endpoint `/api/chat` de Ollama."""
+
+    def __init__(
+        self,
+        base_url: Optional[str] = None,
+        model: Optional[str] = None,
+        timeout: Optional[int] = None,
+        transport: Optional[httpx.BaseTransport] = None,
+    ) -> None:
+        self._base_url = base_url
+        self._model = model
+        self._timeout = timeout
+        self._transport = transport
+
+    def _resolver_config(self) -> tuple[str, str, int]:
+        base_url = settings.OLLAMA_URL if self._base_url is None else self._base_url
+        model = settings.OLLAMA_MODEL if self._model is None else self._model
+        timeout = settings.OLLAMA_TIMEOUT if self._timeout is None else self._timeout
+        return base_url, model, timeout
+
+    def _crear_cliente(self, timeout: int) -> httpx.Client:
+        kwargs: dict = {"timeout": timeout}
+        if self._transport is not None:
+            kwargs["transport"] = self._transport
+        return httpx.Client(**kwargs)
+
+    def generar(self, system_instruction: str, prompt: str) -> str:
+        """Envía el prompt a Ollama `/api/chat` tolerando errores y reintentando 5xx."""
+        base_url, model, timeout = self._resolver_config()
+        if not base_url or not base_url.strip():
+            raise IANoConfiguradaError(
+                "El asistente de IA no está configurado: falta OLLAMA_URL."
+            )
+
+        url = f"{base_url.strip().rstrip('/')}/api/chat"
+        payload = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": system_instruction},
+                {"role": "user", "content": prompt},
+            ],
+            "stream": False,
+        }
+
+        with self._crear_cliente(timeout) as client:
+            for intento in range(1, MAX_INTENTOS + 1):
+                try:
+                    response = client.post(
+                        url,
+                        headers={"Content-Type": "application/json"},
+                        json=payload,
+                    )
+                except httpx.TimeoutException as exc:
+                    logger.warning("Timeout al esperar respuesta de Ollama.")
+                    raise IAServicioNoDisponibleError(
+                        "El servicio de Ollama excedió el tiempo de espera."
+                    ) from exc
+                except httpx.RequestError as exc:
+                    logger.warning("No se pudo conectar con Ollama.")
+                    raise IAServicioNoDisponibleError(
+                        "No se pudo conectar con el servicio de Ollama."
+                    ) from exc
+
+                status_code = response.status_code
+                if 200 <= status_code < 300:
+                    try:
+                        data = response.json()
+                    except ValueError as exc:
+                        raise IARespuestaInvalidaError(
+                            "La respuesta de Ollama no es JSON válido."
+                        ) from exc
+                    return _extraer_texto_ollama(data)
+
+                if status_code == 404:
+                    logger.error(
+                        "Modelo de Ollama '%s' no encontrado (HTTP 404). "
+                        "Ejecuta: docker compose exec ollama ollama pull %s",
+                        model,
+                        model,
+                    )
+                    raise IAServicioNoDisponibleError(
+                        f"El modelo de Ollama '{model}' no está descargado. "
+                        f"Ejecuta: docker compose exec ollama ollama pull {model}"
+                    )
+
+                if 500 <= status_code < 600:
+                    logger.warning(
+                        "Ollama respondió HTTP %s (intento %s/%s).",
+                        status_code,
+                        intento,
+                        MAX_INTENTOS,
+                    )
+                    if intento < MAX_INTENTOS:
+                        time.sleep(ESPERAS_REINTENTO[intento - 1])
+                        continue
+                    raise IAServicioNoDisponibleError(
+                        f"El servicio de Ollama no está disponible (HTTP {status_code})."
+                    )
+
+                logger.error("Ollama devolvió estado HTTP inesperado %s.", status_code)
+                raise IAServicioNoDisponibleError(
+                    f"El servicio de Ollama devolvió un error inesperado (HTTP {status_code})."
+                )
+
+        raise IAServicioNoDisponibleError("El servicio de Ollama no está disponible.")
 
 
 class GeminiProvider(IAProvider):
@@ -202,5 +326,12 @@ class GeminiProvider(IAProvider):
 
 
 def obtener_provider() -> IAProvider:
-    """Devuelve la instancia por defecto del proveedor de IA."""
-    return GeminiProvider()
+    """Devuelve la instancia del proveedor configurado en `settings.IA_PROVIDER`."""
+    nombre = (settings.IA_PROVIDER or "ollama").strip().lower()
+    if nombre == "ollama":
+        return OllamaProvider()
+    if nombre == "gemini":
+        return GeminiProvider()
+    raise IANoConfiguradaError(
+        f"Proveedor de IA no soportado: '{settings.IA_PROVIDER}'. Usa 'ollama' o 'gemini'."
+    )

@@ -1,0 +1,20 @@
+﻿restaurante-ollama  | slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.598 (> 0.100 thold), f_keep = 0.591
+restaurante-ollama  | srv   find_better:  - looking for better prompt, base f_keep = 0.591, f_sim = 0.598
+restaurante-ollama  | slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+restaurante-ollama  | slot launch_slot_: id  0 | task -1 | sampler params: 
+restaurante-ollama  | 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+restaurante-ollama  | 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+restaurante-ollama  | 	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+restaurante-ollama  | 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+restaurante-ollama  | slot launch_slot_: id  0 | task 75 | processing task, is_child = 0
+restaurante-ollama  | slot   operator(): id  0 | task 75 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 833
+restaurante-ollama  | slot   operator(): id  0 | task 75 | cached n_tokens = 498, memory_seq_rm [498, end)
+restaurante-ollama  | slot init_sampler: id  0 | task 75 | init sampler, took 0.08 ms, tokens: text = 833, total = 833
+restaurante-ollama  | slot print_timing: id  0 | task 75 | prompt eval time =    4747.98 ms /   335 tokens (   14.17 ms per token,    70.56 tokens per second)
+restaurante-ollama  | slot print_timing: id  0 | task 75 |        eval time =    1203.66 ms /    23 tokens (   54.71 ms per token,    18.28 tokens per second)
+restaurante-ollama  | slot print_timing: id  0 | task 75 |       total time =    5951.64 ms /   358 tokens
+restaurante-ollama  | slot print_timing: id  0 | task 75 |    graphs reused =         84
+restaurante-ollama  | slot print_timing: id  0 | task 75 |   graph reallocs =          0    /     0        (same size) / (changed size)
+restaurante-ollama  | slot      release: id  0 | task 75 | stop processing: n_tokens = 855, truncated = 0
+restaurante-ollama  | srv  update_slots: all slots are idle
+restaurante-ollama  | [GIN] 2026/12/11 - 17:23:04 | 200 |    5.97s |      172.18.0.1 | POST     "/api/chat"

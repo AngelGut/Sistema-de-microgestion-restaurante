@@ -306,19 +306,15 @@ def obtener_pedidos_mesa(db: Session, mesa_id: int, estado: str = None) -> list[
 
 def cambiar_estado_pedido(db: Session, pedido_id: int, nuevo_estado: str) -> Pedido:
     """
-    Cocinero cambia estado de un pedido.
+    Cambia el estado de un pedido según las transiciones permitidas.
 
-    ESTADOS VÁLIDOS:
-    espera → en_proceso → entregado → (fin)
-
-    VALIDACIONES:
-    1. No se puede saltar estados (espera → entregado directo = NO)
-    2. No se puede retroceder (entregado → en_proceso = NO)
-    3. Cancelado no cambia (auditoría)
+    Se permite entregar un pedido en espera y regresar un pedido entregado
+    a en_proceso para corregir una entrega marcada por error.
+    Un pedido cancelado conserva su estado para auditoría.
 
     Args:
       pedido_id: ID del pedido
-      nuevo_estado: "espera", "en_proceso", "entregado"
+      nuevo_estado: Estado de destino del pedido.
 
     Returns:
       Pedido actualizado

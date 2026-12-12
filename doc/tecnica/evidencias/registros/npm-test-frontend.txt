@@ -1,0 +1,22 @@
+
+> frontend@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --verbose
+
+PASS src/utils/utils.test.js
+  Utilidades de Formato (formatters.js)
+    ✓ formatPrecio formatea números a moneda con 2 decimales (1 ms)
+    ✓ formatEstadoPedido mapea estados a textos legibles (6 ms)
+    ✓ formatRol formatea roles de usuario
+    ✓ parseFechaUTC parsea fechas correctamente sin desfase (1 ms)
+  Validadores de Entrada (validators.js)
+    ✓ validarUsername verifica presencia y longitud mínima
+    ✓ validarPassword verifica longitud
+    ✓ validarNombreCliente comprueba longitud de nombre (1 ms)
+    ✓ validarMotivoCancelacion exige al menos 5 caracteres
+    ✓ validarCantidad y validarPrecio validan valores positivos
+
+Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        0.603 s, estimated 1 s
+Ran all test suites.
